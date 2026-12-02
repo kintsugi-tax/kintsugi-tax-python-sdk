@@ -718,6 +718,10 @@ if TYPE_CHECKING:
         RegistrationJurisdictionOptionRead,
         RegistrationJurisdictionOptionReadTypedDict,
     )
+    from .registrationobligationread import (
+        RegistrationObligationRead,
+        RegistrationObligationReadTypedDict,
+    )
     from .registrationread import RegistrationRead, RegistrationReadTypedDict
     from .registrationreadwithpassword import (
         RegistrationReadWithPassword,
@@ -1640,6 +1644,8 @@ __all__ = [
     "RegistrationCreatePayloadTypedDict",
     "RegistrationJurisdictionOptionRead",
     "RegistrationJurisdictionOptionReadTypedDict",
+    "RegistrationObligationRead",
+    "RegistrationObligationReadTypedDict",
     "RegistrationRead",
     "RegistrationReadTypedDict",
     "RegistrationReadWithPassword",
@@ -2465,6 +2471,8 @@ _dynamic_imports: dict[str, str] = {
     "RegistrationCreatePayloadTypedDict": ".registrationcreatepayload",
     "RegistrationJurisdictionOptionRead": ".registrationjurisdictionoptionread",
     "RegistrationJurisdictionOptionReadTypedDict": ".registrationjurisdictionoptionread",
+    "RegistrationObligationRead": ".registrationobligationread",
+    "RegistrationObligationReadTypedDict": ".registrationobligationread",
     "RegistrationRead": ".registrationread",
     "RegistrationReadTypedDict": ".registrationread",
     "RegistrationReadWithPassword": ".registrationreadwithpassword",
