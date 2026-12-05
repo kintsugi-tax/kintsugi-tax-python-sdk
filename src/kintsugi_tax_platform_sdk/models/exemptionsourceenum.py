@@ -30,6 +30,7 @@ class ExemptionSourceEnum(str, Enum):
     HYPERLINE = "HYPERLINE"
     ODOO = "ODOO"
     ZOHO_BOOKS = "ZOHO_BOOKS"
+    ZOHO_BILLING = "ZOHO_BILLING"
     UNLEASHED = "UNLEASHED"
     MANUAL = "MANUAL"
     BULK_UPLOAD = "BULK_UPLOAD"
