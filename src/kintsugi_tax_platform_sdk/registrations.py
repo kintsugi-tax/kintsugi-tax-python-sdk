@@ -1740,7 +1740,7 @@ class Registrations(BaseSDK):
 
         :param registration_id: The unique identifier of the registration to deregister.
         :param x_organization_id: The unique identifier for the organization making the request
-        :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted.
+        :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date.
         :param reason: Reason a registration is being closed.
         :param request_id: Optional client-minted id for this confirm attempt.
         :param retries: Override the default retry configuration for this method
@@ -1861,7 +1861,7 @@ class Registrations(BaseSDK):
 
         :param registration_id: The unique identifier of the registration to deregister.
         :param x_organization_id: The unique identifier for the organization making the request
-        :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted.
+        :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date.
         :param reason: Reason a registration is being closed.
         :param request_id: Optional client-minted id for this confirm attempt.
         :param retries: Override the default retry configuration for this method

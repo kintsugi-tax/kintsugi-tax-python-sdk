@@ -88,9 +88,9 @@ class TransactionItemReadTypedDict(TypedDict):
     recoverability_percent: NotRequired[Nullable[str]]
     r"""Input VAT recoverability 0-100. Blank means 100%."""
     recoverable_input_vat: NotRequired[str]
-    r"""VAT recoverable on this line in the transaction's currency, after the line's recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK."""
+    r"""VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries."""
     converted_recoverable_input_vat: NotRequired[Nullable[str]]
-    r"""Recoverable VAT on this line in the destination currency. Null when the line has no converted amount."""
+    r"""Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount."""
 
 
 class TransactionItemRead(BaseModel):
@@ -199,10 +199,10 @@ class TransactionItemRead(BaseModel):
     r"""Input VAT recoverability 0-100. Blank means 100%."""
 
     recoverable_input_vat: Optional[str] = "0.00"
-    r"""VAT recoverable on this line in the transaction's currency, after the line's recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK."""
+    r"""VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries."""
 
     converted_recoverable_input_vat: OptionalNullable[str] = UNSET
-    r"""Recoverable VAT on this line in the destination currency. Null when the line has no converted amount."""
+    r"""Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
