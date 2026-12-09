@@ -209,3 +209,13 @@ Based on:
 - [python v0.13.1] .
 ### Releases
 - [PyPI v0.13.1] https://pypi.org/project/kintsugi-tax-platform-sdk/0.13.1 - .
+
+## 2026-12-09 00:15:55
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v0.13.2] .
+### Releases
+- [PyPI v0.13.2] https://pypi.org/project/kintsugi-tax-platform-sdk/0.13.2 - .

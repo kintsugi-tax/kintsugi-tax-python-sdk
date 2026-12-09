@@ -25,7 +25,7 @@ class DeregisterRegistrationRequestTypedDict(TypedDict):
     r"""Body for POST /registrations/{id}/deregister."""
 
     closure_date: date
-    r"""Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted."""
+    r"""Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date."""
     reason: DeregistrationReasonEnum
     r"""Reason a registration is being closed."""
     final_return_acknowledged: Literal[True]
@@ -38,7 +38,7 @@ class DeregisterRegistrationRequest(BaseModel):
     r"""Body for POST /registrations/{id}/deregister."""
 
     closure_date: date
-    r"""Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted."""
+    r"""Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date."""
 
     reason: DeregistrationReasonEnum
     r"""Reason a registration is being closed."""
