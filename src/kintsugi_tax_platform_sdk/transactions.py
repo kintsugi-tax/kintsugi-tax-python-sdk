@@ -403,6 +403,7 @@ class Transactions(BaseSDK):
         ],
         customer: Union[models.Customer, models.CustomerTypedDict],
         type_: models.TransactionTypeEnum,
+        direction: Optional[models.TransactionDirectionEnum] = None,
         requires_exemption: OptionalNullable[
             Union[models.ExemptionRequired, models.ExemptionRequiredTypedDict]
         ] = UNSET,
@@ -498,6 +499,7 @@ class Transactions(BaseSDK):
         :param transaction_items:
         :param customer:
         :param type_:
+        :param direction:
         :param requires_exemption: Indicates if transaction requires tax exemption.
         :param shop_date: Transaction date in the shop's local timezone
         :param shop_date_tz: Timezone of the shop
@@ -552,6 +554,7 @@ class Transactions(BaseSDK):
         request = models.CreateTransactionV1TransactionsPostRequest(
             x_organization_id=x_organization_id,
             transaction_public_request=models.TransactionPublicRequest(
+                direction=direction,
                 requires_exemption=utils.get_pydantic_model(
                     requires_exemption, OptionalNullable[models.ExemptionRequired]
                 ),
@@ -697,6 +700,7 @@ class Transactions(BaseSDK):
         ],
         customer: Union[models.Customer, models.CustomerTypedDict],
         type_: models.TransactionTypeEnum,
+        direction: Optional[models.TransactionDirectionEnum] = None,
         requires_exemption: OptionalNullable[
             Union[models.ExemptionRequired, models.ExemptionRequiredTypedDict]
         ] = UNSET,
@@ -792,6 +796,7 @@ class Transactions(BaseSDK):
         :param transaction_items:
         :param customer:
         :param type_:
+        :param direction:
         :param requires_exemption: Indicates if transaction requires tax exemption.
         :param shop_date: Transaction date in the shop's local timezone
         :param shop_date_tz: Timezone of the shop
@@ -846,6 +851,7 @@ class Transactions(BaseSDK):
         request = models.CreateTransactionV1TransactionsPostRequest(
             x_organization_id=x_organization_id,
             transaction_public_request=models.TransactionPublicRequest(
+                direction=direction,
                 requires_exemption=utils.get_pydantic_model(
                     requires_exemption, OptionalNullable[models.ExemptionRequired]
                 ),
