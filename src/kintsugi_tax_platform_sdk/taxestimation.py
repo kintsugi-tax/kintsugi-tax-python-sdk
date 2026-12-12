@@ -28,6 +28,7 @@ class TaxEstimation(BaseSDK):
             Iterable[models.TransactionEstimatePublicRequestAddressTypedDict],
         ],
         simulate_nexus_met: Optional[bool] = None,
+        direction: Optional[models.TransactionDirectionEnum] = None,
         description: OptionalNullable[str] = UNSET,
         source: OptionalNullable[models.SourceEnum] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
@@ -53,6 +54,7 @@ class TaxEstimation(BaseSDK):
         :param transaction_items: List of items involved in the transaction.
         :param addresses: List of addresses related to the transaction. At least one BILL_TO or SHIP_TO address must be provided. The address will be validated during estimation, and the transaction may be rejected if the address does not pass validation. The SHIP_TO will be preferred to use for determining tax liability.
         :param simulate_nexus_met: **Deprecated:** Use `simulate_active_registration` in the request body instead.
+        :param direction:
         :param description: An optional description of the transaction.
         :param source: While currently not used, it may be used in the future to determine taxability. The source of the transaction (e.g., OTHER).
         :param marketplace: Indicates if the transaction involves a marketplace.
@@ -77,6 +79,7 @@ class TaxEstimation(BaseSDK):
             simulate_nexus_met=simulate_nexus_met,
             x_organization_id=x_organization_id,
             transaction_estimate_public_request=models.TransactionEstimatePublicRequest(
+                direction=direction,
                 date_=date_,
                 external_id=external_id,
                 currency=currency,
@@ -185,6 +188,7 @@ class TaxEstimation(BaseSDK):
             Iterable[models.TransactionEstimatePublicRequestAddressTypedDict],
         ],
         simulate_nexus_met: Optional[bool] = None,
+        direction: Optional[models.TransactionDirectionEnum] = None,
         description: OptionalNullable[str] = UNSET,
         source: OptionalNullable[models.SourceEnum] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
@@ -210,6 +214,7 @@ class TaxEstimation(BaseSDK):
         :param transaction_items: List of items involved in the transaction.
         :param addresses: List of addresses related to the transaction. At least one BILL_TO or SHIP_TO address must be provided. The address will be validated during estimation, and the transaction may be rejected if the address does not pass validation. The SHIP_TO will be preferred to use for determining tax liability.
         :param simulate_nexus_met: **Deprecated:** Use `simulate_active_registration` in the request body instead.
+        :param direction:
         :param description: An optional description of the transaction.
         :param source: While currently not used, it may be used in the future to determine taxability. The source of the transaction (e.g., OTHER).
         :param marketplace: Indicates if the transaction involves a marketplace.
@@ -234,6 +239,7 @@ class TaxEstimation(BaseSDK):
             simulate_nexus_met=simulate_nexus_met,
             x_organization_id=x_organization_id,
             transaction_estimate_public_request=models.TransactionEstimatePublicRequest(
+                direction=direction,
                 date_=date_,
                 external_id=external_id,
                 currency=currency,
