@@ -4,6 +4,7 @@ from __future__ import annotations
 from .currencyenum import CurrencyEnum
 from .customerbasepublic import CustomerBasePublic, CustomerBasePublicTypedDict
 from .sourceenum import SourceEnum
+from .transactiondirectionenum import TransactionDirectionEnum
 from .transactionitemestimatebase import (
     TransactionItemEstimateBase,
     TransactionItemEstimateBaseTypedDict,
@@ -158,6 +159,7 @@ class TransactionEstimatePublicRequestTypedDict(TypedDict):
     r"""List of items involved in the transaction."""
     addresses: List[TransactionEstimatePublicRequestAddressTypedDict]
     r"""List of addresses related to the transaction. At least one BILL_TO or SHIP_TO address must be provided. The address will be validated during estimation, and the transaction may be rejected if the address does not pass validation. The SHIP_TO will be preferred to use for determining tax liability."""
+    direction: NotRequired[TransactionDirectionEnum]
     description: NotRequired[Nullable[str]]
     r"""An optional description of the transaction."""
     source: NotRequired[Nullable[SourceEnum]]
@@ -190,6 +192,8 @@ class TransactionEstimatePublicRequest(BaseModel):
     addresses: List[TransactionEstimatePublicRequestAddress]
     r"""List of addresses related to the transaction. At least one BILL_TO or SHIP_TO address must be provided. The address will be validated during estimation, and the transaction may be rejected if the address does not pass validation. The SHIP_TO will be preferred to use for determining tax liability."""
 
+    direction: Optional[TransactionDirectionEnum] = None
+
     description: OptionalNullable[str] = UNSET
     r"""An optional description of the transaction."""
 
@@ -221,7 +225,14 @@ class TransactionEstimatePublicRequest(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["description", "source", "marketplace", "customer", "total_amount"]
+            [
+                "direction",
+                "description",
+                "source",
+                "marketplace",
+                "customer",
+                "total_amount",
+            ]
         )
         nullable_fields = set(["description", "source", "marketplace", "customer"])
         exclude_none = current_exclude_none()
