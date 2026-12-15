@@ -12,6 +12,7 @@ from .transactionaddresspublic import (
     TransactionAddressPublic,
     TransactionAddressPublicTypedDict,
 )
+from .transactiondirectionenum import TransactionDirectionEnum
 from .transactionembeddedexemption import (
     TransactionEmbeddedExemption,
     TransactionEmbeddedExemptionTypedDict,
@@ -149,6 +150,7 @@ class TransactionPublicRequestTypedDict(TypedDict):
     transaction_items: List[TransactionItemBuilderTypedDict]
     customer: CustomerTypedDict
     type: TransactionTypeEnum
+    direction: NotRequired[TransactionDirectionEnum]
     requires_exemption: NotRequired[Nullable[ExemptionRequiredTypedDict]]
     r"""Indicates if transaction requires tax exemption."""
     shop_date: NotRequired[Nullable[date]]
@@ -249,6 +251,8 @@ class TransactionPublicRequest(BaseModel):
     customer: Customer
 
     type: TransactionTypeEnum
+
+    direction: Optional[TransactionDirectionEnum] = None
 
     requires_exemption: OptionalNullable[ExemptionRequired] = UNSET
     r"""Indicates if transaction requires tax exemption."""
@@ -374,6 +378,7 @@ class TransactionPublicRequest(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "direction",
                 "requires_exemption",
                 "shop_date",
                 "shop_date_tz",
