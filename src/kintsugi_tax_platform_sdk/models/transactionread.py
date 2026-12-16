@@ -155,11 +155,11 @@ class TransactionReadTypedDict(TypedDict):
     r"""Whether this transaction was deferred (rolled over) from a prior filing period."""
     direction: NotRequired[TransactionDirectionEnum]
     total_recoverable_input_vat: NotRequired[str]
-    r"""Recoverable input VAT across this transaction's lines, in the transaction's currency. 0.00 for sales and outside the EU and UK."""
+    r"""Recoverable input VAT or Canada ITC/ITR across this transaction's lines, in the transaction's currency. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries."""
     converted_total_recoverable_input_vat: NotRequired[Nullable[str]]
-    r"""Recoverable input VAT across this transaction's lines in the destination currency. Null when the transaction is unconverted."""
+    r"""Recoverable input VAT or Canada ITC/ITR across this transaction's lines in the destination currency. Null when the transaction is unconverted, or when every Canada line has no IMPORTED GST/HST/QST item with a converted amount."""
     input_vat_recovery_rate: NotRequired[Nullable[str]]
-    r"""Pro-rata coefficient 0-100 used to scale recoverable input VAT on this purchase. Null for sales and outside the EU and UK. 100 when the organization has no partial exemption rate for the tax-point year."""
+    r"""Pro-rata coefficient 0-100 used to scale recoverable input VAT or Canada ITC/ITR on this purchase. Null for sales and outside EU/UK Input VAT and Canada reclaim countries. 100 when the organization has no partial exemption rate for the tax-point year."""
     customer: NotRequired[Nullable[CustomerReadTypedDict]]
     r"""Customer information associated with the transaction."""
     total_discount: NotRequired[Nullable[str]]
@@ -354,13 +354,13 @@ class TransactionRead(BaseModel):
     direction: Optional[TransactionDirectionEnum] = None
 
     total_recoverable_input_vat: Optional[str] = "0.00"
-    r"""Recoverable input VAT across this transaction's lines, in the transaction's currency. 0.00 for sales and outside the EU and UK."""
+    r"""Recoverable input VAT or Canada ITC/ITR across this transaction's lines, in the transaction's currency. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries."""
 
     converted_total_recoverable_input_vat: OptionalNullable[str] = UNSET
-    r"""Recoverable input VAT across this transaction's lines in the destination currency. Null when the transaction is unconverted."""
+    r"""Recoverable input VAT or Canada ITC/ITR across this transaction's lines in the destination currency. Null when the transaction is unconverted, or when every Canada line has no IMPORTED GST/HST/QST item with a converted amount."""
 
     input_vat_recovery_rate: OptionalNullable[str] = UNSET
-    r"""Pro-rata coefficient 0-100 used to scale recoverable input VAT on this purchase. Null for sales and outside the EU and UK. 100 when the organization has no partial exemption rate for the tax-point year."""
+    r"""Pro-rata coefficient 0-100 used to scale recoverable input VAT or Canada ITC/ITR on this purchase. Null for sales and outside EU/UK Input VAT and Canada reclaim countries. 100 when the organization has no partial exemption rate for the tax-point year."""
 
     customer: OptionalNullable[CustomerRead] = UNSET
     r"""Customer information associated with the transaction."""

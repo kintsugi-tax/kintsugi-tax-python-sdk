@@ -7,7 +7,7 @@ from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
 )
-from typing import Any, Mapping, Optional, Union
+from typing import Any, List, Mapping, Optional, Union
 
 
 class Products(BaseSDK):
@@ -557,7 +557,7 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.ProductCategoryRead:
+    ) -> List[models.ProductCategoryRead]:
         r"""Get product categories
 
         The Get Product Categories API retrieves all
@@ -626,7 +626,7 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ProductCategoryRead, http_res)
+            return unmarshal_json_response(List[models.ProductCategoryRead], http_res)
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
             raise errors.ErrorResponse(response_data, http_res)
@@ -658,7 +658,7 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.ProductCategoryRead:
+    ) -> List[models.ProductCategoryRead]:
         r"""Get product categories
 
         The Get Product Categories API retrieves all
@@ -727,7 +727,7 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ProductCategoryRead, http_res)
+            return unmarshal_json_response(List[models.ProductCategoryRead], http_res)
         if utils.match_response(http_res, "401", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
             raise errors.ErrorResponse(response_data, http_res)
