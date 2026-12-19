@@ -128,10 +128,14 @@ if TYPE_CHECKING:
     from .backfilingtermsread import BackFilingTermsRead, BackFilingTermsReadTypedDict
     from .body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post import (
         BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost,
+        BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+        BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict,
         BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostTypedDict,
     )
     from .body_upload_registration_attachment_v1_registrations_registration_id_attachments_post import (
         BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost,
+        BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+        BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict,
         BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostTypedDict,
     )
     from .californiafields import CaliforniaFields, CaliforniaFieldsTypedDict
@@ -718,6 +722,10 @@ if TYPE_CHECKING:
         RegistrationJurisdictionOptionRead,
         RegistrationJurisdictionOptionReadTypedDict,
     )
+    from .registrationobligationread import (
+        RegistrationObligationRead,
+        RegistrationObligationReadTypedDict,
+    )
     from .registrationread import RegistrationRead, RegistrationReadTypedDict
     from .registrationreadwithpassword import (
         RegistrationReadWithPassword,
@@ -1176,8 +1184,12 @@ __all__ = [
     "BackendSrcTransactionsResponsesValidationErrorItem",
     "BackendSrcTransactionsResponsesValidationErrorItemTypedDict",
     "BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost",
+    "BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile",
+    "BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict",
     "BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostTypedDict",
     "BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost",
+    "BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile",
+    "BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict",
     "BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostTypedDict",
     "CaMayPrepaymentDisplay",
     "CaMayPrepaymentDisplayTypedDict",
@@ -1640,6 +1652,8 @@ __all__ = [
     "RegistrationCreatePayloadTypedDict",
     "RegistrationJurisdictionOptionRead",
     "RegistrationJurisdictionOptionReadTypedDict",
+    "RegistrationObligationRead",
+    "RegistrationObligationReadTypedDict",
     "RegistrationRead",
     "RegistrationReadTypedDict",
     "RegistrationReadWithPassword",
@@ -2018,8 +2032,12 @@ _dynamic_imports: dict[str, str] = {
     "BackFilingTermsRead": ".backfilingtermsread",
     "BackFilingTermsReadTypedDict": ".backfilingtermsread",
     "BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost": ".body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post",
+    "BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile": ".body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post",
+    "BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict": ".body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post",
     "BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostTypedDict": ".body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post",
     "BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost": ".body_upload_registration_attachment_v1_registrations_registration_id_attachments_post",
+    "BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile": ".body_upload_registration_attachment_v1_registrations_registration_id_attachments_post",
+    "BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict": ".body_upload_registration_attachment_v1_registrations_registration_id_attachments_post",
     "BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostTypedDict": ".body_upload_registration_attachment_v1_registrations_registration_id_attachments_post",
     "CaliforniaFields": ".californiafields",
     "CaliforniaFieldsTypedDict": ".californiafields",
@@ -2465,6 +2483,8 @@ _dynamic_imports: dict[str, str] = {
     "RegistrationCreatePayloadTypedDict": ".registrationcreatepayload",
     "RegistrationJurisdictionOptionRead": ".registrationjurisdictionoptionread",
     "RegistrationJurisdictionOptionReadTypedDict": ".registrationjurisdictionoptionread",
+    "RegistrationObligationRead": ".registrationobligationread",
+    "RegistrationObligationReadTypedDict": ".registrationobligationread",
     "RegistrationRead": ".registrationread",
     "RegistrationReadTypedDict": ".registrationread",
     "RegistrationReadWithPassword": ".registrationreadwithpassword",

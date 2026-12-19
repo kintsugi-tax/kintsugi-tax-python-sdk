@@ -1205,7 +1205,10 @@ class Exemptions(BaseSDK):
         *,
         exemption_id: str,
         x_organization_id: Nullable[str],
-        file: str,
+        file: Union[
+            models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+            models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict,
+        ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1240,7 +1243,10 @@ class Exemptions(BaseSDK):
             exemption_id=exemption_id,
             x_organization_id=x_organization_id,
             body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post=models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost(
-                file=file,
+                file=utils.get_pydantic_model(
+                    file,
+                    models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+                ),
             ),
         )
 
@@ -1322,7 +1328,10 @@ class Exemptions(BaseSDK):
         *,
         exemption_id: str,
         x_organization_id: Nullable[str],
-        file: str,
+        file: Union[
+            models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+            models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict,
+        ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1357,7 +1366,10 @@ class Exemptions(BaseSDK):
             exemption_id=exemption_id,
             x_organization_id=x_organization_id,
             body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post=models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost(
-                file=file,
+                file=utils.get_pydantic_model(
+                    file,
+                    models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+                ),
             ),
         )
 
