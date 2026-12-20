@@ -1,32 +1,63 @@
 speakeasyVersion: 1.814.7
 sources:
-    kintsugi-overlay:
-        sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:fd918b0681d30cc87343a4022a338e7549c706648ae71e6301050bde933938a7
-        sourceBlobDigest: sha256:7a64cafca61ac3bd55df9ddff8cf127d5ea90bfff3c357106fe0d9bf34505a22
+    kintsugi-customer:
+        sourceNamespace: kintsugi-customer
+        sourceRevisionDigest: sha256:0e0cc252ffa30f8fa06b0a2c77a2c106cfdc4befc90c11e17bf4a23d241a771c
+        sourceBlobDigest: sha256:bfd5e38cbadecfd92e374cf8773f339cae92bdd78650806753e1e2b161c59d02
         tags:
             - latest
             - 1.0.0
+    kintsugi-overlay:
+        sourceNamespace: kintsugi-overlay
+        sourceRevisionDigest: sha256:ab1e0b02ccaf9510d1c801f76f3096b1d2e0f7018cb311fc16039037a4db4f3e
+        sourceBlobDigest: sha256:41cd173f31e0022937d670e337b194e5276ec08fef35b83131990b0178456800
+        tags:
+            - latest
+            - "2026-12-12"
+    kintsugi-tenanted:
+        sourceNamespace: kintsugi-tenanted
+        sourceRevisionDigest: sha256:9d40ce99fad48c3bca317bfe3613a874154c2c4989df2a3bd3c23849b168ab2f
+        sourceBlobDigest: sha256:288e29ffd092d9a442db892138171dbced288e925d18a98e369207d89a0d5998
+        tags:
+            - latest
+            - "2026-12-12"
 targets:
     python:
         source: kintsugi-overlay
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:fd918b0681d30cc87343a4022a338e7549c706648ae71e6301050bde933938a7
-        sourceBlobDigest: sha256:7a64cafca61ac3bd55df9ddff8cf127d5ea90bfff3c357106fe0d9bf34505a22
+        sourceRevisionDigest: sha256:ab1e0b02ccaf9510d1c801f76f3096b1d2e0f7018cb311fc16039037a4db4f3e
+        sourceBlobDigest: sha256:41cd173f31e0022937d670e337b194e5276ec08fef35b83131990b0178456800
         codeSamplesNamespace: kintsugi-overlay-python-code-samples
-        codeSamplesRevisionDigest: sha256:9e289f615acb549aa7e11dbaa01eea17c5cf9c92d3cb18d89899cbff3f5748f9
+        codeSamplesRevisionDigest: sha256:f55dae9503a7063431b63f37d8da900103d9f1a97d972b277c6d4bf2e00b3b7d
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
     sources:
-        kintsugi-overlay:
+        kintsugi-customer:
             inputs:
                 - location: https://api-doc.trykintsugi.com/openapi.json
             overlays:
                 - location: .speakeasy/speakeasy-modifications-overlay-1.yaml
+            registry:
+                location: registry.speakeasyapi.dev/kintsugi-ai/tax-platform/kintsugi-customer
+        kintsugi-overlay:
+            inputs:
+                - location: source:kintsugi-customer
+                  modelNamespace: v1
+                - location: source:kintsugi-tenanted
+                  modelNamespace: tenanted
+            overlays:
+                - location: .speakeasy/speakeasy-merged-overlay.yaml
             output: output.yaml
             registry:
                 location: registry.speakeasyapi.dev/kintsugi-ai/tax-platform/kintsugi-overlay
+        kintsugi-tenanted:
+            inputs:
+                - location: https://docs.trykintsugi.com/reference/tenanted-2026-12-12.json
+            overlays:
+                - location: .speakeasy/speakeasy-tenanted-overlay.yaml
+            registry:
+                location: registry.speakeasyapi.dev/kintsugi-ai/tax-platform/kintsugi-tenanted
     targets:
         python:
             target: python

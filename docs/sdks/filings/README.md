@@ -61,16 +61,16 @@ with SDK(
 
 ### Response
 
-**[models.PageFilingRead](../../models/pagefilingread.md)**
+**[v1_page_filingread_.PageFilingRead](../../models/v1/pagefilingread.md)**
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| errors.ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| errors.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| errors.ErrorResponse                                     | 500                                                      | application/json                                         |
-| errors.APIError                                          | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                                                                                 | Status Code                                                                                                | Content Type                                                                                               |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                             | 401, 404                                                                                                   | application/json                                                                                           |
+| v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                                                                        | application/json                                                                                           |
+| v1_errorresponse.ErrorResponse                                                                             | 500                                                                                                        | application/json                                                                                           |
+| errors.APIError                                                                                            | 4XX, 5XX                                                                                                   | \*/\*                                                                                                      |
 
 ## create_back_filing_request_v1_filings_back_filing_request_post
 
@@ -107,23 +107,23 @@ with SDK(
 
 ### Parameters
 
-| Parameter                                                                                             | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
-| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `x_organization_id`                                                                                   | *Nullable[str]*                                                                                       | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
-| `requests`                                                                                            | List[[models.BackFilingRequestRegistrationInput](../../models/backfilingrequestregistrationinput.md)] | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
-| `notes`                                                                                               | *OptionalNullable[str]*                                                                               | :heavy_minus_sign:                                                                                    | N/A                                                                                                   |
-| `retries`                                                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                      | :heavy_minus_sign:                                                                                    | Configuration to override the default retry behavior of the client.                                   |
+| Parameter                                                                                                                               | Type                                                                                                                                    | Required                                                                                                                                | Description                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `x_organization_id`                                                                                                                     | *Nullable[str]*                                                                                                                         | :heavy_check_mark:                                                                                                                      | N/A                                                                                                                                     |
+| `requests`                                                                                                                              | List[[v1_backfilingrequestregistrationinput.BackFilingRequestRegistrationInput](../../models/v1/backfilingrequestregistrationinput.md)] | :heavy_check_mark:                                                                                                                      | N/A                                                                                                                                     |
+| `notes`                                                                                                                                 | *OptionalNullable[str]*                                                                                                                 | :heavy_minus_sign:                                                                                                                      | N/A                                                                                                                                     |
+| `retries`                                                                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                        | :heavy_minus_sign:                                                                                                                      | Configuration to override the default retry behavior of the client.                                                                     |
 
 ### Response
 
-**[models.BackFilingRequestCreateResponse](../../models/backfilingrequestcreateresponse.md)**
+**[v1_backfilingrequestcreateresponse.BackFilingRequestCreateResponse](../../models/v1/backfilingrequestcreateresponse.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
 
 ## get_back_filing_request_options_v1_filings_back_filing_request_options_get
 
@@ -156,14 +156,14 @@ with SDK(
 
 ### Response
 
-**[models.BackFilingRequestOptionsResponse](../../models/backfilingrequestoptionsresponse.md)**
+**[v1_backfilingrequestoptionsresponse.BackFilingRequestOptionsResponse](../../models/v1/backfilingrequestoptionsresponse.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
 
 ## get_current_back_filing_terms_v1_filings_back_filing_terms_current_get
 
@@ -196,14 +196,14 @@ with SDK(
 
 ### Response
 
-**[models.BackFilingTermsRead](../../models/backfilingtermsread.md)**
+**[v1_backfilingtermsread.BackFilingTermsRead](../../models/v1/backfilingtermsread.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
 
 ## get_by_registration_id
 
@@ -243,16 +243,16 @@ with SDK(
 
 ### Response
 
-**[models.PageFilingRead](../../models/pagefilingread.md)**
+**[v1_page_filingread_.PageFilingRead](../../models/v1/pagefilingread.md)**
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| errors.ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| errors.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| errors.ErrorResponse                                     | 500                                                      | application/json                                         |
-| errors.APIError                                          | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                                                                                 | Status Code                                                                                                | Content Type                                                                                               |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                             | 401, 404                                                                                                   | application/json                                                                                           |
+| v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                                                                        | application/json                                                                                           |
+| v1_errorresponse.ErrorResponse                                                                             | 500                                                                                                        | application/json                                                                                           |
+| errors.APIError                                                                                            | 4XX, 5XX                                                                                                   | \*/\*                                                                                                      |
 
 ## get
 
@@ -287,16 +287,16 @@ with SDK(
 
 ### Response
 
-**[models.FilingDetailsRead](../../models/filingdetailsread.md)**
+**[v1_filingdetailsread.FilingDetailsRead](../../models/v1/filingdetailsread.md)**
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| errors.ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| errors.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| errors.ErrorResponse                                     | 500                                                      | application/json                                         |
-| errors.APIError                                          | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                                                                                 | Status Code                                                                                                | Content Type                                                                                               |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                             | 401, 404                                                                                                   | application/json                                                                                           |
+| v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                                                                        | application/json                                                                                           |
+| v1_errorresponse.ErrorResponse                                                                             | 500                                                                                                        | application/json                                                                                           |
+| errors.APIError                                                                                            | 4XX, 5XX                                                                                                   | \*/\*                                                                                                      |
 
 ## approve_filing_v1_filings_filing_id_approve_put
 
@@ -333,12 +333,12 @@ with SDK(
 
 ### Response
 
-**[models.FilingRead](../../models/filingread.md)**
+**[v1_filingread.FilingRead](../../models/v1/filingread.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.ErrorResponse       | 409                        | application/json           |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_errorresponse.ErrorResponse             | 409                                        | application/json                           |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |

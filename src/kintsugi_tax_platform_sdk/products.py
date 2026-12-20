@@ -3,6 +3,19 @@
 from .basesdk import BaseSDK
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_products_schemas_responses_validationerrorresponse as v1_backend_src_products_schemas_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    page_productread_ as v1_page_productread_,
+    productcategoryread as v1_productcategoryread,
+    productcreatemanual as v1_productcreatemanual,
+    productread as v1_productread,
+    productstatusenum as v1_productstatusenum,
+    publicproductcategoryenum as v1_publicproductcategoryenum,
+    sourceenum as v1_sourceenum,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -28,10 +41,12 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageProductRead:
+    ) -> v1_page_productread_.PageProductRead:
         r"""Get products
 
         Retrieve a paginated list of products based on filters and search query.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param query: Search term to filter products by name or other details.
@@ -85,6 +100,7 @@ class Products(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -113,21 +129,27 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageProductRead, http_res)
+            return unmarshal_json_response(
+                v1_page_productread_.PageProductRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -154,10 +176,12 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageProductRead:
+    ) -> v1_page_productread_.PageProductRead:
         r"""Get products
 
         Retrieve a paginated list of products based on filters and search query.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param query: Search term to filter products by name or other details.
@@ -211,6 +235,7 @@ class Products(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -239,21 +264,27 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageProductRead, http_res)
+            return unmarshal_json_response(
+                v1_page_productread_.PageProductRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -269,17 +300,17 @@ class Products(BaseSDK):
         x_organization_id: Nullable[str],
         external_id: str,
         name: str,
-        product_category: models.PublicProductCategoryEnum,
+        public_product_category_enum: v1_publicproductcategoryenum.PublicProductCategoryEnum,
         product_subcategory: str,
         tax_exempt: bool,
         description: OptionalNullable[str] = UNSET,
-        status: Optional[models.ProductStatusEnum] = None,
-        source: Optional[models.SourceEnum] = None,
+        product_status_enum: Optional[v1_productstatusenum.ProductStatusEnum] = None,
+        source_enum: Optional[v1_sourceenum.SourceEnum] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.ProductRead:
+    ) -> v1_productread.ProductRead:
         r"""Create product
 
         The Create Product API allows users to manually create a new product
@@ -295,15 +326,17 @@ class Products(BaseSDK):
         match is unchanged; a previously deleted match is revived (status returns to
         ``PENDING``). Use PUT to update fields.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
         :param external_id: A unique external identifier for the product.
         :param name: The name of the product.
-        :param product_category: Top-level tax category for a product.
+        :param public_product_category_enum: Top-level tax category for a product.
         :param product_subcategory: Tax subcategory display label within the category (e.g. 'General Clothing'). Together with product_category it resolves to a product tax code; an unrecognized pair on a new product returns 400. List supported values from [GET /products/categories](/reference/api/products/get-product-categories).
         :param tax_exempt: Specifies whether the product is tax-exempt.
         :param description: A description of the product.
-        :param status:
-        :param source:
+        :param product_status_enum:
+        :param source_enum:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -321,15 +354,15 @@ class Products(BaseSDK):
 
         request = models.CreateProductV1ProductsPostRequest(
             x_organization_id=x_organization_id,
-            product_create_manual=models.ProductCreateManual(
+            product_create_manual=v1_productcreatemanual.ProductCreateManual(
                 external_id=external_id,
                 name=name,
                 description=description,
-                status=status,
-                product_category=product_category,
+                product_status_enum=product_status_enum,
+                public_product_category_enum=public_product_category_enum,
                 product_subcategory=product_subcategory,
                 tax_exempt=tax_exempt,
-                source=source,
+                source_enum=source_enum,
             ),
         )
 
@@ -351,9 +384,10 @@ class Products(BaseSDK):
                 False,
                 False,
                 "json",
-                models.ProductCreateManual,
+                v1_productcreatemanual.ProductCreateManual,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -382,21 +416,25 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, ["200", "201"], "application/json"):
-            return unmarshal_json_response(models.ProductRead, http_res)
+            return unmarshal_json_response(v1_productread.ProductRead, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -412,17 +450,17 @@ class Products(BaseSDK):
         x_organization_id: Nullable[str],
         external_id: str,
         name: str,
-        product_category: models.PublicProductCategoryEnum,
+        public_product_category_enum: v1_publicproductcategoryenum.PublicProductCategoryEnum,
         product_subcategory: str,
         tax_exempt: bool,
         description: OptionalNullable[str] = UNSET,
-        status: Optional[models.ProductStatusEnum] = None,
-        source: Optional[models.SourceEnum] = None,
+        product_status_enum: Optional[v1_productstatusenum.ProductStatusEnum] = None,
+        source_enum: Optional[v1_sourceenum.SourceEnum] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.ProductRead:
+    ) -> v1_productread.ProductRead:
         r"""Create product
 
         The Create Product API allows users to manually create a new product
@@ -438,15 +476,17 @@ class Products(BaseSDK):
         match is unchanged; a previously deleted match is revived (status returns to
         ``PENDING``). Use PUT to update fields.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
         :param external_id: A unique external identifier for the product.
         :param name: The name of the product.
-        :param product_category: Top-level tax category for a product.
+        :param public_product_category_enum: Top-level tax category for a product.
         :param product_subcategory: Tax subcategory display label within the category (e.g. 'General Clothing'). Together with product_category it resolves to a product tax code; an unrecognized pair on a new product returns 400. List supported values from [GET /products/categories](/reference/api/products/get-product-categories).
         :param tax_exempt: Specifies whether the product is tax-exempt.
         :param description: A description of the product.
-        :param status:
-        :param source:
+        :param product_status_enum:
+        :param source_enum:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -464,15 +504,15 @@ class Products(BaseSDK):
 
         request = models.CreateProductV1ProductsPostRequest(
             x_organization_id=x_organization_id,
-            product_create_manual=models.ProductCreateManual(
+            product_create_manual=v1_productcreatemanual.ProductCreateManual(
                 external_id=external_id,
                 name=name,
                 description=description,
-                status=status,
-                product_category=product_category,
+                product_status_enum=product_status_enum,
+                public_product_category_enum=public_product_category_enum,
                 product_subcategory=product_subcategory,
                 tax_exempt=tax_exempt,
-                source=source,
+                source_enum=source_enum,
             ),
         )
 
@@ -494,9 +534,10 @@ class Products(BaseSDK):
                 False,
                 False,
                 "json",
-                models.ProductCreateManual,
+                v1_productcreatemanual.ProductCreateManual,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -525,21 +566,25 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, ["200", "201"], "application/json"):
-            return unmarshal_json_response(models.ProductRead, http_res)
+            return unmarshal_json_response(v1_productread.ProductRead, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -557,12 +602,14 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.ProductCategoryRead]:
+    ) -> List[v1_productcategoryread.ProductCategoryRead]:
         r"""Get product categories
 
         The Get Product Categories API retrieves all
         product categories.  This endpoint helps users understand and select the
         appropriate categories for their products.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param retries: Override the default retry configuration for this method
@@ -598,6 +645,7 @@ class Products(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -626,21 +674,27 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(List[models.ProductCategoryRead], http_res)
+            return unmarshal_json_response(
+                List[v1_productcategoryread.ProductCategoryRead], http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -658,12 +712,14 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.ProductCategoryRead]:
+    ) -> List[v1_productcategoryread.ProductCategoryRead]:
         r"""Get product categories
 
         The Get Product Categories API retrieves all
         product categories.  This endpoint helps users understand and select the
         appropriate categories for their products.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param retries: Override the default retry configuration for this method
@@ -699,6 +755,7 @@ class Products(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -727,21 +784,27 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(List[models.ProductCategoryRead], http_res)
+            return unmarshal_json_response(
+                List[v1_productcategoryread.ProductCategoryRead], http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -760,12 +823,14 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.ProductRead:
+    ) -> v1_productread.ProductRead:
         r"""Get product by id
 
         The Get Product By ID API retrieves detailed information about
         a single product by its unique ID. This API helps in viewing the specific details
         of a product, including its attributes, status, and categorization.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param product_id: The unique identifier for the product you want to retrieve.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -803,6 +868,7 @@ class Products(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -831,21 +897,25 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ProductRead, http_res)
+            return unmarshal_json_response(v1_productread.ProductRead, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -864,12 +934,14 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.ProductRead:
+    ) -> v1_productread.ProductRead:
         r"""Get product by id
 
         The Get Product By ID API retrieves detailed information about
         a single product by its unique ID. This API helps in viewing the specific details
         of a product, including its attributes, status, and categorization.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param product_id: The unique identifier for the product you want to retrieve.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -907,6 +979,7 @@ class Products(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -935,21 +1008,25 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ProductRead, http_res)
+            return unmarshal_json_response(v1_productread.ProductRead, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -969,7 +1046,7 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.ProductRead:
+    ) -> v1_productread.ProductRead:
         r"""Update product
 
         The Update Product API allows users to modify the details of
@@ -978,6 +1055,8 @@ class Products(BaseSDK):
         [GET /products/categories endpoint](/reference/api/products/get-product-categories),
         or browse the full catalog with descriptions and examples in the
         [Product Categories guide](/docs/guides/product-categories)
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param product_id: Unique identifier of the product to be updated.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1020,6 +1099,7 @@ class Products(BaseSDK):
                 request.request_body, False, False, "json", models.Product
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1048,21 +1128,25 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ProductRead, http_res)
+            return unmarshal_json_response(v1_productread.ProductRead, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1082,7 +1166,7 @@ class Products(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.ProductRead:
+    ) -> v1_productread.ProductRead:
         r"""Update product
 
         The Update Product API allows users to modify the details of
@@ -1091,6 +1175,8 @@ class Products(BaseSDK):
         [GET /products/categories endpoint](/reference/api/products/get-product-categories),
         or browse the full catalog with descriptions and examples in the
         [Product Categories guide](/docs/guides/product-categories)
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param product_id: Unique identifier of the product to be updated.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1133,6 +1219,7 @@ class Products(BaseSDK):
                 request.request_body, False, False, "json", models.Product
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1161,21 +1248,25 @@ class Products(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ProductRead, http_res)
+            return unmarshal_json_response(v1_productread.ProductRead, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
+                v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcProductsSchemasResponsesValidationErrorResponse(
+            raise v1_backend_src_products_schemas_responses_validationerrorresponse.BackendSrcProductsSchemasResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)

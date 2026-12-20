@@ -1,0 +1,12 @@
+# ValidationError
+
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `loc`                                                                          | List[[tenanted_validationerror.Loc](../../models/tenanted/loc.md)]             | :heavy_check_mark:                                                             | N/A                                                                            |
+| `msg`                                                                          | *str*                                                                          | :heavy_check_mark:                                                             | N/A                                                                            |
+| `type`                                                                         | *str*                                                                          | :heavy_check_mark:                                                             | N/A                                                                            |
+| `input`                                                                        | *Optional[Any]*                                                                | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `ctx`                                                                          | [Optional[tenanted_validationerror.Context]](../../models/tenanted/context.md) | :heavy_minus_sign:                                                             | N/A                                                                            |

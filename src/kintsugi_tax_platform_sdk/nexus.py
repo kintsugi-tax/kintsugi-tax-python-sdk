@@ -4,6 +4,22 @@ from .basesdk import BaseSDK
 from datetime import date
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_nexus_responses_validationerrorresponse as v1_backend_src_nexus_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+    httpvalidationerror as v1_httpvalidationerror,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    countrycodeenum as v1_countrycodeenum,
+    nexusresponse as v1_nexusresponse,
+    page_physicalnexusread_ as v1_page_physicalnexusread_,
+    physicalnexuscategories as v1_physicalnexuscategories,
+    physicalnexuscategory as v1_physicalnexuscategory,
+    physicalnexuscreate as v1_physicalnexuscreate,
+    physicalnexusread as v1_physicalnexusread,
+    physicalnexussource as v1_physicalnexussource,
+    physicalnexusupdate as v1_physicalnexusupdate,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -36,6 +52,8 @@ class Nexus(BaseSDK):
         r"""Get nexus for org
 
         Get a list of all nexuses for the organization.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param without_pagination: Return all results without pagination
@@ -95,6 +113,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -128,9 +147,9 @@ class Nexus(BaseSDK):
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -165,6 +184,8 @@ class Nexus(BaseSDK):
 
         Get a list of all nexuses for the organization.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
         :param without_pagination: Return all results without pagination
         :param disregard_view: Filter nexuses by disregard view: 'exposed' or 'disregarded'
@@ -223,6 +244,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -256,9 +278,9 @@ class Nexus(BaseSDK):
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -281,11 +303,13 @@ class Nexus(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PagePhysicalNexusRead:
+    ) -> v1_page_physicalnexusread_.PagePhysicalNexusRead:
         r"""Get physical nexus
 
         Retrieve a paginated list of
         physical nexuses for a specific organization.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param page: Page number
@@ -331,6 +355,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -359,20 +384,27 @@ class Nexus(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PagePhysicalNexusRead, http_res)
+            return unmarshal_json_response(
+                v1_page_physicalnexusread_.PagePhysicalNexusRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcNexusResponsesValidationErrorResponseData, http_res
+                v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcNexusResponsesValidationErrorResponse(
+            raise v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -395,11 +427,13 @@ class Nexus(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PagePhysicalNexusRead:
+    ) -> v1_page_physicalnexusread_.PagePhysicalNexusRead:
         r"""Get physical nexus
 
         Retrieve a paginated list of
         physical nexuses for a specific organization.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param page: Page number
@@ -445,6 +479,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -473,20 +508,27 @@ class Nexus(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PagePhysicalNexusRead, http_res)
+            return unmarshal_json_response(
+                v1_page_physicalnexusread_.PagePhysicalNexusRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcNexusResponsesValidationErrorResponseData, http_res
+                v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcNexusResponsesValidationErrorResponse(
+            raise v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -500,13 +542,15 @@ class Nexus(BaseSDK):
         self,
         *,
         x_organization_id: Nullable[str],
-        country_code: models.CountryCodeEnum,
+        country_code_enum: v1_countrycodeenum.CountryCodeEnum,
         state_code: str,
         start_date: date,
-        category: models.PhysicalNexusCategory,
+        physical_nexus_category: v1_physicalnexuscategory.PhysicalNexusCategory,
         end_date: OptionalNullable[date] = UNSET,
         external_id: OptionalNullable[str] = UNSET,
-        source: Optional[models.PhysicalNexusSource] = None,
+        physical_nexus_source: Optional[
+            v1_physicalnexussource.PhysicalNexusSource
+        ] = None,
         street_1: OptionalNullable[str] = UNSET,
         street_2: OptionalNullable[str] = UNSET,
         city: OptionalNullable[str] = UNSET,
@@ -515,25 +559,27 @@ class Nexus(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PhysicalNexusRead:
+    ) -> v1_physicalnexusread.PhysicalNexusRead:
         r"""Create physical nexus
 
         The Create Physical Nexus API allows you to create a new physical
         nexus by specifying its attributes, including the location,
         start date, end date, etc.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
-        :param country_code:
+        :param country_code_enum:
         :param state_code: The state or province code in
             ISO 3166-2 format (e.g., CA).
         :param start_date: The date when the nexus became
             effective (YYYY-MM-DD).
-        :param category:
+        :param physical_nexus_category:
         :param end_date: The date when the
             nexus ended, if applicable.
         :param external_id: Optional
             external identifier for the nexus.
-        :param source:
+        :param physical_nexus_source:
         :param street_1: Primary street address for the physical presence location.
         :param street_2: Additional street address details, such as suite or unit number.
         :param city: City of the physical presence location.
@@ -555,14 +601,14 @@ class Nexus(BaseSDK):
 
         request = models.CreatePhysicalNexusV1NexusPhysicalNexusPostRequest(
             x_organization_id=x_organization_id,
-            physical_nexus_create=models.PhysicalNexusCreate(
-                country_code=country_code,
+            physical_nexus_create=v1_physicalnexuscreate.PhysicalNexusCreate(
+                country_code_enum=country_code_enum,
                 state_code=state_code,
                 start_date=start_date,
                 end_date=end_date,
-                category=category,
+                physical_nexus_category=physical_nexus_category,
                 external_id=external_id,
-                source=source,
+                physical_nexus_source=physical_nexus_source,
                 street_1=street_1,
                 street_2=street_2,
                 city=city,
@@ -588,9 +634,10 @@ class Nexus(BaseSDK):
                 False,
                 False,
                 "json",
-                models.PhysicalNexusCreate,
+                v1_physicalnexuscreate.PhysicalNexusCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -619,20 +666,27 @@ class Nexus(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PhysicalNexusRead, http_res)
+            return unmarshal_json_response(
+                v1_physicalnexusread.PhysicalNexusRead, http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcNexusResponsesValidationErrorResponseData, http_res
+                v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcNexusResponsesValidationErrorResponse(
+            raise v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -646,13 +700,15 @@ class Nexus(BaseSDK):
         self,
         *,
         x_organization_id: Nullable[str],
-        country_code: models.CountryCodeEnum,
+        country_code_enum: v1_countrycodeenum.CountryCodeEnum,
         state_code: str,
         start_date: date,
-        category: models.PhysicalNexusCategory,
+        physical_nexus_category: v1_physicalnexuscategory.PhysicalNexusCategory,
         end_date: OptionalNullable[date] = UNSET,
         external_id: OptionalNullable[str] = UNSET,
-        source: Optional[models.PhysicalNexusSource] = None,
+        physical_nexus_source: Optional[
+            v1_physicalnexussource.PhysicalNexusSource
+        ] = None,
         street_1: OptionalNullable[str] = UNSET,
         street_2: OptionalNullable[str] = UNSET,
         city: OptionalNullable[str] = UNSET,
@@ -661,25 +717,27 @@ class Nexus(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PhysicalNexusRead:
+    ) -> v1_physicalnexusread.PhysicalNexusRead:
         r"""Create physical nexus
 
         The Create Physical Nexus API allows you to create a new physical
         nexus by specifying its attributes, including the location,
         start date, end date, etc.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
-        :param country_code:
+        :param country_code_enum:
         :param state_code: The state or province code in
             ISO 3166-2 format (e.g., CA).
         :param start_date: The date when the nexus became
             effective (YYYY-MM-DD).
-        :param category:
+        :param physical_nexus_category:
         :param end_date: The date when the
             nexus ended, if applicable.
         :param external_id: Optional
             external identifier for the nexus.
-        :param source:
+        :param physical_nexus_source:
         :param street_1: Primary street address for the physical presence location.
         :param street_2: Additional street address details, such as suite or unit number.
         :param city: City of the physical presence location.
@@ -701,14 +759,14 @@ class Nexus(BaseSDK):
 
         request = models.CreatePhysicalNexusV1NexusPhysicalNexusPostRequest(
             x_organization_id=x_organization_id,
-            physical_nexus_create=models.PhysicalNexusCreate(
-                country_code=country_code,
+            physical_nexus_create=v1_physicalnexuscreate.PhysicalNexusCreate(
+                country_code_enum=country_code_enum,
                 state_code=state_code,
                 start_date=start_date,
                 end_date=end_date,
-                category=category,
+                physical_nexus_category=physical_nexus_category,
                 external_id=external_id,
-                source=source,
+                physical_nexus_source=physical_nexus_source,
                 street_1=street_1,
                 street_2=street_2,
                 city=city,
@@ -734,9 +792,10 @@ class Nexus(BaseSDK):
                 False,
                 False,
                 "json",
-                models.PhysicalNexusCreate,
+                v1_physicalnexuscreate.PhysicalNexusCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -765,20 +824,27 @@ class Nexus(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PhysicalNexusRead, http_res)
+            return unmarshal_json_response(
+                v1_physicalnexusread.PhysicalNexusRead, http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcNexusResponsesValidationErrorResponseData, http_res
+                v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcNexusResponsesValidationErrorResponse(
+            raise v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -792,16 +858,18 @@ class Nexus(BaseSDK):
         self,
         *,
         x_organization_id: Nullable[str],
-        country_code: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country_code: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         state_code: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.PhysicalNexusCategories]:
+    ) -> List[v1_physicalnexuscategories.PhysicalNexusCategories]:
         r"""Get physical nexus categories
 
         Get physical nexus categories
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param country_code:
@@ -843,6 +911,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -872,13 +941,13 @@ class Nexus(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                List[models.PhysicalNexusCategories], http_res
+                List[v1_physicalnexuscategories.PhysicalNexusCategories], http_res
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -892,16 +961,18 @@ class Nexus(BaseSDK):
         self,
         *,
         x_organization_id: Nullable[str],
-        country_code: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country_code: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         state_code: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.PhysicalNexusCategories]:
+    ) -> List[v1_physicalnexuscategories.PhysicalNexusCategories]:
         r"""Get physical nexus categories
 
         Get physical nexus categories
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param country_code:
@@ -943,6 +1014,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -972,13 +1044,13 @@ class Nexus(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                List[models.PhysicalNexusCategories], http_res
+                List[v1_physicalnexuscategories.PhysicalNexusCategories], http_res
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1003,6 +1075,8 @@ class Nexus(BaseSDK):
         The Delete Physical Nexus API allows you to remove an existing
         physical nexus by its unique ID.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param physical_nexus_id: The unique identifier of the physical
             nexus to delete.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1042,6 +1116,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1072,18 +1147,23 @@ class Nexus(BaseSDK):
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(Any, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcNexusResponsesValidationErrorResponseData, http_res
+                v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcNexusResponsesValidationErrorResponse(
+            raise v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1108,6 +1188,8 @@ class Nexus(BaseSDK):
         The Delete Physical Nexus API allows you to remove an existing
         physical nexus by its unique ID.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param physical_nexus_id: The unique identifier of the physical
             nexus to delete.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1147,6 +1229,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1177,18 +1260,23 @@ class Nexus(BaseSDK):
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(Any, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcNexusResponsesValidationErrorResponseData, http_res
+                v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcNexusResponsesValidationErrorResponse(
+            raise v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1204,7 +1292,7 @@ class Nexus(BaseSDK):
         physical_nexus_id: str,
         x_organization_id: Nullable[str],
         start_date: date,
-        category: models.PhysicalNexusCategory,
+        physical_nexus_category: v1_physicalnexuscategory.PhysicalNexusCategory,
         end_date: OptionalNullable[date] = UNSET,
         street_1: OptionalNullable[str] = UNSET,
         street_2: OptionalNullable[str] = UNSET,
@@ -1214,18 +1302,20 @@ class Nexus(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PhysicalNexusRead:
+    ) -> v1_physicalnexusread.PhysicalNexusRead:
         r"""Update physical nexus
 
         The Update Physical Nexus API allows you to modify the details of
         an existing physical nexus by its unique ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param physical_nexus_id: The unique identifier of the physical
             nexus to update.
         :param x_organization_id: The unique identifier for the organization making the request
         :param start_date: The date when the nexus became
             effective (YYYY-MM-DD).
-        :param category:
+        :param physical_nexus_category:
         :param end_date: The date when the
             nexus ends, if applicable (YYYY-MM-DD).
         :param street_1: Primary street address for the physical presence location.
@@ -1251,10 +1341,10 @@ class Nexus(BaseSDK):
             models.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIDPutRequest(
                 physical_nexus_id=physical_nexus_id,
                 x_organization_id=x_organization_id,
-                physical_nexus_update=models.PhysicalNexusUpdate(
+                physical_nexus_update=v1_physicalnexusupdate.PhysicalNexusUpdate(
                     start_date=start_date,
                     end_date=end_date,
-                    category=category,
+                    physical_nexus_category=physical_nexus_category,
                     street_1=street_1,
                     street_2=street_2,
                     city=city,
@@ -1281,9 +1371,10 @@ class Nexus(BaseSDK):
                 False,
                 False,
                 "json",
-                models.PhysicalNexusUpdate,
+                v1_physicalnexusupdate.PhysicalNexusUpdate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1312,20 +1403,27 @@ class Nexus(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PhysicalNexusRead, http_res)
+            return unmarshal_json_response(
+                v1_physicalnexusread.PhysicalNexusRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcNexusResponsesValidationErrorResponseData, http_res
+                v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcNexusResponsesValidationErrorResponse(
+            raise v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1341,7 +1439,7 @@ class Nexus(BaseSDK):
         physical_nexus_id: str,
         x_organization_id: Nullable[str],
         start_date: date,
-        category: models.PhysicalNexusCategory,
+        physical_nexus_category: v1_physicalnexuscategory.PhysicalNexusCategory,
         end_date: OptionalNullable[date] = UNSET,
         street_1: OptionalNullable[str] = UNSET,
         street_2: OptionalNullable[str] = UNSET,
@@ -1351,18 +1449,20 @@ class Nexus(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PhysicalNexusRead:
+    ) -> v1_physicalnexusread.PhysicalNexusRead:
         r"""Update physical nexus
 
         The Update Physical Nexus API allows you to modify the details of
         an existing physical nexus by its unique ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param physical_nexus_id: The unique identifier of the physical
             nexus to update.
         :param x_organization_id: The unique identifier for the organization making the request
         :param start_date: The date when the nexus became
             effective (YYYY-MM-DD).
-        :param category:
+        :param physical_nexus_category:
         :param end_date: The date when the
             nexus ends, if applicable (YYYY-MM-DD).
         :param street_1: Primary street address for the physical presence location.
@@ -1388,10 +1488,10 @@ class Nexus(BaseSDK):
             models.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIDPutRequest(
                 physical_nexus_id=physical_nexus_id,
                 x_organization_id=x_organization_id,
-                physical_nexus_update=models.PhysicalNexusUpdate(
+                physical_nexus_update=v1_physicalnexusupdate.PhysicalNexusUpdate(
                     start_date=start_date,
                     end_date=end_date,
-                    category=category,
+                    physical_nexus_category=physical_nexus_category,
                     street_1=street_1,
                     street_2=street_2,
                     city=city,
@@ -1418,9 +1518,10 @@ class Nexus(BaseSDK):
                 False,
                 False,
                 "json",
-                models.PhysicalNexusUpdate,
+                v1_physicalnexusupdate.PhysicalNexusUpdate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1449,20 +1550,27 @@ class Nexus(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PhysicalNexusRead, http_res)
+            return unmarshal_json_response(
+                v1_physicalnexusread.PhysicalNexusRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcNexusResponsesValidationErrorResponseData, http_res
+                v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcNexusResponsesValidationErrorResponse(
+            raise v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1481,10 +1589,12 @@ class Nexus(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.NexusResponse:
+    ) -> v1_nexusresponse.NexusResponse:
         r"""Get nexus details for id
 
         Get details for a specific nexus by its ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param nexus_id: The unique identifier of the nexus.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1522,6 +1632,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1550,12 +1661,12 @@ class Nexus(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.NexusResponse, http_res)
+            return unmarshal_json_response(v1_nexusresponse.NexusResponse, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1574,10 +1685,12 @@ class Nexus(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.NexusResponse:
+    ) -> v1_nexusresponse.NexusResponse:
         r"""Get nexus details for id
 
         Get details for a specific nexus by its ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param nexus_id: The unique identifier of the nexus.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1615,6 +1728,7 @@ class Nexus(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1643,12 +1757,12 @@ class Nexus(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.NexusResponse, http_res)
+            return unmarshal_json_response(v1_nexusresponse.NexusResponse, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)

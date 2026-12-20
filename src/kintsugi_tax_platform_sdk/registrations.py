@@ -4,6 +4,26 @@ from .basesdk import BaseSDK
 from datetime import date, datetime
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_registrations_responses_validationerrorresponse as v1_backend_src_registrations_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+    httpvalidationerror as v1_httpvalidationerror,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    attachment as v1_attachment,
+    body_upload_registration_attachment_v1_registrations_registration_id_attachments_post as v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post,
+    changeregimestatusenum as v1_changeregimestatusenum,
+    customerjurisdictionspecificfieldsresponse as v1_customerjurisdictionspecificfieldsresponse,
+    deregisterregistrationrequest as v1_deregisterregistrationrequest,
+    deregistrationreasonenum as v1_deregistrationreasonenum,
+    filingfrequencyenum as v1_filingfrequencyenum,
+    ossregistrationcountryread as v1_ossregistrationcountryread,
+    page_registrationreadwithpassword_ as v1_page_registrationreadwithpassword_,
+    registrationjurisdictionoptionread as v1_registrationjurisdictionoptionread,
+    registrationread as v1_registrationread,
+    registrationsregimeenum as v1_registrationsregimeenum,
+    registrationupdateapi as v1_registrationupdateapi,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -34,7 +54,7 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageRegistrationReadWithPassword:
+    ) -> v1_page_registrationreadwithpassword_.PageRegistrationReadWithPassword:
         r"""Get registrations
 
         The Get Registrations API retrieves a
@@ -42,6 +62,8 @@ class Registrations(BaseSDK):
         This API helps in tracking and managing registrations efficiently across multiple
         jurisdictions. Stored credential fields come back masked; use the reveal parameter
         of the Get Registration By ID API to read them.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param status_in: Filter registrations by status. Multiple statuses can be passed,
@@ -99,6 +121,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -128,22 +151,27 @@ class Registrations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.PageRegistrationReadWithPassword, http_res
-            )
-        if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "422", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_page_registrationreadwithpassword_.PageRegistrationReadWithPassword,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+        if utils.match_response(http_res, ["401", "404"], "application/json"):
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                http_res,
+            )
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -175,7 +203,7 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageRegistrationReadWithPassword:
+    ) -> v1_page_registrationreadwithpassword_.PageRegistrationReadWithPassword:
         r"""Get registrations
 
         The Get Registrations API retrieves a
@@ -183,6 +211,8 @@ class Registrations(BaseSDK):
         This API helps in tracking and managing registrations efficiently across multiple
         jurisdictions. Stored credential fields come back masked; use the reveal parameter
         of the Get Registration By ID API to read them.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param status_in: Filter registrations by status. Multiple statuses can be passed,
@@ -240,6 +270,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -269,22 +300,27 @@ class Registrations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.PageRegistrationReadWithPassword, http_res
-            )
-        if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "422", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_page_registrationreadwithpassword_.PageRegistrationReadWithPassword,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+        if utils.match_response(http_res, ["401", "404"], "application/json"):
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                http_res,
+            )
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -305,11 +341,13 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.RegistrationRead:
+    ) -> v1_registrationread.RegistrationRead:
         r"""Create registration
 
         The Create Registration API allows users to create a new registration
         for tracking and managing tax filings efficiently across multiple jurisdictions.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id:
         :param request_body:
@@ -352,6 +390,7 @@ class Registrations(BaseSDK):
                 request.request_body, False, False, "json", models.CreateRegistration
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -380,21 +419,27 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.RegistrationRead, http_res)
+            return unmarshal_json_response(
+                v1_registrationread.RegistrationRead, http_res
+            )
         if utils.match_response(http_res, ["401", "409"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -415,11 +460,13 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.RegistrationRead:
+    ) -> v1_registrationread.RegistrationRead:
         r"""Create registration
 
         The Create Registration API allows users to create a new registration
         for tracking and managing tax filings efficiently across multiple jurisdictions.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id:
         :param request_body:
@@ -462,6 +509,7 @@ class Registrations(BaseSDK):
                 request.request_body, False, False, "json", models.CreateRegistration
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -490,21 +538,27 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.RegistrationRead, http_res)
+            return unmarshal_json_response(
+                v1_registrationread.RegistrationRead, http_res
+            )
         if utils.match_response(http_res, ["401", "409"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -524,10 +578,12 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerJurisdictionSpecificFieldsResponse:
+    ) -> v1_customerjurisdictionspecificfieldsresponse.CustomerJurisdictionSpecificFieldsResponse:
         r"""Get jurisdiction specific fields
 
         Returns the JSON Schema and UI metadata for a state-specific registration form, and the tax types that can be imported there.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param country_code: ISO 3166-1 alpha-2 country code (e.g., US).
         :param state_code: State/province code (e.g., AL, LA).
@@ -567,6 +623,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -596,13 +653,14 @@ class Registrations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.CustomerJurisdictionSpecificFieldsResponse, http_res
+                v1_customerjurisdictionspecificfieldsresponse.CustomerJurisdictionSpecificFieldsResponse,
+                http_res,
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -622,10 +680,12 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerJurisdictionSpecificFieldsResponse:
+    ) -> v1_customerjurisdictionspecificfieldsresponse.CustomerJurisdictionSpecificFieldsResponse:
         r"""Get jurisdiction specific fields
 
         Returns the JSON Schema and UI metadata for a state-specific registration form, and the tax types that can be imported there.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param country_code: ISO 3166-1 alpha-2 country code (e.g., US).
         :param state_code: State/province code (e.g., AL, LA).
@@ -665,6 +725,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -694,13 +755,14 @@ class Registrations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.CustomerJurisdictionSpecificFieldsResponse, http_res
+                v1_customerjurisdictionspecificfieldsresponse.CustomerJurisdictionSpecificFieldsResponse,
+                http_res,
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -721,10 +783,12 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.RegistrationJurisdictionOptionRead]:
+    ) -> List[v1_registrationjurisdictionoptionread.RegistrationJurisdictionOptionRead]:
         r"""List registration jurisdictions
 
         Distinct registration jurisdictions (country + state) for filter dropdowns. Non-SST only. Default status__in matches GET /registrations (all statuses).
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param status_in: Filter by registration status (comma-separated); same as GET /registrations.
@@ -764,6 +828,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -793,13 +858,16 @@ class Registrations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                List[models.RegistrationJurisdictionOptionRead], http_res
+                List[
+                    v1_registrationjurisdictionoptionread.RegistrationJurisdictionOptionRead
+                ],
+                http_res,
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -820,10 +888,12 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.RegistrationJurisdictionOptionRead]:
+    ) -> List[v1_registrationjurisdictionoptionread.RegistrationJurisdictionOptionRead]:
         r"""List registration jurisdictions
 
         Distinct registration jurisdictions (country + state) for filter dropdowns. Non-SST only. Default status__in matches GET /registrations (all statuses).
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param status_in: Filter by registration status (comma-separated); same as GET /registrations.
@@ -863,6 +933,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -892,13 +963,16 @@ class Registrations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                List[models.RegistrationJurisdictionOptionRead], http_res
+                List[
+                    v1_registrationjurisdictionoptionread.RegistrationJurisdictionOptionRead
+                ],
+                http_res,
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -918,11 +992,13 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.RegistrationRead:
+    ) -> v1_registrationread.RegistrationRead:
         r"""Get registration by id
 
         The Get Registration By ID API retrieves a single registration record
         based on its unique identifier.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id: The unique identifier of the
             registration to retrieve.
@@ -963,6 +1039,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -991,21 +1068,27 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.RegistrationRead, http_res)
+            return unmarshal_json_response(
+                v1_registrationread.RegistrationRead, http_res
+            )
         if utils.match_response(http_res, ["401", "403"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1025,11 +1108,13 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.RegistrationRead:
+    ) -> v1_registrationread.RegistrationRead:
         r"""Get registration by id
 
         The Get Registration By ID API retrieves a single registration record
         based on its unique identifier.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id: The unique identifier of the
             registration to retrieve.
@@ -1070,6 +1155,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1098,21 +1184,27 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.RegistrationRead, http_res)
+            return unmarshal_json_response(
+                v1_registrationread.RegistrationRead, http_res
+            )
         if utils.match_response(http_res, ["401", "403"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1134,8 +1226,12 @@ class Registrations(BaseSDK):
         deregistration_requested: OptionalNullable[datetime] = UNSET,
         deregistration_completed: OptionalNullable[datetime] = UNSET,
         auto_registered: OptionalNullable[bool] = UNSET,
-        registrations_regime: OptionalNullable[models.RegistrationsRegimeEnum] = UNSET,
-        change_regime_status: OptionalNullable[models.ChangeRegimeStatusEnum] = UNSET,
+        registrations_regime: OptionalNullable[
+            v1_registrationsregimeenum.RegistrationsRegimeEnum
+        ] = UNSET,
+        change_regime_status: OptionalNullable[
+            v1_changeregimestatusenum.ChangeRegimeStatusEnum
+        ] = UNSET,
         third_party_enabled: OptionalNullable[bool] = UNSET,
         do_not_file: Optional[bool] = False,
         two_factor_enabled: OptionalNullable[bool] = UNSET,
@@ -1143,7 +1239,9 @@ class Registrations(BaseSDK):
         is_pre_collecting: Optional[bool] = False,
         encrypted_username: OptionalNullable[str] = UNSET,
         username: OptionalNullable[str] = UNSET,
-        filing_frequency: OptionalNullable[models.FilingFrequencyEnum] = UNSET,
+        filing_frequency: OptionalNullable[
+            v1_filingfrequencyenum.FilingFrequencyEnum
+        ] = UNSET,
         create_filings_from: OptionalNullable[date] = UNSET,
         is_approaching: OptionalNullable[bool] = UNSET,
         comment: OptionalNullable[str] = UNSET,
@@ -1155,7 +1253,7 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.RegistrationRead:
+    ) -> v1_registrationread.RegistrationRead:
         r"""Update registration
 
         The Update Registration API allows you to modify
@@ -1170,6 +1268,8 @@ class Registrations(BaseSDK):
         questions. A masked username sent back unchanged is ignored. A password made
         only of asterisks, the mask a read shows, gets 400. Stored credential fields in the
         response come back masked.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id: The unique identifier of the registration to be updated.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1215,7 +1315,7 @@ class Registrations(BaseSDK):
         request = models.UpdateRegistrationV1RegistrationsRegistrationIDPutRequest(
             registration_id=registration_id,
             x_organization_id=x_organization_id,
-            registration_update_api=models.RegistrationUpdateAPI(
+            registration_update_api=v1_registrationupdateapi.RegistrationUpdateAPI(
                 registration_date=registration_date,
                 registration_email=registration_email,
                 registration_requested=registration_requested,
@@ -1261,9 +1361,10 @@ class Registrations(BaseSDK):
                 False,
                 False,
                 "json",
-                models.RegistrationUpdateAPI,
+                v1_registrationupdateapi.RegistrationUpdateAPI,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1292,21 +1393,27 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.RegistrationRead, http_res)
+            return unmarshal_json_response(
+                v1_registrationread.RegistrationRead, http_res
+            )
         if utils.match_response(http_res, ["401", "403"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1328,8 +1435,12 @@ class Registrations(BaseSDK):
         deregistration_requested: OptionalNullable[datetime] = UNSET,
         deregistration_completed: OptionalNullable[datetime] = UNSET,
         auto_registered: OptionalNullable[bool] = UNSET,
-        registrations_regime: OptionalNullable[models.RegistrationsRegimeEnum] = UNSET,
-        change_regime_status: OptionalNullable[models.ChangeRegimeStatusEnum] = UNSET,
+        registrations_regime: OptionalNullable[
+            v1_registrationsregimeenum.RegistrationsRegimeEnum
+        ] = UNSET,
+        change_regime_status: OptionalNullable[
+            v1_changeregimestatusenum.ChangeRegimeStatusEnum
+        ] = UNSET,
         third_party_enabled: OptionalNullable[bool] = UNSET,
         do_not_file: Optional[bool] = False,
         two_factor_enabled: OptionalNullable[bool] = UNSET,
@@ -1337,7 +1448,9 @@ class Registrations(BaseSDK):
         is_pre_collecting: Optional[bool] = False,
         encrypted_username: OptionalNullable[str] = UNSET,
         username: OptionalNullable[str] = UNSET,
-        filing_frequency: OptionalNullable[models.FilingFrequencyEnum] = UNSET,
+        filing_frequency: OptionalNullable[
+            v1_filingfrequencyenum.FilingFrequencyEnum
+        ] = UNSET,
         create_filings_from: OptionalNullable[date] = UNSET,
         is_approaching: OptionalNullable[bool] = UNSET,
         comment: OptionalNullable[str] = UNSET,
@@ -1349,7 +1462,7 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.RegistrationRead:
+    ) -> v1_registrationread.RegistrationRead:
         r"""Update registration
 
         The Update Registration API allows you to modify
@@ -1364,6 +1477,8 @@ class Registrations(BaseSDK):
         questions. A masked username sent back unchanged is ignored. A password made
         only of asterisks, the mask a read shows, gets 400. Stored credential fields in the
         response come back masked.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id: The unique identifier of the registration to be updated.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1409,7 +1524,7 @@ class Registrations(BaseSDK):
         request = models.UpdateRegistrationV1RegistrationsRegistrationIDPutRequest(
             registration_id=registration_id,
             x_organization_id=x_organization_id,
-            registration_update_api=models.RegistrationUpdateAPI(
+            registration_update_api=v1_registrationupdateapi.RegistrationUpdateAPI(
                 registration_date=registration_date,
                 registration_email=registration_email,
                 registration_requested=registration_requested,
@@ -1455,9 +1570,10 @@ class Registrations(BaseSDK):
                 False,
                 False,
                 "json",
-                models.RegistrationUpdateAPI,
+                v1_registrationupdateapi.RegistrationUpdateAPI,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1486,21 +1602,27 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.RegistrationRead, http_res)
+            return unmarshal_json_response(
+                v1_registrationread.RegistrationRead, http_res
+            )
         if utils.match_response(http_res, ["401", "403"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1516,17 +1638,19 @@ class Registrations(BaseSDK):
         registration_id: str,
         x_organization_id: Nullable[str],
         file: Union[
-            models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
-            models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict,
+            v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+            v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.Attachment:
+    ) -> v1_attachment.Attachment:
         r"""Upload registration attachment
 
         Upload an attachment for a specific registration.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1549,10 +1673,10 @@ class Registrations(BaseSDK):
         request = models.UploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostRequest(
             registration_id=registration_id,
             x_organization_id=x_organization_id,
-            body_upload_registration_attachment_v1_registrations_registration_id_attachments_post=models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost(
+            body_upload_registration_attachment_v1_registrations_registration_id_attachments_post=v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost(
                 file=utils.get_pydantic_model(
                     file,
-                    models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+                    v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
                 ),
             ),
         )
@@ -1575,9 +1699,10 @@ class Registrations(BaseSDK):
                 False,
                 False,
                 "multipart",
-                models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost,
+                v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1606,12 +1731,12 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.Attachment, http_res)
+            return unmarshal_json_response(v1_attachment.Attachment, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1627,17 +1752,19 @@ class Registrations(BaseSDK):
         registration_id: str,
         x_organization_id: Nullable[str],
         file: Union[
-            models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
-            models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict,
+            v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+            v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.Attachment:
+    ) -> v1_attachment.Attachment:
         r"""Upload registration attachment
 
         Upload an attachment for a specific registration.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1660,10 +1787,10 @@ class Registrations(BaseSDK):
         request = models.UploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostRequest(
             registration_id=registration_id,
             x_organization_id=x_organization_id,
-            body_upload_registration_attachment_v1_registrations_registration_id_attachments_post=models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost(
+            body_upload_registration_attachment_v1_registrations_registration_id_attachments_post=v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost(
                 file=utils.get_pydantic_model(
                     file,
-                    models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+                    v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
                 ),
             ),
         )
@@ -1686,9 +1813,10 @@ class Registrations(BaseSDK):
                 False,
                 False,
                 "multipart",
-                models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost,
+                v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1717,12 +1845,12 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.Attachment, http_res)
+            return unmarshal_json_response(v1_attachment.Attachment, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1738,22 +1866,24 @@ class Registrations(BaseSDK):
         registration_id: str,
         x_organization_id: Nullable[str],
         closure_date: date,
-        reason: models.DeregistrationReasonEnum,
+        deregistration_reason_enum: v1_deregistrationreasonenum.DeregistrationReasonEnum,
         request_id: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.RegistrationRead:
+    ) -> v1_registrationread.RegistrationRead:
         r"""Deregister registration
 
         Deregister an existing registration. Stored credential fields in the
         response come back masked.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param registration_id: The unique identifier of the registration to deregister.
         :param x_organization_id: The unique identifier for the organization making the request
         :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date.
-        :param reason: Reason a registration is being closed.
+        :param deregistration_reason_enum: Reason a registration is being closed.
         :param request_id: Optional client-minted id for this confirm attempt.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1773,9 +1903,9 @@ class Registrations(BaseSDK):
         request = models.DeregisterRegistrationV1RegistrationsRegistrationIDDeregisterPostRequest(
             registration_id=registration_id,
             x_organization_id=x_organization_id,
-            deregister_registration_request=models.DeregisterRegistrationRequest(
+            deregister_registration_request=v1_deregisterregistrationrequest.DeregisterRegistrationRequest(
                 closure_date=closure_date,
-                reason=reason,
+                deregistration_reason_enum=deregistration_reason_enum,
                 request_id=request_id,
             ),
         )
@@ -1798,9 +1928,10 @@ class Registrations(BaseSDK):
                 False,
                 False,
                 "json",
-                models.DeregisterRegistrationRequest,
+                v1_deregisterregistrationrequest.DeregisterRegistrationRequest,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1829,21 +1960,27 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.RegistrationRead, http_res)
+            return unmarshal_json_response(
+                v1_registrationread.RegistrationRead, http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1859,22 +1996,24 @@ class Registrations(BaseSDK):
         registration_id: str,
         x_organization_id: Nullable[str],
         closure_date: date,
-        reason: models.DeregistrationReasonEnum,
+        deregistration_reason_enum: v1_deregistrationreasonenum.DeregistrationReasonEnum,
         request_id: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.RegistrationRead:
+    ) -> v1_registrationread.RegistrationRead:
         r"""Deregister registration
 
         Deregister an existing registration. Stored credential fields in the
         response come back masked.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param registration_id: The unique identifier of the registration to deregister.
         :param x_organization_id: The unique identifier for the organization making the request
         :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date.
-        :param reason: Reason a registration is being closed.
+        :param deregistration_reason_enum: Reason a registration is being closed.
         :param request_id: Optional client-minted id for this confirm attempt.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1894,9 +2033,9 @@ class Registrations(BaseSDK):
         request = models.DeregisterRegistrationV1RegistrationsRegistrationIDDeregisterPostRequest(
             registration_id=registration_id,
             x_organization_id=x_organization_id,
-            deregister_registration_request=models.DeregisterRegistrationRequest(
+            deregister_registration_request=v1_deregisterregistrationrequest.DeregisterRegistrationRequest(
                 closure_date=closure_date,
-                reason=reason,
+                deregistration_reason_enum=deregistration_reason_enum,
                 request_id=request_id,
             ),
         )
@@ -1919,9 +2058,10 @@ class Registrations(BaseSDK):
                 False,
                 False,
                 "json",
-                models.DeregisterRegistrationRequest,
+                v1_deregisterregistrationrequest.DeregisterRegistrationRequest,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1950,21 +2090,27 @@ class Registrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.RegistrationRead, http_res)
+            return unmarshal_json_response(
+                v1_registrationread.RegistrationRead, http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcRegistrationsResponsesValidationErrorResponseData,
+                v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcRegistrationsResponsesValidationErrorResponse(
+            raise v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1983,11 +2129,13 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.OssRegistrationCountryRead]:
+    ) -> List[v1_ossregistrationcountryread.OssRegistrationCountryRead]:
         r"""Get oss countries for registration
 
         Get all OSS countries for a specific registration. This endpoint returns
         a list of EU countries that are covered by the OSS registration.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id: The unique identifier of the registration.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2025,6 +2173,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -2054,13 +2203,13 @@ class Registrations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                List[models.OssRegistrationCountryRead], http_res
+                List[v1_ossregistrationcountryread.OssRegistrationCountryRead], http_res
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -2079,11 +2228,13 @@ class Registrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.OssRegistrationCountryRead]:
+    ) -> List[v1_ossregistrationcountryread.OssRegistrationCountryRead]:
         r"""Get oss countries for registration
 
         Get all OSS countries for a specific registration. This endpoint returns
         a list of EU countries that are covered by the OSS registration.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id: The unique identifier of the registration.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2121,6 +2272,7 @@ class Registrations(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -2150,13 +2302,13 @@ class Registrations(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                List[models.OssRegistrationCountryRead], http_res
+                List[v1_ossregistrationcountryread.OssRegistrationCountryRead], http_res
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
