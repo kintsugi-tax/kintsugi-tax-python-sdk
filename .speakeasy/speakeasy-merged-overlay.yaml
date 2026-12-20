@@ -1,0 +1,17 @@
+overlay: 1.0.0
+x-speakeasy-jsonpath: rfc9535
+info:
+  title: Preserve Customer API global security after Tenanted merge
+  version: 0.0.1
+  description: >-
+    After merging the Customer and Tenanted specs, Speakeasy hoists the most
+    common operation security scheme when the document has no global security.
+    Tenanted has more operations, so Api-Key would replace the Customer
+    X-API-KEY constructor argument. Set global security to the Customer scheme
+    so existing v1 SDK initialization stays stable. Tenanted operations keep
+    their own Api-Key / bearer requirements.
+actions:
+  - target: $
+    update:
+      security:
+        - APIKeyHeader: []

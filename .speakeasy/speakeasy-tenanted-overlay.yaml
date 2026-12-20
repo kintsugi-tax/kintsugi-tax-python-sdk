@@ -1,0 +1,579 @@
+overlay: 1.0.0
+x-speakeasy-jsonpath: rfc9535
+info:
+  title: Tenanted SDK grouping, Api-Version defaults, and security scheme isolation
+  version: 0.0.1
+  description: >-
+    Applied to the public Tenanted OpenAPI document before it is merged with the
+    Customer API. Sets Api-Version defaults to the latest public release
+    2026-12-12, groups Tenanted operations under tenanted.* so existing v1
+    method names stay stable, and renames the Tenanted APIKeyHeader scheme so
+    merging does not overwrite the Customer X-API-KEY scheme. Does not add
+    endpoints or rewrite paths.
+actions:
+  # Schema default is currently 2026-07-21; public examples already use 2026-12-12.
+  - target: $["paths"][*][*]["parameters"][?(@.name == "Api-Version")]["schema"]
+    update:
+      default: "2026-12-12"
+  # Keep Tenanted Api-Key distinct from Customer X-API-KEY after merge.
+  - target: $["components"]["securitySchemes"]
+    update:
+      TenantedAPIKeyHeader:
+        type: apiKey
+        in: header
+        name: Api-Key
+  - target: $["components"]["securitySchemes"]["APIKeyHeader"]
+    remove: true
+  - target: $["paths"]["/addresses/suggestions"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/addresses/suggestions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.addresses
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/addresses/validate"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/addresses/validate"]["post"]
+    update:
+      x-speakeasy-group: tenanted.addresses
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/api-keys"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/api-keys"]["get"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+      security:
+        - TenantedAPIKeyHeader: []
+        - HTTPBearer: []
+  - target: $["paths"]["/api-keys"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/api-keys"]["post"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+      security:
+        - TenantedAPIKeyHeader: []
+        - HTTPBearer: []
+  - target: $["paths"]["/api-keys/{api_key_id}"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/api-keys/{api_key_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+      security:
+        - TenantedAPIKeyHeader: []
+        - HTTPBearer: []
+  - target: $["paths"]["/api-keys/{api_key_id}"]["delete"]["security"]
+    remove: true
+  - target: $["paths"]["/api-keys/{api_key_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+      security:
+        - TenantedAPIKeyHeader: []
+        - HTTPBearer: []
+  - target: $["paths"]["/attachments"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/attachments"]["get"]
+    update:
+      x-speakeasy-group: tenanted.attachments
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/connections"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/connections"]["get"]
+    update:
+      x-speakeasy-group: tenanted.connections
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/connections/{conn_id}/enable-tax-collection"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/connections/{conn_id}/enable-tax-collection"]["post"]
+    update:
+      x-speakeasy-group: tenanted.connections
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/credits"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/credits"]["get"]
+    update:
+      x-speakeasy-group: tenanted.credits
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/credits"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/credits"]["post"]
+    update:
+      x-speakeasy-group: tenanted.credits
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/customers"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/customers"]["post"]
+    update:
+      x-speakeasy-group: tenanted.customers
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/customers"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/customers"]["get"]
+    update:
+      x-speakeasy-group: tenanted.customers
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/customers/{customer_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/customers/{customer_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.customers
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/customers/{customer_id}"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/customers/{customer_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.customers
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/customers/{customer_id}"]["delete"]["security"]
+    remove: true
+  - target: $["paths"]["/customers/{customer_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.customers
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/customers/{customer_id}/tax-registrations"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/customers/{customer_id}/tax-registrations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.customers
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemption-requests"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/exemption-requests"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemption-requests"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/exemption-requests"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemption-requests/{request_id}/certificates"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/exemption-requests/{request_id}/certificates"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemption-requests/{request_id}/resend"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/exemption-requests/{request_id}/resend"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemptions"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/exemptions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemptions"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/exemptions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemptions/{exemption_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/exemptions/{exemption_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemptions/{exemption_id}"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/exemptions/{exemption_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemptions/{exemption_id}"]["delete"]["security"]
+    remove: true
+  - target: $["paths"]["/exemptions/{exemption_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates/{certificate_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates/{certificate_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/filings"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/filings"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/filings/backFilingRequest"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/filings/backFilingRequest"]["post"]
+    update:
+      x-speakeasy-group: tenanted.filings
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/filings/backFilingRequest/options"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/filings/backFilingRequest/options"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/filings/backFilingTerms/current"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/filings/backFilingTerms/current"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/filings/summary"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/filings/summary"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/filings/{filing_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/filings/{filing_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/filings/{filing_id}/approve"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/filings/{filing_id}/approve"]["post"]
+    update:
+      x-speakeasy-group: tenanted.filings
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/filings/{filing_id}/paymentInstructions"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/filings/{filing_id}/paymentInstructions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/imports/template"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/imports/template"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/imports/validate"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/imports/validate"]["post"]
+    update:
+      x-speakeasy-group: tenanted.imports
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/imports/{import_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/imports/{import_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/imports/{import_id}/error-file"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/imports/{import_id}/error-file"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/imports/{import_id}/ingest"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/imports/{import_id}/ingest"]["post"]
+    update:
+      x-speakeasy-group: tenanted.imports
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/nexus"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/nexus"]["get"]
+    update:
+      x-speakeasy-group: tenanted.nexus
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/nexus/{nexus_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/nexus/{nexus_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.nexus
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/organization-details"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/organization-details"]["get"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/organization-details"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/organization-details"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/organizations"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/organizations"]["get"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/physical-nexus"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/physical-nexus"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/physical-nexus"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/physical-nexus"]["post"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/physical-nexus/categories"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/physical-nexus/categories"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["delete"]["security"]
+    remove: true
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/products"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/products"]["post"]
+    update:
+      x-speakeasy-group: tenanted.products
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/products"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/products"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/products/bulk-approve"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/products/bulk-approve"]["post"]
+    update:
+      x-speakeasy-group: tenanted.products
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/products/categories"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/products/categories"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/products/{product_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/products/{product_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/products/{product_id}"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/products/{product_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.products
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/products/{product_id}"]["delete"]["security"]
+    remove: true
+  - target: $["paths"]["/products/{product_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.products
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registration-jurisdiction-fields"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/registration-jurisdiction-fields"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registration-jurisdictions"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/registration-jurisdictions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registrations"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/registrations"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registrations"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/registrations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registrations/{registration_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/registrations/{registration_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registrations/{registration_id}"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/registrations/{registration_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registrations/{registration_id}/attachments"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/registrations/{registration_id}/attachments"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registrations/{registration_id}/deregister"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/registrations/{registration_id}/deregister"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/registrations/{registration_id}/oss-countries"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/registrations/{registration_id}/oss-countries"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/tax-estimations"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/tax-estimations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.taxEstimations
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions/archive"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions/archive"]["post"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions/filings/{filing_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions/filings/{filing_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions/{transaction_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions/{transaction_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions/{transaction_id}"]["put"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions/{transaction_id}"]["put"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions/{transaction_id}"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions/{transaction_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions/{transaction_id}/related"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions/{transaction_id}/related"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/transactions/{transaction_id}/tax-only"]["patch"]["security"]
+    remove: true
+  - target: $["paths"]["/transactions/{transaction_id}/tax-only"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+      security:
+        - TenantedAPIKeyHeader: []
+  - target: $["paths"]["/users"]["get"]
+    update:
+      x-speakeasy-group: tenanted.users
