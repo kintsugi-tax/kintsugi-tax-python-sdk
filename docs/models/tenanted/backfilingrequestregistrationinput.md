@@ -1,0 +1,11 @@
+# BackFilingRequestRegistrationInput
+
+A registration and the periods to back-file under it.
+
+
+## Fields
+
+| Field                                                                                                                             | Type                                                                                                                              | Required                                                                                                                          | Description                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `registration_id`                                                                                                                 | *str*                                                                                                                             | :heavy_check_mark:                                                                                                                | The registration to back-file under.                                                                                              |
+| `periods`                                                                                                                         | List[[tenanted_backfilingrequestperiodinput.BackFilingRequestPeriodInput](../../models/tenanted/backfilingrequestperiodinput.md)] | :heavy_check_mark:                                                                                                                | The periods to back-file, each within the eligible options.                                                                       |

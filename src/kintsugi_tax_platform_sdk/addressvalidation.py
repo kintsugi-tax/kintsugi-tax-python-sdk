@@ -3,6 +3,16 @@
 from .basesdk import BaseSDK
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_address_validation_responses_validationerrorresponse as v1_backend_src_address_validation_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    addressbase as v1_addressbase,
+    addresssearchresponse as v1_addresssearchresponse,
+    countrycodeenum as v1_countrycodeenum,
+    validationaddress as v1_validationaddress,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -21,19 +31,21 @@ class AddressValidation(BaseSDK):
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         full_address: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.AddressSearchResponse]:
+    ) -> List[v1_addresssearchresponse.AddressSearchResponse]:
         r"""Search
 
         This API validates and enriches address information
         submitted by the user. It ensures that the address is standardized, accurate,
         and compliant with geographical and postal standards.
         The API also adds additional fields, such as county, when possible.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param phone: Phone number associated with the address.
         :param street_1: Primary street address.
@@ -59,7 +71,7 @@ class AddressValidation(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.AddressBase(
+        request = v1_addressbase.AddressBase(
             phone=phone,
             street_1=street_1,
             street_2=street_2,
@@ -85,9 +97,10 @@ class AddressValidation(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request, False, False, "json", models.AddressBase
+                request, False, False, "json", v1_addressbase.AddressBase
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -116,21 +129,27 @@ class AddressValidation(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(List[models.AddressSearchResponse], http_res)
+            return unmarshal_json_response(
+                List[v1_addresssearchresponse.AddressSearchResponse], http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcAddressValidationResponsesValidationErrorResponseData,
+                v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcAddressValidationResponsesValidationErrorResponse(
+            raise v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -150,19 +169,21 @@ class AddressValidation(BaseSDK):
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         full_address: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.AddressSearchResponse]:
+    ) -> List[v1_addresssearchresponse.AddressSearchResponse]:
         r"""Search
 
         This API validates and enriches address information
         submitted by the user. It ensures that the address is standardized, accurate,
         and compliant with geographical and postal standards.
         The API also adds additional fields, such as county, when possible.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param phone: Phone number associated with the address.
         :param street_1: Primary street address.
@@ -188,7 +209,7 @@ class AddressValidation(BaseSDK):
         else:
             base_url = self._get_url(base_url, url_variables)
 
-        request = models.AddressBase(
+        request = v1_addressbase.AddressBase(
             phone=phone,
             street_1=street_1,
             street_2=street_2,
@@ -214,9 +235,10 @@ class AddressValidation(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request, False, False, "json", models.AddressBase
+                request, False, False, "json", v1_addressbase.AddressBase
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -245,21 +267,27 @@ class AddressValidation(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(List[models.AddressSearchResponse], http_res)
+            return unmarshal_json_response(
+                List[v1_addresssearchresponse.AddressSearchResponse], http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcAddressValidationResponsesValidationErrorResponseData,
+                v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcAddressValidationResponsesValidationErrorResponse(
+            raise v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -296,6 +324,8 @@ class AddressValidation(BaseSDK):
         This improves accuracy, increases speed, reduces errors,
         and streamlines the data entry process.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
         :param line1: Primary address line, such as street name and number
         :param line2: Additional address details, such as an apartment or suite number
@@ -328,7 +358,7 @@ class AddressValidation(BaseSDK):
 
         request = models.SuggestionsV1AddressValidationSuggestionsPostRequest(
             x_organization_id=x_organization_id,
-            validation_address=models.ValidationAddress(
+            validation_address=v1_validationaddress.ValidationAddress(
                 line1=line1,
                 line2=line2,
                 line3=line3,
@@ -360,9 +390,10 @@ class AddressValidation(BaseSDK):
                 False,
                 False,
                 "json",
-                models.ValidationAddress,
+                v1_validationaddress.ValidationAddress,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -393,19 +424,23 @@ class AddressValidation(BaseSDK):
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(Any, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcAddressValidationResponsesValidationErrorResponseData,
+                v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcAddressValidationResponsesValidationErrorResponse(
+            raise v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -442,6 +477,8 @@ class AddressValidation(BaseSDK):
         This improves accuracy, increases speed, reduces errors,
         and streamlines the data entry process.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
         :param line1: Primary address line, such as street name and number
         :param line2: Additional address details, such as an apartment or suite number
@@ -474,7 +511,7 @@ class AddressValidation(BaseSDK):
 
         request = models.SuggestionsV1AddressValidationSuggestionsPostRequest(
             x_organization_id=x_organization_id,
-            validation_address=models.ValidationAddress(
+            validation_address=v1_validationaddress.ValidationAddress(
                 line1=line1,
                 line2=line2,
                 line3=line3,
@@ -506,9 +543,10 @@ class AddressValidation(BaseSDK):
                 False,
                 False,
                 "json",
-                models.ValidationAddress,
+                v1_validationaddress.ValidationAddress,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -539,19 +577,23 @@ class AddressValidation(BaseSDK):
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(Any, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcAddressValidationResponsesValidationErrorResponseData,
+                v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcAddressValidationResponsesValidationErrorResponse(
+            raise v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)

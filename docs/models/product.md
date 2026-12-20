@@ -3,15 +3,15 @@
 
 ## Supported Types
 
-### `models.ProductUpdate`
+### `v1_productupdate.ProductUpdate`
 
 ```python
-value: models.ProductUpdate = /* values here */
+value: v1_productupdate.ProductUpdate = /* values here */
 ```
 
-### `models.ProductUpdateV2`
+### `v1_productupdatev2.ProductUpdateV2`
 
 ```python
-value: models.ProductUpdateV2 = /* values here */
+value: v1_productupdatev2.ProductUpdateV2 = /* values here */
 ```
 

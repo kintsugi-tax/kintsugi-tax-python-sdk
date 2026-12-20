@@ -4,6 +4,19 @@ from .basesdk import BaseSDK
 from datetime import datetime
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_tax_estimation_responses_validationerrorresponse as v1_backend_src_tax_estimation_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    currencyenum as v1_currencyenum,
+    customerbasepublic as v1_customerbasepublic,
+    sourceenum as v1_sourceenum,
+    transactiondirectionenum as v1_transactiondirectionenum,
+    transactionestimatepublicrequest as v1_transactionestimatepublicrequest,
+    transactionestimateresponse as v1_transactionestimateresponse,
+    transactionitemestimatebase as v1_transactionitemestimatebase,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -18,43 +31,56 @@ class TaxEstimation(BaseSDK):
         x_organization_id: Nullable[str],
         date_: datetime,
         external_id: str,
-        currency: models.CurrencyEnum,
+        currency_enum: v1_currencyenum.CurrencyEnum,
         transaction_items: Union[
-            Iterable[models.TransactionItemEstimateBase],
-            Iterable[models.TransactionItemEstimateBaseTypedDict],
+            Iterable[v1_transactionitemestimatebase.TransactionItemEstimateBase],
+            Iterable[
+                v1_transactionitemestimatebase.TransactionItemEstimateBaseTypedDict
+            ],
         ],
         addresses: Union[
-            Iterable[models.TransactionEstimatePublicRequestAddress],
-            Iterable[models.TransactionEstimatePublicRequestAddressTypedDict],
+            Iterable[
+                v1_transactionestimatepublicrequest.TransactionEstimatePublicRequestAddress
+            ],
+            Iterable[
+                v1_transactionestimatepublicrequest.TransactionEstimatePublicRequestAddressTypedDict
+            ],
         ],
         simulate_nexus_met: Optional[bool] = None,
-        direction: Optional[models.TransactionDirectionEnum] = None,
+        transaction_direction_enum: Optional[
+            v1_transactiondirectionenum.TransactionDirectionEnum
+        ] = None,
         description: OptionalNullable[str] = UNSET,
-        source: OptionalNullable[models.SourceEnum] = UNSET,
+        source: OptionalNullable[v1_sourceenum.SourceEnum] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
         customer: OptionalNullable[
-            Union[models.CustomerBasePublic, models.CustomerBasePublicTypedDict]
+            Union[
+                v1_customerbasepublic.CustomerBasePublic,
+                v1_customerbasepublic.CustomerBasePublicTypedDict,
+            ]
         ] = UNSET,
         total_amount: Optional[float] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionEstimateResponse:
+    ) -> v1_transactionestimateresponse.TransactionEstimateResponse:
         r"""Estimate tax
 
         The Estimate Tax API calculates the estimated tax for a specific
         transaction based on the provided details, including organization nexus,
         transaction details, customer details, and addresses. Optionally simulates nexus being met for tax calculation purposes. The `simulate_nexus_met` parameter is deprecated and will be removed in future releases.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
         :param date_: The date of the transaction in ISO 8601 format (e.g., 2025-01-25T12:00:00Z).
         :param external_id: Unique identifier of this transaction in the source system.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param transaction_items: List of items involved in the transaction.
         :param addresses: List of addresses related to the transaction. At least one BILL_TO or SHIP_TO address must be provided. The address will be validated during estimation, and the transaction may be rejected if the address does not pass validation. The SHIP_TO will be preferred to use for determining tax liability.
         :param simulate_nexus_met: **Deprecated:** Use `simulate_active_registration` in the request body instead.
-        :param direction:
+        :param transaction_direction_enum:
         :param description: An optional description of the transaction.
         :param source: While currently not used, it may be used in the future to determine taxability. The source of the transaction (e.g., OTHER).
         :param marketplace: Indicates if the transaction involves a marketplace.
@@ -78,22 +104,26 @@ class TaxEstimation(BaseSDK):
         request = models.EstimateTaxV1TaxEstimatePostRequest(
             simulate_nexus_met=simulate_nexus_met,
             x_organization_id=x_organization_id,
-            transaction_estimate_public_request=models.TransactionEstimatePublicRequest(
-                direction=direction,
+            transaction_estimate_public_request=v1_transactionestimatepublicrequest.TransactionEstimatePublicRequest(
+                transaction_direction_enum=transaction_direction_enum,
                 date_=date_,
                 external_id=external_id,
-                currency=currency,
+                currency_enum=currency_enum,
                 description=description,
                 source=source,
                 marketplace=marketplace,
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.TransactionItemEstimateBase]
+                    transaction_items,
+                    List[v1_transactionitemestimatebase.TransactionItemEstimateBase],
                 ),
                 customer=utils.get_pydantic_model(
-                    customer, OptionalNullable[models.CustomerBasePublic]
+                    customer, OptionalNullable[v1_customerbasepublic.CustomerBasePublic]
                 ),
                 addresses=utils.get_pydantic_model(
-                    addresses, List[models.TransactionEstimatePublicRequestAddress]
+                    addresses,
+                    List[
+                        v1_transactionestimatepublicrequest.TransactionEstimatePublicRequestAddress
+                    ],
                 ),
                 total_amount=total_amount,
             ),
@@ -117,9 +147,10 @@ class TaxEstimation(BaseSDK):
                 False,
                 False,
                 "json",
-                models.TransactionEstimatePublicRequest,
+                v1_transactionestimatepublicrequest.TransactionEstimatePublicRequest,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -148,21 +179,27 @@ class TaxEstimation(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionEstimateResponse, http_res)
+            return unmarshal_json_response(
+                v1_transactionestimateresponse.TransactionEstimateResponse, http_res
+            )
         if utils.match_response(http_res, ["400", "401"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTaxEstimationResponsesValidationErrorResponseData,
+                v1_backend_src_tax_estimation_responses_validationerrorresponse.BackendSrcTaxEstimationResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTaxEstimationResponsesValidationErrorResponse(
+            raise v1_backend_src_tax_estimation_responses_validationerrorresponse.BackendSrcTaxEstimationResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, ["500", "503"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -178,43 +215,56 @@ class TaxEstimation(BaseSDK):
         x_organization_id: Nullable[str],
         date_: datetime,
         external_id: str,
-        currency: models.CurrencyEnum,
+        currency_enum: v1_currencyenum.CurrencyEnum,
         transaction_items: Union[
-            Iterable[models.TransactionItemEstimateBase],
-            Iterable[models.TransactionItemEstimateBaseTypedDict],
+            Iterable[v1_transactionitemestimatebase.TransactionItemEstimateBase],
+            Iterable[
+                v1_transactionitemestimatebase.TransactionItemEstimateBaseTypedDict
+            ],
         ],
         addresses: Union[
-            Iterable[models.TransactionEstimatePublicRequestAddress],
-            Iterable[models.TransactionEstimatePublicRequestAddressTypedDict],
+            Iterable[
+                v1_transactionestimatepublicrequest.TransactionEstimatePublicRequestAddress
+            ],
+            Iterable[
+                v1_transactionestimatepublicrequest.TransactionEstimatePublicRequestAddressTypedDict
+            ],
         ],
         simulate_nexus_met: Optional[bool] = None,
-        direction: Optional[models.TransactionDirectionEnum] = None,
+        transaction_direction_enum: Optional[
+            v1_transactiondirectionenum.TransactionDirectionEnum
+        ] = None,
         description: OptionalNullable[str] = UNSET,
-        source: OptionalNullable[models.SourceEnum] = UNSET,
+        source: OptionalNullable[v1_sourceenum.SourceEnum] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
         customer: OptionalNullable[
-            Union[models.CustomerBasePublic, models.CustomerBasePublicTypedDict]
+            Union[
+                v1_customerbasepublic.CustomerBasePublic,
+                v1_customerbasepublic.CustomerBasePublicTypedDict,
+            ]
         ] = UNSET,
         total_amount: Optional[float] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionEstimateResponse:
+    ) -> v1_transactionestimateresponse.TransactionEstimateResponse:
         r"""Estimate tax
 
         The Estimate Tax API calculates the estimated tax for a specific
         transaction based on the provided details, including organization nexus,
         transaction details, customer details, and addresses. Optionally simulates nexus being met for tax calculation purposes. The `simulate_nexus_met` parameter is deprecated and will be removed in future releases.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param x_organization_id: The unique identifier for the organization making the request
         :param date_: The date of the transaction in ISO 8601 format (e.g., 2025-01-25T12:00:00Z).
         :param external_id: Unique identifier of this transaction in the source system.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param transaction_items: List of items involved in the transaction.
         :param addresses: List of addresses related to the transaction. At least one BILL_TO or SHIP_TO address must be provided. The address will be validated during estimation, and the transaction may be rejected if the address does not pass validation. The SHIP_TO will be preferred to use for determining tax liability.
         :param simulate_nexus_met: **Deprecated:** Use `simulate_active_registration` in the request body instead.
-        :param direction:
+        :param transaction_direction_enum:
         :param description: An optional description of the transaction.
         :param source: While currently not used, it may be used in the future to determine taxability. The source of the transaction (e.g., OTHER).
         :param marketplace: Indicates if the transaction involves a marketplace.
@@ -238,22 +288,26 @@ class TaxEstimation(BaseSDK):
         request = models.EstimateTaxV1TaxEstimatePostRequest(
             simulate_nexus_met=simulate_nexus_met,
             x_organization_id=x_organization_id,
-            transaction_estimate_public_request=models.TransactionEstimatePublicRequest(
-                direction=direction,
+            transaction_estimate_public_request=v1_transactionestimatepublicrequest.TransactionEstimatePublicRequest(
+                transaction_direction_enum=transaction_direction_enum,
                 date_=date_,
                 external_id=external_id,
-                currency=currency,
+                currency_enum=currency_enum,
                 description=description,
                 source=source,
                 marketplace=marketplace,
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.TransactionItemEstimateBase]
+                    transaction_items,
+                    List[v1_transactionitemestimatebase.TransactionItemEstimateBase],
                 ),
                 customer=utils.get_pydantic_model(
-                    customer, OptionalNullable[models.CustomerBasePublic]
+                    customer, OptionalNullable[v1_customerbasepublic.CustomerBasePublic]
                 ),
                 addresses=utils.get_pydantic_model(
-                    addresses, List[models.TransactionEstimatePublicRequestAddress]
+                    addresses,
+                    List[
+                        v1_transactionestimatepublicrequest.TransactionEstimatePublicRequestAddress
+                    ],
                 ),
                 total_amount=total_amount,
             ),
@@ -277,9 +331,10 @@ class TaxEstimation(BaseSDK):
                 False,
                 False,
                 "json",
-                models.TransactionEstimatePublicRequest,
+                v1_transactionestimatepublicrequest.TransactionEstimatePublicRequest,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -308,21 +363,27 @@ class TaxEstimation(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionEstimateResponse, http_res)
+            return unmarshal_json_response(
+                v1_transactionestimateresponse.TransactionEstimateResponse, http_res
+            )
         if utils.match_response(http_res, ["400", "401"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTaxEstimationResponsesValidationErrorResponseData,
+                v1_backend_src_tax_estimation_responses_validationerrorresponse.BackendSrcTaxEstimationResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTaxEstimationResponsesValidationErrorResponse(
+            raise v1_backend_src_tax_estimation_responses_validationerrorresponse.BackendSrcTaxEstimationResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, ["500", "503"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
