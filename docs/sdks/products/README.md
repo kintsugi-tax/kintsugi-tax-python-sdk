@@ -155,7 +155,7 @@ with SDK(
 
 ### Response
 
-**[models.ProductCategoryRead](../../models/productcategoryread.md)**
+**[List[models.ProductCategoryRead]](../../models/.md)**
 
 ### Errors
 

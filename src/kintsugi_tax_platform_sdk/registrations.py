@@ -1515,7 +1515,10 @@ class Registrations(BaseSDK):
         *,
         registration_id: str,
         x_organization_id: Nullable[str],
-        file: str,
+        file: Union[
+            models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+            models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict,
+        ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1547,7 +1550,10 @@ class Registrations(BaseSDK):
             registration_id=registration_id,
             x_organization_id=x_organization_id,
             body_upload_registration_attachment_v1_registrations_registration_id_attachments_post=models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost(
-                file=file,
+                file=utils.get_pydantic_model(
+                    file,
+                    models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+                ),
             ),
         )
 
@@ -1620,7 +1626,10 @@ class Registrations(BaseSDK):
         *,
         registration_id: str,
         x_organization_id: Nullable[str],
-        file: str,
+        file: Union[
+            models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+            models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFileTypedDict,
+        ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1652,7 +1661,10 @@ class Registrations(BaseSDK):
             registration_id=registration_id,
             x_organization_id=x_organization_id,
             body_upload_registration_attachment_v1_registrations_registration_id_attachments_post=models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPost(
-                file=file,
+                file=utils.get_pydantic_model(
+                    file,
+                    models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile,
+                ),
             ),
         )
 
@@ -1740,7 +1752,7 @@ class Registrations(BaseSDK):
 
         :param registration_id: The unique identifier of the registration to deregister.
         :param x_organization_id: The unique identifier for the organization making the request
-        :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted.
+        :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date.
         :param reason: Reason a registration is being closed.
         :param request_id: Optional client-minted id for this confirm attempt.
         :param retries: Override the default retry configuration for this method
@@ -1861,7 +1873,7 @@ class Registrations(BaseSDK):
 
         :param registration_id: The unique identifier of the registration to deregister.
         :param x_organization_id: The unique identifier for the organization making the request
-        :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted.
+        :param closure_date: Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date.
         :param reason: Reason a registration is being closed.
         :param request_id: Optional client-minted id for this confirm attempt.
         :param retries: Override the default retry configuration for this method

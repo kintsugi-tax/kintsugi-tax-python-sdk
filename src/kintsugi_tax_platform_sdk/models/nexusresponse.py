@@ -79,11 +79,12 @@ class NexusResponseTypedDict(TypedDict):
 
     Registrations and filings may be SALES_AND_USE_TAX: one state account and
     one return can cover both taxes, and each is stored as a single row.
-    Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-    SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-    Swiss small-parcel threshold are separate obligations with their own met
-    dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-    tax registration covers it, and it has no account and no return of its own.
+    Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+    or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+    dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+    registration covers it, and it has no account and no return of its own.
+    LEASE_TAX is a city tax on leased goods, such as the
+    Chicago lease tax. It has its own account and return.
     """
     economic_nexus_met: NotRequired[bool]
     economic_nexus_met_date: NotRequired[Nullable[date]]
@@ -122,6 +123,7 @@ class NexusResponseTypedDict(TypedDict):
     - SEPARATE: the state always keeps use tax on its own registration
     - NONE: everything else, and always NONE on a row that is not use tax
     """
+    locality: NotRequired[Nullable[str]]
 
 
 class NexusResponse(BaseModel):
@@ -216,11 +218,12 @@ class NexusResponse(BaseModel):
 
     Registrations and filings may be SALES_AND_USE_TAX: one state account and
     one return can cover both taxes, and each is stored as a single row.
-    Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-    SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-    Swiss small-parcel threshold are separate obligations with their own met
-    dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-    tax registration covers it, and it has no account and no return of its own.
+    Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+    or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+    dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+    registration covers it, and it has no account and no return of its own.
+    LEASE_TAX is a city tax on leased goods, such as the
+    Chicago lease tax. It has its own account and return.
     """
 
     economic_nexus_met: Optional[bool] = False
@@ -288,6 +291,8 @@ class NexusResponse(BaseModel):
     - NONE: everything else, and always NONE on a row that is not use tax
     """
 
+    locality: OptionalNullable[str] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -336,6 +341,7 @@ class NexusResponse(BaseModel):
                 "ior_eligible_at_registration",
                 "requires_ior_number_to_register",
                 "use_tax_registration_path",
+                "locality",
             ]
         )
         nullable_fields = set(
@@ -367,6 +373,7 @@ class NexusResponse(BaseModel):
                 "disregarded_at",
                 "disregarded_by",
                 "disregarded_type",
+                "locality",
                 "marketplace_included",
             ]
         )
