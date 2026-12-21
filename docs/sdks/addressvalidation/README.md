@@ -18,14 +18,15 @@ This API validates and enriches address information
 
 <!-- UsageSnippet language="python" operationID="search_v1_address_validation_search_post" method="post" path="/v1/address_validation/search" -->
 ```python
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum
 
 
 with SDK(
     api_key_header="<YOUR_API_KEY_HERE>",
 ) as sdk:
 
-    res = sdk.address_validation.search(phone="555-123-4567", street_1="1600 Amphitheatre Parkway", street_2="Building 40", city="Mountain View", county="Santa Clara", state="CA", postal_code="94043", country=models.CountryCodeEnum.US, full_address="1600 Amphitheatre Parkway, Mountain View, CA 94043")
+    res = sdk.address_validation.search(phone="555-123-4567", street_1="1600 Amphitheatre Parkway", street_2="Building 40", city="Mountain View", county="Santa Clara", state="CA", postal_code="94043", country=v1_countrycodeenum.CountryCodeEnum.US, full_address="1600 Amphitheatre Parkway, Mountain View, CA 94043")
 
     # Handle response
     print(res)
@@ -43,22 +44,22 @@ with SDK(
 | `county`                                                                                           | *OptionalNullable[str]*                                                                            | :heavy_minus_sign:                                                                                 | County or district of the customer.                                                                |
 | `state`                                                                                            | *OptionalNullable[str]*                                                                            | :heavy_minus_sign:                                                                                 | State or province of the customer.                                                                 |
 | `postal_code`                                                                                      | *OptionalNullable[str]*                                                                            | :heavy_minus_sign:                                                                                 | ZIP or Postal code of the customer.                                                                |
-| `country`                                                                                          | [OptionalNullable[models.CountryCodeEnum]](../../models/countrycodeenum.md)                        | :heavy_minus_sign:                                                                                 | Country code in ISO 3166-1 alpha-2 format                                                          |
+| `country`                                                                                          | [OptionalNullable[v1_countrycodeenum.CountryCodeEnum]](../../models/v1/countrycodeenum.md)         | :heavy_minus_sign:                                                                                 | Country code in ISO 3166-1 alpha-2 format                                                          |
 | `full_address`                                                                                     | *OptionalNullable[str]*                                                                            | :heavy_minus_sign:                                                                                 | Complete address string of the customer, which can be used as an alternative to individual fields. |
 | `retries`                                                                                          | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                   | :heavy_minus_sign:                                                                                 | Configuration to override the default retry behavior of the client.                                |
 
 ### Response
 
-**[List[models.AddressSearchResponse]](../../models/.md)**
+**[List[v1_addresssearchresponse.AddressSearchResponse]](../../models/.md)**
 
 ### Errors
 
-| Error Type                                                         | Status Code                                                        | Content Type                                                       |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| errors.ErrorResponse                                               | 401                                                                | application/json                                                   |
-| errors.BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                | application/json                                                   |
-| errors.ErrorResponse                                               | 500                                                                | application/json                                                   |
-| errors.APIError                                                    | 4XX, 5XX                                                           | \*/\*                                                              |
+| Error Type                                                                                                                      | Status Code                                                                                                                     | Content Type                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                                                  | 401                                                                                                                             | application/json                                                                                                                |
+| v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                                                                             | application/json                                                                                                                |
+| v1_errorresponse.ErrorResponse                                                                                                  | 500                                                                                                                             | application/json                                                                                                                |
+| errors.APIError                                                                                                                 | 4XX, 5XX                                                                                                                        | \*/\*                                                                                                                           |
 
 ## suggestions
 
@@ -109,9 +110,9 @@ with SDK(
 
 ### Errors
 
-| Error Type                                                         | Status Code                                                        | Content Type                                                       |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| errors.ErrorResponse                                               | 401                                                                | application/json                                                   |
-| errors.BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                | application/json                                                   |
-| errors.ErrorResponse                                               | 500                                                                | application/json                                                   |
-| errors.APIError                                                    | 4XX, 5XX                                                           | \*/\*                                                              |
+| Error Type                                                                                                                      | Status Code                                                                                                                     | Content Type                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                                                  | 401                                                                                                                             | application/json                                                                                                                |
+| v1_backend_src_address_validation_responses_validationerrorresponse.BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                                                                             | application/json                                                                                                                |
+| v1_errorresponse.ErrorResponse                                                                                                  | 500                                                                                                                             | application/json                                                                                                                |
+| errors.APIError                                                                                                                 | 4XX, 5XX                                                                                                                        | \*/\*                                                                                                                           |

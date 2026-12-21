@@ -59,10 +59,10 @@ with SDK(
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
 
 ## get_physical
 
@@ -101,16 +101,16 @@ with SDK(
 
 ### Response
 
-**[models.PagePhysicalNexusRead](../../models/pagephysicalnexusread.md)**
+**[v1_page_physicalnexusread_.PagePhysicalNexusRead](../../models/v1/pagephysicalnexusread.md)**
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| errors.ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| errors.BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| errors.ErrorResponse                                   | 500                                                    | application/json                                       |
-| errors.APIError                                        | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                                                                             | Status Code                                                                                            | Content Type                                                                                           |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| v1_errorresponse.ErrorResponse                                                                         | 401, 404                                                                                               | application/json                                                                                       |
+| v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse | 422                                                                                                    | application/json                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                         | 500                                                                                                    | application/json                                                                                       |
+| errors.APIError                                                                                        | 4XX, 5XX                                                                                               | \*/\*                                                                                                  |
 
 ## create_physical
 
@@ -123,14 +123,15 @@ The Create Physical Nexus API allows you to create a new physical
 <!-- UsageSnippet language="python" operationID="create_physical_nexus_v1_nexus_physical_nexus_post" method="post" path="/v1/nexus/physical_nexus" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, physicalnexuscategory as v1_physicalnexuscategory, physicalnexussource as v1_physicalnexussource
 
 
 with SDK(
     api_key_header="<YOUR_API_KEY_HERE>",
 ) as sdk:
 
-    res = sdk.nexus.create_physical(x_organization_id="org_12345", country_code=models.CountryCodeEnum.US, state_code="CA", start_date=date.fromisoformat("2024-01-01"), category=models.PhysicalNexusCategory.PHYSICAL_BUSINESS_LOCATION, end_date=date.fromisoformat("2025-01-01"), external_id="ext_ABC123", source=models.PhysicalNexusSource.USER, street_1="123 Main Street", street_2="Suite 100", city="San Francisco", postal_code="94102")
+    res = sdk.nexus.create_physical(x_organization_id="org_12345", country_code_enum=v1_countrycodeenum.CountryCodeEnum.US, state_code="CA", start_date=date.fromisoformat("2024-01-01"), physical_nexus_category=v1_physicalnexuscategory.PhysicalNexusCategory.PHYSICAL_BUSINESS_LOCATION, end_date=date.fromisoformat("2025-01-01"), external_id="ext_ABC123", physical_nexus_source=v1_physicalnexussource.PhysicalNexusSource.USER, street_1="123 Main Street", street_2="Suite 100", city="San Francisco", postal_code="94102")
 
     # Handle response
     print(res)
@@ -139,34 +140,34 @@ with SDK(
 
 ### Parameters
 
-| Parameter                                                                               | Type                                                                                    | Required                                                                                | Description                                                                             | Example                                                                                 |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `x_organization_id`                                                                     | *Nullable[str]*                                                                         | :heavy_check_mark:                                                                      | The unique identifier for the organization making the request                           | org_12345                                                                               |
-| `country_code`                                                                          | [models.CountryCodeEnum](../../models/countrycodeenum.md)                               | :heavy_check_mark:                                                                      | N/A                                                                                     |                                                                                         |
-| `state_code`                                                                            | *str*                                                                                   | :heavy_check_mark:                                                                      | The state or province code in<br/>                            ISO 3166-2 format (e.g., CA). |                                                                                         |
-| `start_date`                                                                            | [datetime](https://docs.python.org/3/library/datetime.html#datetime-objects)            | :heavy_check_mark:                                                                      | The date when the nexus became<br/>                            effective (YYYY-MM-DD).  |                                                                                         |
-| `category`                                                                              | [models.PhysicalNexusCategory](../../models/physicalnexuscategory.md)                   | :heavy_check_mark:                                                                      | N/A                                                                                     |                                                                                         |
-| `end_date`                                                                              | [datetime](https://docs.python.org/3/library/datetime.html#datetime-objects)            | :heavy_minus_sign:                                                                      | The date when the<br/>                                        nexus ended, if applicable. |                                                                                         |
-| `external_id`                                                                           | *OptionalNullable[str]*                                                                 | :heavy_minus_sign:                                                                      | Optional<br/>                                        external identifier for the nexus. |                                                                                         |
-| `source`                                                                                | [Optional[models.PhysicalNexusSource]](../../models/physicalnexussource.md)             | :heavy_minus_sign:                                                                      | N/A                                                                                     |                                                                                         |
-| `street_1`                                                                              | *OptionalNullable[str]*                                                                 | :heavy_minus_sign:                                                                      | Primary street address for the physical presence location.                              |                                                                                         |
-| `street_2`                                                                              | *OptionalNullable[str]*                                                                 | :heavy_minus_sign:                                                                      | Additional street address details, such as suite or unit number.                        |                                                                                         |
-| `city`                                                                                  | *OptionalNullable[str]*                                                                 | :heavy_minus_sign:                                                                      | City of the physical presence location.                                                 |                                                                                         |
-| `postal_code`                                                                           | *OptionalNullable[str]*                                                                 | :heavy_minus_sign:                                                                      | ZIP or postal code of the physical presence location.                                   |                                                                                         |
-| `retries`                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                        | :heavy_minus_sign:                                                                      | Configuration to override the default retry behavior of the client.                     |                                                                                         |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `x_organization_id`                                                                            | *Nullable[str]*                                                                                | :heavy_check_mark:                                                                             | The unique identifier for the organization making the request                                  | org_12345                                                                                      |
+| `country_code_enum`                                                                            | [v1_countrycodeenum.CountryCodeEnum](../../models/v1/countrycodeenum.md)                       | :heavy_check_mark:                                                                             | N/A                                                                                            |                                                                                                |
+| `state_code`                                                                                   | *str*                                                                                          | :heavy_check_mark:                                                                             | The state or province code in<br/>                            ISO 3166-2 format (e.g., CA).    |                                                                                                |
+| `start_date`                                                                                   | [datetime](https://docs.python.org/3/library/datetime.html#datetime-objects)                   | :heavy_check_mark:                                                                             | The date when the nexus became<br/>                            effective (YYYY-MM-DD).         |                                                                                                |
+| `physical_nexus_category`                                                                      | [v1_physicalnexuscategory.PhysicalNexusCategory](../../models/v1/physicalnexuscategory.md)     | :heavy_check_mark:                                                                             | N/A                                                                                            |                                                                                                |
+| `end_date`                                                                                     | [datetime](https://docs.python.org/3/library/datetime.html#datetime-objects)                   | :heavy_minus_sign:                                                                             | The date when the<br/>                                        nexus ended, if applicable.      |                                                                                                |
+| `external_id`                                                                                  | *OptionalNullable[str]*                                                                        | :heavy_minus_sign:                                                                             | Optional<br/>                                        external identifier for the nexus.        |                                                                                                |
+| `physical_nexus_source`                                                                        | [Optional[v1_physicalnexussource.PhysicalNexusSource]](../../models/v1/physicalnexussource.md) | :heavy_minus_sign:                                                                             | N/A                                                                                            |                                                                                                |
+| `street_1`                                                                                     | *OptionalNullable[str]*                                                                        | :heavy_minus_sign:                                                                             | Primary street address for the physical presence location.                                     |                                                                                                |
+| `street_2`                                                                                     | *OptionalNullable[str]*                                                                        | :heavy_minus_sign:                                                                             | Additional street address details, such as suite or unit number.                               |                                                                                                |
+| `city`                                                                                         | *OptionalNullable[str]*                                                                        | :heavy_minus_sign:                                                                             | City of the physical presence location.                                                        |                                                                                                |
+| `postal_code`                                                                                  | *OptionalNullable[str]*                                                                        | :heavy_minus_sign:                                                                             | ZIP or postal code of the physical presence location.                                          |                                                                                                |
+| `retries`                                                                                      | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                               | :heavy_minus_sign:                                                                             | Configuration to override the default retry behavior of the client.                            |                                                                                                |
 
 ### Response
 
-**[models.PhysicalNexusRead](../../models/physicalnexusread.md)**
+**[v1_physicalnexusread.PhysicalNexusRead](../../models/v1/physicalnexusread.md)**
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| errors.ErrorResponse                                   | 401                                                    | application/json                                       |
-| errors.BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| errors.ErrorResponse                                   | 500                                                    | application/json                                       |
-| errors.APIError                                        | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                                                                             | Status Code                                                                                            | Content Type                                                                                           |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| v1_errorresponse.ErrorResponse                                                                         | 401                                                                                                    | application/json                                                                                       |
+| v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse | 422                                                                                                    | application/json                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                         | 500                                                                                                    | application/json                                                                                       |
+| errors.APIError                                                                                        | 4XX, 5XX                                                                                               | \*/\*                                                                                                  |
 
 ## get_physical_nexus_categories_v1_nexus_physical_nexus_categories_get
 
@@ -192,23 +193,23 @@ with SDK(
 
 ### Parameters
 
-| Parameter                                                                   | Type                                                                        | Required                                                                    | Description                                                                 | Example                                                                     |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `x_organization_id`                                                         | *Nullable[str]*                                                             | :heavy_check_mark:                                                          | The unique identifier for the organization making the request               | org_12345                                                                   |
-| `country_code`                                                              | [OptionalNullable[models.CountryCodeEnum]](../../models/countrycodeenum.md) | :heavy_minus_sign:                                                          | N/A                                                                         |                                                                             |
-| `state_code`                                                                | *OptionalNullable[str]*                                                     | :heavy_minus_sign:                                                          | N/A                                                                         |                                                                             |
-| `retries`                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)            | :heavy_minus_sign:                                                          | Configuration to override the default retry behavior of the client.         |                                                                             |
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                | Example                                                                                    |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `x_organization_id`                                                                        | *Nullable[str]*                                                                            | :heavy_check_mark:                                                                         | The unique identifier for the organization making the request                              | org_12345                                                                                  |
+| `country_code`                                                                             | [OptionalNullable[v1_countrycodeenum.CountryCodeEnum]](../../models/v1/countrycodeenum.md) | :heavy_minus_sign:                                                                         | N/A                                                                                        |                                                                                            |
+| `state_code`                                                                               | *OptionalNullable[str]*                                                                    | :heavy_minus_sign:                                                                         | N/A                                                                                        |                                                                                            |
+| `retries`                                                                                  | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                           | :heavy_minus_sign:                                                                         | Configuration to override the default retry behavior of the client.                        |                                                                                            |
 
 ### Response
 
-**[List[models.PhysicalNexusCategories]](../../models/.md)**
+**[List[v1_physicalnexuscategories.PhysicalNexusCategories]](../../models/.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
 
 ## delete_physical_nexus
 
@@ -247,12 +248,12 @@ with SDK(
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| errors.ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| errors.BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| errors.ErrorResponse                                   | 500                                                    | application/json                                       |
-| errors.APIError                                        | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                                                                             | Status Code                                                                                            | Content Type                                                                                           |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| v1_errorresponse.ErrorResponse                                                                         | 401, 404                                                                                               | application/json                                                                                       |
+| v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse | 422                                                                                                    | application/json                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                         | 500                                                                                                    | application/json                                                                                       |
+| errors.APIError                                                                                        | 4XX, 5XX                                                                                               | \*/\*                                                                                                  |
 
 ## update_physical_nexus
 
@@ -264,14 +265,15 @@ The Update Physical Nexus API allows you to modify the details of
 <!-- UsageSnippet language="python" operationID="update_physical_nexus_v1_nexus_physical_nexus__physical_nexus_id__put" method="put" path="/v1/nexus/physical_nexus/{physical_nexus_id}" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import physicalnexuscategory as v1_physicalnexuscategory
 
 
 with SDK(
     api_key_header="<YOUR_API_KEY_HERE>",
 ) as sdk:
 
-    res = sdk.nexus.update_physical_nexus(physical_nexus_id="<id>", x_organization_id="org_12345", start_date=date.fromisoformat("2024-01-01"), category=models.PhysicalNexusCategory.PHYSICAL_BUSINESS_LOCATION, end_date=date.fromisoformat("2025-01-01"), street_1="123 Main Street", street_2="Suite 100", city="San Francisco", postal_code="94102")
+    res = sdk.nexus.update_physical_nexus(physical_nexus_id="<id>", x_organization_id="org_12345", start_date=date.fromisoformat("2024-01-01"), physical_nexus_category=v1_physicalnexuscategory.PhysicalNexusCategory.PHYSICAL_BUSINESS_LOCATION, end_date=date.fromisoformat("2025-01-01"), street_1="123 Main Street", street_2="Suite 100", city="San Francisco", postal_code="94102")
 
     # Handle response
     print(res)
@@ -285,7 +287,7 @@ with SDK(
 | `physical_nexus_id`                                                                               | *str*                                                                                             | :heavy_check_mark:                                                                                | The unique identifier of the physical<br/>                                nexus to update.        |                                                                                                   |
 | `x_organization_id`                                                                               | *Nullable[str]*                                                                                   | :heavy_check_mark:                                                                                | The unique identifier for the organization making the request                                     | org_12345                                                                                         |
 | `start_date`                                                                                      | [datetime](https://docs.python.org/3/library/datetime.html#datetime-objects)                      | :heavy_check_mark:                                                                                | The date when the nexus became<br/>                                effective (YYYY-MM-DD).        |                                                                                                   |
-| `category`                                                                                        | [models.PhysicalNexusCategory](../../models/physicalnexuscategory.md)                             | :heavy_check_mark:                                                                                | N/A                                                                                               |                                                                                                   |
+| `physical_nexus_category`                                                                         | [v1_physicalnexuscategory.PhysicalNexusCategory](../../models/v1/physicalnexuscategory.md)        | :heavy_check_mark:                                                                                | N/A                                                                                               |                                                                                                   |
 | `end_date`                                                                                        | [datetime](https://docs.python.org/3/library/datetime.html#datetime-objects)                      | :heavy_minus_sign:                                                                                | The date when the<br/>                                        nexus ends, if applicable (YYYY-MM-DD). |                                                                                                   |
 | `street_1`                                                                                        | *OptionalNullable[str]*                                                                           | :heavy_minus_sign:                                                                                | Primary street address for the physical presence location.                                        |                                                                                                   |
 | `street_2`                                                                                        | *OptionalNullable[str]*                                                                           | :heavy_minus_sign:                                                                                | Additional street address details, such as suite or unit number.                                  |                                                                                                   |
@@ -295,16 +297,16 @@ with SDK(
 
 ### Response
 
-**[models.PhysicalNexusRead](../../models/physicalnexusread.md)**
+**[v1_physicalnexusread.PhysicalNexusRead](../../models/v1/physicalnexusread.md)**
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| errors.ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| errors.BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| errors.ErrorResponse                                   | 500                                                    | application/json                                       |
-| errors.APIError                                        | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                                                                             | Status Code                                                                                            | Content Type                                                                                           |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| v1_errorresponse.ErrorResponse                                                                         | 401, 404                                                                                               | application/json                                                                                       |
+| v1_backend_src_nexus_responses_validationerrorresponse.BackendSrcNexusResponsesValidationErrorResponse | 422                                                                                                    | application/json                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                         | 500                                                                                                    | application/json                                                                                       |
+| errors.APIError                                                                                        | 4XX, 5XX                                                                                               | \*/\*                                                                                                  |
 
 ## get_nexus_details_for_id_v1_nexus_nexus_id_get
 
@@ -338,11 +340,11 @@ with SDK(
 
 ### Response
 
-**[models.NexusResponse](../../models/nexusresponse.md)**
+**[v1_nexusresponse.NexusResponse](../../models/v1/nexusresponse.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |

@@ -4,6 +4,34 @@ from .basesdk import BaseSDK
 from datetime import date, datetime
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_customers_responses_validationerrorresponse as v1_backend_src_customers_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+    httpvalidationerror as v1_httpvalidationerror,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    addressstatus as v1_addressstatus,
+    countrycodeenum as v1_countrycodeenum,
+    currencyenum as v1_currencyenum,
+    customercreate as v1_customercreate,
+    customerread as v1_customerread,
+    customertaxregistrationread as v1_customertaxregistrationread,
+    customerupdate as v1_customerupdate,
+    documenttypeenum as v1_documenttypeenum,
+    exemptionrequired as v1_exemptionrequired,
+    page_customerread_ as v1_page_customerread_,
+    processingstatusenum as v1_processingstatusenum,
+    sourceenum as v1_sourceenum,
+    statusenum as v1_statusenum,
+    taxliabilitysourceenum as v1_taxliabilitysourceenum,
+    transactioncreate as v1_transactioncreate,
+    transactionembeddedexemption as v1_transactionembeddedexemption,
+    transactionexemptstatusenum as v1_transactionexemptstatusenum,
+    transactionitemcreateupdate as v1_transactionitemcreateupdate,
+    transactionread as v1_transactionread,
+    transactionrefundstatus as v1_transactionrefundstatus,
+    transactionstatusenum as v1_transactionstatusenum,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -33,12 +61,14 @@ class Customers(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageCustomerRead:
+    ) -> v1_page_customerread_.PageCustomerRead:
         r"""Get customers
 
         The Get Customers API retrieves
         a paginated list of customers based on specified filters.
         This API allows searching, filtering by country and state, and sorting the results.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param search_query: Search term to filter customers by name or other details
@@ -92,6 +122,7 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -120,20 +151,27 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageCustomerRead, http_res)
+            return unmarshal_json_response(
+                v1_page_customerread_.PageCustomerRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcCustomersResponsesValidationErrorResponseData, http_res
+                v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcCustomersResponsesValidationErrorResponse(
+            raise v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -164,12 +202,14 @@ class Customers(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageCustomerRead:
+    ) -> v1_page_customerread_.PageCustomerRead:
         r"""Get customers
 
         The Get Customers API retrieves
         a paginated list of customers based on specified filters.
         This API allows searching, filtering by country and state, and sorting the results.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param search_query: Search term to filter customers by name or other details
@@ -223,6 +263,7 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -251,20 +292,27 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageCustomerRead, http_res)
+            return unmarshal_json_response(
+                v1_page_customerread_.PageCustomerRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcCustomersResponsesValidationErrorResponseData, http_res
+                v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcCustomersResponsesValidationErrorResponse(
+            raise v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -285,33 +333,37 @@ class Customers(BaseSDK):
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         full_address: OptionalNullable[str] = UNSET,
         name: OptionalNullable[str] = UNSET,
         external_id: OptionalNullable[str] = UNSET,
-        status: Optional[models.StatusEnum] = None,
+        status_enum: Optional[v1_statusenum.StatusEnum] = None,
         email: OptionalNullable[str] = UNSET,
         company_name: OptionalNullable[str] = UNSET,
-        source: OptionalNullable[models.SourceEnum] = UNSET,
+        source: OptionalNullable[v1_sourceenum.SourceEnum] = UNSET,
         connection_id: OptionalNullable[str] = UNSET,
-        address_status: Optional[models.AddressStatus] = None,
+        address_status: Optional[v1_addressstatus.AddressStatus] = None,
         registration_number: OptionalNullable[str] = UNSET,
         external_friendly_id: OptionalNullable[str] = UNSET,
         customer_tax_registrations: Optional[
             Union[
-                Iterable[models.CustomerTaxRegistrationRead],
-                Iterable[models.CustomerTaxRegistrationReadTypedDict],
+                Iterable[v1_customertaxregistrationread.CustomerTaxRegistrationRead],
+                Iterable[
+                    v1_customertaxregistrationread.CustomerTaxRegistrationReadTypedDict
+                ],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerRead:
+    ) -> v1_customerread.CustomerRead:
         r"""Create customer
 
         The Create Customer API enables the creation of a new customer record with essential
         details like name, contact information, and address, along with optional metadata.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param phone: Customer's phone number
@@ -325,7 +377,7 @@ class Customers(BaseSDK):
         :param full_address: Complete address string of the customer, which can be used as an alternative to individual fields.
         :param name: Name of the customer.
         :param external_id: External identifier associated with the customer.
-        :param status:
+        :param status_enum:
         :param email: Customer's email address
         :param company_name: Registered or legal business name of the customer.
         :param source: Source of the customer's record.
@@ -351,7 +403,7 @@ class Customers(BaseSDK):
 
         request = models.CreateCustomerV1CustomersPostRequest(
             x_organization_id=x_organization_id,
-            customer_create=models.CustomerCreate(
+            customer_create=v1_customercreate.CustomerCreate(
                 phone=phone,
                 street_1=street_1,
                 street_2=street_2,
@@ -363,7 +415,7 @@ class Customers(BaseSDK):
                 full_address=full_address,
                 name=name,
                 external_id=external_id,
-                status=status,
+                status_enum=status_enum,
                 email=email,
                 company_name=company_name,
                 source=source,
@@ -373,7 +425,9 @@ class Customers(BaseSDK):
                 external_friendly_id=external_friendly_id,
                 customer_tax_registrations=utils.get_pydantic_model(
                     customer_tax_registrations,
-                    Optional[List[models.CustomerTaxRegistrationRead]],
+                    Optional[
+                        List[v1_customertaxregistrationread.CustomerTaxRegistrationRead]
+                    ],
                 ),
             ),
         )
@@ -392,9 +446,14 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.customer_create, False, False, "json", models.CustomerCreate
+                request.customer_create,
+                False,
+                False,
+                "json",
+                v1_customercreate.CustomerCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -423,20 +482,25 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CustomerRead, http_res)
+            return unmarshal_json_response(v1_customerread.CustomerRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcCustomersResponsesValidationErrorResponseData, http_res
+                v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcCustomersResponsesValidationErrorResponse(
+            raise v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -457,33 +521,37 @@ class Customers(BaseSDK):
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         full_address: OptionalNullable[str] = UNSET,
         name: OptionalNullable[str] = UNSET,
         external_id: OptionalNullable[str] = UNSET,
-        status: Optional[models.StatusEnum] = None,
+        status_enum: Optional[v1_statusenum.StatusEnum] = None,
         email: OptionalNullable[str] = UNSET,
         company_name: OptionalNullable[str] = UNSET,
-        source: OptionalNullable[models.SourceEnum] = UNSET,
+        source: OptionalNullable[v1_sourceenum.SourceEnum] = UNSET,
         connection_id: OptionalNullable[str] = UNSET,
-        address_status: Optional[models.AddressStatus] = None,
+        address_status: Optional[v1_addressstatus.AddressStatus] = None,
         registration_number: OptionalNullable[str] = UNSET,
         external_friendly_id: OptionalNullable[str] = UNSET,
         customer_tax_registrations: Optional[
             Union[
-                Iterable[models.CustomerTaxRegistrationRead],
-                Iterable[models.CustomerTaxRegistrationReadTypedDict],
+                Iterable[v1_customertaxregistrationread.CustomerTaxRegistrationRead],
+                Iterable[
+                    v1_customertaxregistrationread.CustomerTaxRegistrationReadTypedDict
+                ],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerRead:
+    ) -> v1_customerread.CustomerRead:
         r"""Create customer
 
         The Create Customer API enables the creation of a new customer record with essential
         details like name, contact information, and address, along with optional metadata.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param phone: Customer's phone number
@@ -497,7 +565,7 @@ class Customers(BaseSDK):
         :param full_address: Complete address string of the customer, which can be used as an alternative to individual fields.
         :param name: Name of the customer.
         :param external_id: External identifier associated with the customer.
-        :param status:
+        :param status_enum:
         :param email: Customer's email address
         :param company_name: Registered or legal business name of the customer.
         :param source: Source of the customer's record.
@@ -523,7 +591,7 @@ class Customers(BaseSDK):
 
         request = models.CreateCustomerV1CustomersPostRequest(
             x_organization_id=x_organization_id,
-            customer_create=models.CustomerCreate(
+            customer_create=v1_customercreate.CustomerCreate(
                 phone=phone,
                 street_1=street_1,
                 street_2=street_2,
@@ -535,7 +603,7 @@ class Customers(BaseSDK):
                 full_address=full_address,
                 name=name,
                 external_id=external_id,
-                status=status,
+                status_enum=status_enum,
                 email=email,
                 company_name=company_name,
                 source=source,
@@ -545,7 +613,9 @@ class Customers(BaseSDK):
                 external_friendly_id=external_friendly_id,
                 customer_tax_registrations=utils.get_pydantic_model(
                     customer_tax_registrations,
-                    Optional[List[models.CustomerTaxRegistrationRead]],
+                    Optional[
+                        List[v1_customertaxregistrationread.CustomerTaxRegistrationRead]
+                    ],
                 ),
             ),
         )
@@ -564,9 +634,14 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.customer_create, False, False, "json", models.CustomerCreate
+                request.customer_create,
+                False,
+                False,
+                "json",
+                v1_customercreate.CustomerCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -595,20 +670,25 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CustomerRead, http_res)
+            return unmarshal_json_response(v1_customerread.CustomerRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcCustomersResponsesValidationErrorResponseData, http_res
+                v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcCustomersResponsesValidationErrorResponse(
+            raise v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -627,12 +707,14 @@ class Customers(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerRead:
+    ) -> v1_customerread.CustomerRead:
         r"""Get customer by external id
 
         The Get Customer By External ID API retrieves the details of a single customer using
         their external identifier. This endpoint is useful for accessing customer data when only
         an external ID is available.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param external_id: The external identifier of the customer to retrieve.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -670,6 +752,7 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -698,12 +781,12 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CustomerRead, http_res)
+            return unmarshal_json_response(v1_customerread.CustomerRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -722,12 +805,14 @@ class Customers(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerRead:
+    ) -> v1_customerread.CustomerRead:
         r"""Get customer by external id
 
         The Get Customer By External ID API retrieves the details of a single customer using
         their external identifier. This endpoint is useful for accessing customer data when only
         an external ID is available.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param external_id: The external identifier of the customer to retrieve.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -765,6 +850,7 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -793,12 +879,12 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CustomerRead, http_res)
+            return unmarshal_json_response(v1_customerread.CustomerRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -817,12 +903,14 @@ class Customers(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerRead:
+    ) -> v1_customerread.CustomerRead:
         r"""Get customer by id
 
         The Get Customer By ID API retrieves the details of a single customer
         using their unique identifier. It returns customer-specific data,
         including contact information, address, name and metadata, etc.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param customer_id: Unique identifier of the customer
         :param x_organization_id: The unique identifier for the organization making the request
@@ -860,6 +948,7 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -888,12 +977,12 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CustomerRead, http_res)
+            return unmarshal_json_response(v1_customerread.CustomerRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -912,12 +1001,14 @@ class Customers(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerRead:
+    ) -> v1_customerread.CustomerRead:
         r"""Get customer by id
 
         The Get Customer By ID API retrieves the details of a single customer
         using their unique identifier. It returns customer-specific data,
         including contact information, address, name and metadata, etc.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param customer_id: Unique identifier of the customer
         :param x_organization_id: The unique identifier for the organization making the request
@@ -955,6 +1046,7 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -983,12 +1075,12 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CustomerRead, http_res)
+            return unmarshal_json_response(v1_customerread.CustomerRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, ["404", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1010,26 +1102,28 @@ class Customers(BaseSDK):
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         full_address: OptionalNullable[str] = UNSET,
         name: OptionalNullable[str] = UNSET,
-        status: OptionalNullable[models.StatusEnum] = UNSET,
+        status: OptionalNullable[v1_statusenum.StatusEnum] = UNSET,
         email: OptionalNullable[str] = UNSET,
         company_name: OptionalNullable[str] = UNSET,
-        source: OptionalNullable[models.SourceEnum] = UNSET,
-        address_status: Optional[models.AddressStatus] = None,
+        source: OptionalNullable[v1_sourceenum.SourceEnum] = UNSET,
+        address_status: Optional[v1_addressstatus.AddressStatus] = None,
         external_id: OptionalNullable[str] = UNSET,
         external_friendly_id: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerRead:
+    ) -> v1_customerread.CustomerRead:
         r"""Update customer
 
         The Update Customer API allows you to modify an existing customer's
         information using their unique identifier,
         enabling updates to their details as needed.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param customer_id: Unique identifier of the customer to be retrieved.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1068,7 +1162,7 @@ class Customers(BaseSDK):
         request = models.UpdateCustomerV1CustomersCustomerIDPutRequest(
             customer_id=customer_id,
             x_organization_id=x_organization_id,
-            customer_update=models.CustomerUpdate(
+            customer_update=v1_customerupdate.CustomerUpdate(
                 phone=phone,
                 street_1=street_1,
                 street_2=street_2,
@@ -1103,9 +1197,14 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.customer_update, False, False, "json", models.CustomerUpdate
+                request.customer_update,
+                False,
+                False,
+                "json",
+                v1_customerupdate.CustomerUpdate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1134,20 +1233,25 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CustomerRead, http_res)
+            return unmarshal_json_response(v1_customerread.CustomerRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcCustomersResponsesValidationErrorResponseData, http_res
+                v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcCustomersResponsesValidationErrorResponse(
+            raise v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1169,26 +1273,28 @@ class Customers(BaseSDK):
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         full_address: OptionalNullable[str] = UNSET,
         name: OptionalNullable[str] = UNSET,
-        status: OptionalNullable[models.StatusEnum] = UNSET,
+        status: OptionalNullable[v1_statusenum.StatusEnum] = UNSET,
         email: OptionalNullable[str] = UNSET,
         company_name: OptionalNullable[str] = UNSET,
-        source: OptionalNullable[models.SourceEnum] = UNSET,
-        address_status: Optional[models.AddressStatus] = None,
+        source: OptionalNullable[v1_sourceenum.SourceEnum] = UNSET,
+        address_status: Optional[v1_addressstatus.AddressStatus] = None,
         external_id: OptionalNullable[str] = UNSET,
         external_friendly_id: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CustomerRead:
+    ) -> v1_customerread.CustomerRead:
         r"""Update customer
 
         The Update Customer API allows you to modify an existing customer's
         information using their unique identifier,
         enabling updates to their details as needed.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param customer_id: Unique identifier of the customer to be retrieved.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1227,7 +1333,7 @@ class Customers(BaseSDK):
         request = models.UpdateCustomerV1CustomersCustomerIDPutRequest(
             customer_id=customer_id,
             x_organization_id=x_organization_id,
-            customer_update=models.CustomerUpdate(
+            customer_update=v1_customerupdate.CustomerUpdate(
                 phone=phone,
                 street_1=street_1,
                 street_2=street_2,
@@ -1262,9 +1368,14 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.customer_update, False, False, "json", models.CustomerUpdate
+                request.customer_update,
+                False,
+                False,
+                "json",
+                v1_customerupdate.CustomerUpdate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1293,20 +1404,25 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CustomerRead, http_res)
+            return unmarshal_json_response(v1_customerread.CustomerRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcCustomersResponsesValidationErrorResponseData, http_res
+                v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcCustomersResponsesValidationErrorResponse(
+            raise v1_backend_src_customers_responses_validationerrorresponse.BackendSrcCustomersResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1332,6 +1448,8 @@ class Customers(BaseSDK):
 
         Get a list of transactions for a customer by their unique ID. When pagination params are provided, this endpoint returns a paginated response. When omitted, it returns the legacy list response format (deprecated).
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param customer_id:
         :param x_organization_id: The unique identifier for the organization making the request
         :param page:
@@ -1372,6 +1490,7 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1406,9 +1525,9 @@ class Customers(BaseSDK):
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1434,6 +1553,8 @@ class Customers(BaseSDK):
 
         Get a list of transactions for a customer by their unique ID. When pagination params are provided, this endpoint returns a paginated response. When omitted, it returns the legacy list response format (deprecated).
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param customer_id:
         :param x_organization_id: The unique identifier for the organization making the request
         :param page:
@@ -1474,6 +1595,7 @@ class Customers(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1508,9 +1630,9 @@ class Customers(BaseSDK):
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1529,33 +1651,44 @@ class Customers(BaseSDK):
         external_id: str,
         date_: datetime,
         addresses: Union[
-            models.TransactionCreateAddresses,
-            models.TransactionCreateAddressesTypedDict,
+            v1_transactioncreate.TransactionCreateAddresses,
+            v1_transactioncreate.TransactionCreateAddressesTypedDict,
         ],
         transaction_items: Union[
-            Iterable[models.TransactionItemCreateUpdate],
-            Iterable[models.TransactionItemCreateUpdateTypedDict],
+            Iterable[v1_transactionitemcreateupdate.TransactionItemCreateUpdate],
+            Iterable[
+                v1_transactionitemcreateupdate.TransactionItemCreateUpdateTypedDict
+            ],
         ],
         requires_exemption: OptionalNullable[
-            Union[models.ExemptionRequired, models.ExemptionRequiredTypedDict]
+            Union[
+                v1_exemptionrequired.ExemptionRequired,
+                v1_exemptionrequired.ExemptionRequiredTypedDict,
+            ]
         ] = UNSET,
         shop_date: OptionalNullable[date] = UNSET,
         shop_date_tz: OptionalNullable[str] = UNSET,
         description: OptionalNullable[str] = UNSET,
-        refund_status: OptionalNullable[models.TransactionRefundStatus] = UNSET,
+        refund_status: OptionalNullable[
+            v1_transactionrefundstatus.TransactionRefundStatus
+        ] = UNSET,
         total_amount: Optional[
             Union[
-                models.TransactionCreateTotalAmount,
-                models.TransactionCreateTotalAmountTypedDict,
+                v1_transactioncreate.TransactionCreateTotalAmount,
+                v1_transactioncreate.TransactionCreateTotalAmountTypedDict,
             ]
         ] = None,
         customer_id: OptionalNullable[str] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
-        exempt: OptionalNullable[models.TransactionExemptStatusEnum] = UNSET,
+        exempt: OptionalNullable[
+            v1_transactionexemptstatusenum.TransactionExemptStatusEnum
+        ] = UNSET,
         exemptions: OptionalNullable[
             Union[
-                Iterable[models.TransactionEmbeddedExemption],
-                Iterable[models.TransactionEmbeddedExemptionTypedDict],
+                Iterable[v1_transactionembeddedexemption.TransactionEmbeddedExemption],
+                Iterable[
+                    v1_transactionembeddedexemption.TransactionEmbeddedExemptionTypedDict
+                ],
             ]
         ] = UNSET,
         related_to: OptionalNullable[str] = UNSET,
@@ -1564,113 +1697,130 @@ class Customers(BaseSDK):
         external_friendly_id: OptionalNullable[str] = UNSET,
         total_tax_amount_imported: Optional[
             Union[
-                models.TransactionCreateTotalTaxAmountImported,
-                models.TransactionCreateTotalTaxAmountImportedTypedDict,
+                v1_transactioncreate.TransactionCreateTotalTaxAmountImported,
+                v1_transactioncreate.TransactionCreateTotalTaxAmountImportedTypedDict,
             ]
         ] = None,
         tax_rate_imported: Optional[
             Union[
-                models.TransactionCreateTaxRateImported,
-                models.TransactionCreateTaxRateImportedTypedDict,
+                v1_transactioncreate.TransactionCreateTaxRateImported,
+                v1_transactioncreate.TransactionCreateTaxRateImportedTypedDict,
             ]
         ] = None,
         total_tax_amount_calculated: Optional[
             Union[
-                models.TransactionCreateTotalTaxAmountCalculated,
-                models.TransactionCreateTotalTaxAmountCalculatedTypedDict,
+                v1_transactioncreate.TransactionCreateTotalTaxAmountCalculated,
+                v1_transactioncreate.TransactionCreateTotalTaxAmountCalculatedTypedDict,
             ]
         ] = None,
         tax_rate_calculated: Optional[
             Union[
-                models.TransactionCreateTaxRateCalculated,
-                models.TransactionCreateTaxRateCalculatedTypedDict,
+                v1_transactioncreate.TransactionCreateTaxRateCalculated,
+                v1_transactioncreate.TransactionCreateTaxRateCalculatedTypedDict,
             ]
         ] = None,
         total_tax_liability_amount: Optional[
             Union[
-                models.TransactionCreateTotalTaxLiabilityAmount,
-                models.TransactionCreateTotalTaxLiabilityAmountTypedDict,
+                v1_transactioncreate.TransactionCreateTotalTaxLiabilityAmount,
+                v1_transactioncreate.TransactionCreateTotalTaxLiabilityAmountTypedDict,
             ]
         ] = None,
-        tax_liability_source: OptionalNullable[models.TaxLiabilitySourceEnum] = UNSET,
+        tax_liability_source: OptionalNullable[
+            v1_taxliabilitysourceenum.TaxLiabilitySourceEnum
+        ] = UNSET,
         taxable_amount: Optional[
             Union[
-                models.TransactionCreateTaxableAmount,
-                models.TransactionCreateTaxableAmountTypedDict,
+                v1_transactioncreate.TransactionCreateTaxableAmount,
+                v1_transactioncreate.TransactionCreateTaxableAmountTypedDict,
             ]
         ] = None,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
-        currency: Optional[models.CurrencyEnum] = None,
+        currency_enum: Optional[v1_currencyenum.CurrencyEnum] = None,
         locked: Optional[bool] = False,
-        source: Optional[models.SourceEnum] = None,
+        source_enum: Optional[v1_sourceenum.SourceEnum] = None,
         connection_id: OptionalNullable[str] = UNSET,
         filing_id: OptionalNullable[str] = UNSET,
         city: OptionalNullable[str] = UNSET,
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
         tax_id: OptionalNullable[str] = UNSET,
-        status: Optional[models.TransactionStatusEnum] = None,
-        document_type: OptionalNullable[models.DocumentTypeEnum] = UNSET,
+        transaction_status_enum: Optional[
+            v1_transactionstatusenum.TransactionStatusEnum
+        ] = None,
+        document_type: OptionalNullable[v1_documenttypeenum.DocumentTypeEnum] = UNSET,
         created_from: OptionalNullable[str] = UNSET,
-        address_status: Optional[models.AddressStatus] = None,
-        processing_status: Optional[models.ProcessingStatusEnum] = None,
+        address_status: Optional[v1_addressstatus.AddressStatus] = None,
+        processing_status_enum: Optional[
+            v1_processingstatusenum.ProcessingStatusEnum
+        ] = None,
         is_duplicate: Optional[bool] = False,
-        destination_currency: OptionalNullable[models.CurrencyEnum] = UNSET,
+        destination_currency: OptionalNullable[v1_currencyenum.CurrencyEnum] = UNSET,
         converted_total_amount: OptionalNullable[
-            Union[models.ConvertedTotalAmount, models.ConvertedTotalAmountTypedDict]
+            Union[
+                v1_transactioncreate.ConvertedTotalAmount,
+                v1_transactioncreate.ConvertedTotalAmountTypedDict,
+            ]
         ] = UNSET,
         converted_total_tax_amount_imported: OptionalNullable[
             Union[
-                models.ConvertedTotalTaxAmountImported,
-                models.ConvertedTotalTaxAmountImportedTypedDict,
+                v1_transactioncreate.ConvertedTotalTaxAmountImported,
+                v1_transactioncreate.ConvertedTotalTaxAmountImportedTypedDict,
             ]
         ] = UNSET,
         converted_total_tax_amount_calculated: OptionalNullable[
             Union[
-                models.ConvertedTotalTaxAmountCalculated,
-                models.ConvertedTotalTaxAmountCalculatedTypedDict,
+                v1_transactioncreate.ConvertedTotalTaxAmountCalculated,
+                v1_transactioncreate.ConvertedTotalTaxAmountCalculatedTypedDict,
             ]
         ] = UNSET,
         conversion_rate: OptionalNullable[
-            Union[models.ConversionRate, models.ConversionRateTypedDict]
+            Union[
+                v1_transactioncreate.ConversionRate,
+                v1_transactioncreate.ConversionRateTypedDict,
+            ]
         ] = UNSET,
         converted_taxable_amount: OptionalNullable[
             Union[
-                models.TransactionCreateConvertedTaxableAmount,
-                models.TransactionCreateConvertedTaxableAmountTypedDict,
+                v1_transactioncreate.TransactionCreateConvertedTaxableAmount,
+                v1_transactioncreate.TransactionCreateConvertedTaxableAmountTypedDict,
             ]
         ] = UNSET,
         converted_total_discount: OptionalNullable[
             Union[
-                models.TransactionCreateConvertedTotalDiscount,
-                models.TransactionCreateConvertedTotalDiscountTypedDict,
+                v1_transactioncreate.TransactionCreateConvertedTotalDiscount,
+                v1_transactioncreate.TransactionCreateConvertedTotalDiscountTypedDict,
             ]
         ] = UNSET,
         converted_subtotal: OptionalNullable[
             Union[
-                models.TransactionCreateConvertedSubtotal,
-                models.TransactionCreateConvertedSubtotalTypedDict,
+                v1_transactioncreate.TransactionCreateConvertedSubtotal,
+                v1_transactioncreate.TransactionCreateConvertedSubtotalTypedDict,
             ]
         ] = UNSET,
         converted_total_tax_liability_amount: OptionalNullable[
             Union[
-                models.ConvertedTotalTaxLiabilityAmount,
-                models.ConvertedTotalTaxLiabilityAmountTypedDict,
+                v1_transactioncreate.ConvertedTotalTaxLiabilityAmount,
+                v1_transactioncreate.ConvertedTotalTaxLiabilityAmountTypedDict,
             ]
         ] = UNSET,
         customer: OptionalNullable[
-            Union[models.CustomerCreate, models.CustomerCreateTypedDict]
+            Union[
+                v1_customercreate.CustomerCreate,
+                v1_customercreate.CustomerCreateTypedDict,
+            ]
         ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Create transaction by customer id
 
         Create a new transaction for a specific customer.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param customer_id_param:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1701,9 +1851,9 @@ class Customers(BaseSDK):
         :param tax_liability_source: Source of tax liability.
         :param taxable_amount: Taxable amount.
         :param is_tax_inclusive: Whether source amounts include tax. NULL means the source did not say.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param locked: Transaction lock status.
-        :param source:
+        :param source_enum:
         :param connection_id: Connection Identifier
         :param filing_id: Filing identifier.
         :param city: City of the transaction address.
@@ -1712,11 +1862,11 @@ class Customers(BaseSDK):
         :param country: Country code (ISO Alpha-2).
         :param postal_code: Postal code of the transaction.
         :param tax_id: Tax ID associated with the transaction. DEPRECATED: This field is only populated for QuickBooks integrations and will be removed in a future version.
-        :param status:
+        :param transaction_status_enum:
         :param document_type: Document type distinguishing invoices from sales orders.
         :param created_from: Identifier of the invoice that created from a sales order.
         :param address_status:
-        :param processing_status: Our transaction state, used to determine when/if a transaction needs additional
+        :param processing_status_enum: Our transaction state, used to determine when/if a transaction needs additional
             processing.
         :param is_duplicate:
         :param destination_currency: Destination currency code (ISO 4217, e.g., USD)
@@ -1747,9 +1897,10 @@ class Customers(BaseSDK):
         request = models.CreateTransactionByCustomerIDV1CustomersCustomerIDTransactionsPostRequest(
             customer_id_param=customer_id_param,
             x_organization_id=x_organization_id,
-            transaction_create=models.TransactionCreate(
+            transaction_create=v1_transactioncreate.TransactionCreate(
                 requires_exemption=utils.get_pydantic_model(
-                    requires_exemption, OptionalNullable[models.ExemptionRequired]
+                    requires_exemption,
+                    OptionalNullable[v1_exemptionrequired.ExemptionRequired],
                 ),
                 organization_id=organization_id,
                 external_id=external_id,
@@ -1764,7 +1915,11 @@ class Customers(BaseSDK):
                 exempt=exempt,
                 exemptions=utils.get_pydantic_model(
                     exemptions,
-                    OptionalNullable[List[models.TransactionEmbeddedExemption]],
+                    OptionalNullable[
+                        List[
+                            v1_transactionembeddedexemption.TransactionEmbeddedExemption
+                        ]
+                    ],
                 ),
                 related_to=related_to,
                 secondary_external_id=secondary_external_id,
@@ -1778,9 +1933,9 @@ class Customers(BaseSDK):
                 tax_liability_source=tax_liability_source,
                 taxable_amount=taxable_amount,
                 is_tax_inclusive=is_tax_inclusive,
-                currency=currency,
+                currency_enum=currency_enum,
                 locked=locked,
-                source=source,
+                source_enum=source_enum,
                 connection_id=connection_id,
                 filing_id=filing_id,
                 city=city,
@@ -1789,11 +1944,11 @@ class Customers(BaseSDK):
                 country=country,
                 postal_code=postal_code,
                 tax_id=tax_id,
-                status=status,
+                transaction_status_enum=transaction_status_enum,
                 document_type=document_type,
                 created_from=created_from,
                 address_status=address_status,
-                processing_status=processing_status,
+                processing_status_enum=processing_status_enum,
                 is_duplicate=is_duplicate,
                 destination_currency=destination_currency,
                 converted_total_amount=converted_total_amount,
@@ -1805,13 +1960,14 @@ class Customers(BaseSDK):
                 converted_subtotal=converted_subtotal,
                 converted_total_tax_liability_amount=converted_total_tax_liability_amount,
                 addresses=utils.get_pydantic_model(
-                    addresses, models.TransactionCreateAddresses
+                    addresses, v1_transactioncreate.TransactionCreateAddresses
                 ),
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.TransactionItemCreateUpdate]
+                    transaction_items,
+                    List[v1_transactionitemcreateupdate.TransactionItemCreateUpdate],
                 ),
                 customer=utils.get_pydantic_model(
-                    customer, OptionalNullable[models.CustomerCreate]
+                    customer, OptionalNullable[v1_customercreate.CustomerCreate]
                 ),
             ),
         )
@@ -1834,9 +1990,10 @@ class Customers(BaseSDK):
                 False,
                 False,
                 "json",
-                models.TransactionCreate,
+                v1_transactioncreate.TransactionCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1865,12 +2022,12 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1889,33 +2046,44 @@ class Customers(BaseSDK):
         external_id: str,
         date_: datetime,
         addresses: Union[
-            models.TransactionCreateAddresses,
-            models.TransactionCreateAddressesTypedDict,
+            v1_transactioncreate.TransactionCreateAddresses,
+            v1_transactioncreate.TransactionCreateAddressesTypedDict,
         ],
         transaction_items: Union[
-            Iterable[models.TransactionItemCreateUpdate],
-            Iterable[models.TransactionItemCreateUpdateTypedDict],
+            Iterable[v1_transactionitemcreateupdate.TransactionItemCreateUpdate],
+            Iterable[
+                v1_transactionitemcreateupdate.TransactionItemCreateUpdateTypedDict
+            ],
         ],
         requires_exemption: OptionalNullable[
-            Union[models.ExemptionRequired, models.ExemptionRequiredTypedDict]
+            Union[
+                v1_exemptionrequired.ExemptionRequired,
+                v1_exemptionrequired.ExemptionRequiredTypedDict,
+            ]
         ] = UNSET,
         shop_date: OptionalNullable[date] = UNSET,
         shop_date_tz: OptionalNullable[str] = UNSET,
         description: OptionalNullable[str] = UNSET,
-        refund_status: OptionalNullable[models.TransactionRefundStatus] = UNSET,
+        refund_status: OptionalNullable[
+            v1_transactionrefundstatus.TransactionRefundStatus
+        ] = UNSET,
         total_amount: Optional[
             Union[
-                models.TransactionCreateTotalAmount,
-                models.TransactionCreateTotalAmountTypedDict,
+                v1_transactioncreate.TransactionCreateTotalAmount,
+                v1_transactioncreate.TransactionCreateTotalAmountTypedDict,
             ]
         ] = None,
         customer_id: OptionalNullable[str] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
-        exempt: OptionalNullable[models.TransactionExemptStatusEnum] = UNSET,
+        exempt: OptionalNullable[
+            v1_transactionexemptstatusenum.TransactionExemptStatusEnum
+        ] = UNSET,
         exemptions: OptionalNullable[
             Union[
-                Iterable[models.TransactionEmbeddedExemption],
-                Iterable[models.TransactionEmbeddedExemptionTypedDict],
+                Iterable[v1_transactionembeddedexemption.TransactionEmbeddedExemption],
+                Iterable[
+                    v1_transactionembeddedexemption.TransactionEmbeddedExemptionTypedDict
+                ],
             ]
         ] = UNSET,
         related_to: OptionalNullable[str] = UNSET,
@@ -1924,113 +2092,130 @@ class Customers(BaseSDK):
         external_friendly_id: OptionalNullable[str] = UNSET,
         total_tax_amount_imported: Optional[
             Union[
-                models.TransactionCreateTotalTaxAmountImported,
-                models.TransactionCreateTotalTaxAmountImportedTypedDict,
+                v1_transactioncreate.TransactionCreateTotalTaxAmountImported,
+                v1_transactioncreate.TransactionCreateTotalTaxAmountImportedTypedDict,
             ]
         ] = None,
         tax_rate_imported: Optional[
             Union[
-                models.TransactionCreateTaxRateImported,
-                models.TransactionCreateTaxRateImportedTypedDict,
+                v1_transactioncreate.TransactionCreateTaxRateImported,
+                v1_transactioncreate.TransactionCreateTaxRateImportedTypedDict,
             ]
         ] = None,
         total_tax_amount_calculated: Optional[
             Union[
-                models.TransactionCreateTotalTaxAmountCalculated,
-                models.TransactionCreateTotalTaxAmountCalculatedTypedDict,
+                v1_transactioncreate.TransactionCreateTotalTaxAmountCalculated,
+                v1_transactioncreate.TransactionCreateTotalTaxAmountCalculatedTypedDict,
             ]
         ] = None,
         tax_rate_calculated: Optional[
             Union[
-                models.TransactionCreateTaxRateCalculated,
-                models.TransactionCreateTaxRateCalculatedTypedDict,
+                v1_transactioncreate.TransactionCreateTaxRateCalculated,
+                v1_transactioncreate.TransactionCreateTaxRateCalculatedTypedDict,
             ]
         ] = None,
         total_tax_liability_amount: Optional[
             Union[
-                models.TransactionCreateTotalTaxLiabilityAmount,
-                models.TransactionCreateTotalTaxLiabilityAmountTypedDict,
+                v1_transactioncreate.TransactionCreateTotalTaxLiabilityAmount,
+                v1_transactioncreate.TransactionCreateTotalTaxLiabilityAmountTypedDict,
             ]
         ] = None,
-        tax_liability_source: OptionalNullable[models.TaxLiabilitySourceEnum] = UNSET,
+        tax_liability_source: OptionalNullable[
+            v1_taxliabilitysourceenum.TaxLiabilitySourceEnum
+        ] = UNSET,
         taxable_amount: Optional[
             Union[
-                models.TransactionCreateTaxableAmount,
-                models.TransactionCreateTaxableAmountTypedDict,
+                v1_transactioncreate.TransactionCreateTaxableAmount,
+                v1_transactioncreate.TransactionCreateTaxableAmountTypedDict,
             ]
         ] = None,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
-        currency: Optional[models.CurrencyEnum] = None,
+        currency_enum: Optional[v1_currencyenum.CurrencyEnum] = None,
         locked: Optional[bool] = False,
-        source: Optional[models.SourceEnum] = None,
+        source_enum: Optional[v1_sourceenum.SourceEnum] = None,
         connection_id: OptionalNullable[str] = UNSET,
         filing_id: OptionalNullable[str] = UNSET,
         city: OptionalNullable[str] = UNSET,
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
         tax_id: OptionalNullable[str] = UNSET,
-        status: Optional[models.TransactionStatusEnum] = None,
-        document_type: OptionalNullable[models.DocumentTypeEnum] = UNSET,
+        transaction_status_enum: Optional[
+            v1_transactionstatusenum.TransactionStatusEnum
+        ] = None,
+        document_type: OptionalNullable[v1_documenttypeenum.DocumentTypeEnum] = UNSET,
         created_from: OptionalNullable[str] = UNSET,
-        address_status: Optional[models.AddressStatus] = None,
-        processing_status: Optional[models.ProcessingStatusEnum] = None,
+        address_status: Optional[v1_addressstatus.AddressStatus] = None,
+        processing_status_enum: Optional[
+            v1_processingstatusenum.ProcessingStatusEnum
+        ] = None,
         is_duplicate: Optional[bool] = False,
-        destination_currency: OptionalNullable[models.CurrencyEnum] = UNSET,
+        destination_currency: OptionalNullable[v1_currencyenum.CurrencyEnum] = UNSET,
         converted_total_amount: OptionalNullable[
-            Union[models.ConvertedTotalAmount, models.ConvertedTotalAmountTypedDict]
+            Union[
+                v1_transactioncreate.ConvertedTotalAmount,
+                v1_transactioncreate.ConvertedTotalAmountTypedDict,
+            ]
         ] = UNSET,
         converted_total_tax_amount_imported: OptionalNullable[
             Union[
-                models.ConvertedTotalTaxAmountImported,
-                models.ConvertedTotalTaxAmountImportedTypedDict,
+                v1_transactioncreate.ConvertedTotalTaxAmountImported,
+                v1_transactioncreate.ConvertedTotalTaxAmountImportedTypedDict,
             ]
         ] = UNSET,
         converted_total_tax_amount_calculated: OptionalNullable[
             Union[
-                models.ConvertedTotalTaxAmountCalculated,
-                models.ConvertedTotalTaxAmountCalculatedTypedDict,
+                v1_transactioncreate.ConvertedTotalTaxAmountCalculated,
+                v1_transactioncreate.ConvertedTotalTaxAmountCalculatedTypedDict,
             ]
         ] = UNSET,
         conversion_rate: OptionalNullable[
-            Union[models.ConversionRate, models.ConversionRateTypedDict]
+            Union[
+                v1_transactioncreate.ConversionRate,
+                v1_transactioncreate.ConversionRateTypedDict,
+            ]
         ] = UNSET,
         converted_taxable_amount: OptionalNullable[
             Union[
-                models.TransactionCreateConvertedTaxableAmount,
-                models.TransactionCreateConvertedTaxableAmountTypedDict,
+                v1_transactioncreate.TransactionCreateConvertedTaxableAmount,
+                v1_transactioncreate.TransactionCreateConvertedTaxableAmountTypedDict,
             ]
         ] = UNSET,
         converted_total_discount: OptionalNullable[
             Union[
-                models.TransactionCreateConvertedTotalDiscount,
-                models.TransactionCreateConvertedTotalDiscountTypedDict,
+                v1_transactioncreate.TransactionCreateConvertedTotalDiscount,
+                v1_transactioncreate.TransactionCreateConvertedTotalDiscountTypedDict,
             ]
         ] = UNSET,
         converted_subtotal: OptionalNullable[
             Union[
-                models.TransactionCreateConvertedSubtotal,
-                models.TransactionCreateConvertedSubtotalTypedDict,
+                v1_transactioncreate.TransactionCreateConvertedSubtotal,
+                v1_transactioncreate.TransactionCreateConvertedSubtotalTypedDict,
             ]
         ] = UNSET,
         converted_total_tax_liability_amount: OptionalNullable[
             Union[
-                models.ConvertedTotalTaxLiabilityAmount,
-                models.ConvertedTotalTaxLiabilityAmountTypedDict,
+                v1_transactioncreate.ConvertedTotalTaxLiabilityAmount,
+                v1_transactioncreate.ConvertedTotalTaxLiabilityAmountTypedDict,
             ]
         ] = UNSET,
         customer: OptionalNullable[
-            Union[models.CustomerCreate, models.CustomerCreateTypedDict]
+            Union[
+                v1_customercreate.CustomerCreate,
+                v1_customercreate.CustomerCreateTypedDict,
+            ]
         ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Create transaction by customer id
 
         Create a new transaction for a specific customer.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param customer_id_param:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2061,9 +2246,9 @@ class Customers(BaseSDK):
         :param tax_liability_source: Source of tax liability.
         :param taxable_amount: Taxable amount.
         :param is_tax_inclusive: Whether source amounts include tax. NULL means the source did not say.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param locked: Transaction lock status.
-        :param source:
+        :param source_enum:
         :param connection_id: Connection Identifier
         :param filing_id: Filing identifier.
         :param city: City of the transaction address.
@@ -2072,11 +2257,11 @@ class Customers(BaseSDK):
         :param country: Country code (ISO Alpha-2).
         :param postal_code: Postal code of the transaction.
         :param tax_id: Tax ID associated with the transaction. DEPRECATED: This field is only populated for QuickBooks integrations and will be removed in a future version.
-        :param status:
+        :param transaction_status_enum:
         :param document_type: Document type distinguishing invoices from sales orders.
         :param created_from: Identifier of the invoice that created from a sales order.
         :param address_status:
-        :param processing_status: Our transaction state, used to determine when/if a transaction needs additional
+        :param processing_status_enum: Our transaction state, used to determine when/if a transaction needs additional
             processing.
         :param is_duplicate:
         :param destination_currency: Destination currency code (ISO 4217, e.g., USD)
@@ -2107,9 +2292,10 @@ class Customers(BaseSDK):
         request = models.CreateTransactionByCustomerIDV1CustomersCustomerIDTransactionsPostRequest(
             customer_id_param=customer_id_param,
             x_organization_id=x_organization_id,
-            transaction_create=models.TransactionCreate(
+            transaction_create=v1_transactioncreate.TransactionCreate(
                 requires_exemption=utils.get_pydantic_model(
-                    requires_exemption, OptionalNullable[models.ExemptionRequired]
+                    requires_exemption,
+                    OptionalNullable[v1_exemptionrequired.ExemptionRequired],
                 ),
                 organization_id=organization_id,
                 external_id=external_id,
@@ -2124,7 +2310,11 @@ class Customers(BaseSDK):
                 exempt=exempt,
                 exemptions=utils.get_pydantic_model(
                     exemptions,
-                    OptionalNullable[List[models.TransactionEmbeddedExemption]],
+                    OptionalNullable[
+                        List[
+                            v1_transactionembeddedexemption.TransactionEmbeddedExemption
+                        ]
+                    ],
                 ),
                 related_to=related_to,
                 secondary_external_id=secondary_external_id,
@@ -2138,9 +2328,9 @@ class Customers(BaseSDK):
                 tax_liability_source=tax_liability_source,
                 taxable_amount=taxable_amount,
                 is_tax_inclusive=is_tax_inclusive,
-                currency=currency,
+                currency_enum=currency_enum,
                 locked=locked,
-                source=source,
+                source_enum=source_enum,
                 connection_id=connection_id,
                 filing_id=filing_id,
                 city=city,
@@ -2149,11 +2339,11 @@ class Customers(BaseSDK):
                 country=country,
                 postal_code=postal_code,
                 tax_id=tax_id,
-                status=status,
+                transaction_status_enum=transaction_status_enum,
                 document_type=document_type,
                 created_from=created_from,
                 address_status=address_status,
-                processing_status=processing_status,
+                processing_status_enum=processing_status_enum,
                 is_duplicate=is_duplicate,
                 destination_currency=destination_currency,
                 converted_total_amount=converted_total_amount,
@@ -2165,13 +2355,14 @@ class Customers(BaseSDK):
                 converted_subtotal=converted_subtotal,
                 converted_total_tax_liability_amount=converted_total_tax_liability_amount,
                 addresses=utils.get_pydantic_model(
-                    addresses, models.TransactionCreateAddresses
+                    addresses, v1_transactioncreate.TransactionCreateAddresses
                 ),
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.TransactionItemCreateUpdate]
+                    transaction_items,
+                    List[v1_transactionitemcreateupdate.TransactionItemCreateUpdate],
                 ),
                 customer=utils.get_pydantic_model(
-                    customer, OptionalNullable[models.CustomerCreate]
+                    customer, OptionalNullable[v1_customercreate.CustomerCreate]
                 ),
             ),
         )
@@ -2194,9 +2385,10 @@ class Customers(BaseSDK):
                 False,
                 False,
                 "json",
-                models.TransactionCreate,
+                v1_transactioncreate.TransactionCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -2225,12 +2417,12 @@ class Customers(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)

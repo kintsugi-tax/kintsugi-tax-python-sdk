@@ -4,6 +4,22 @@ from .basesdk import BaseSDK
 from datetime import date, datetime
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_filings_responses_validationerrorresponse as v1_backend_src_filings_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+    httpvalidationerror as v1_httpvalidationerror,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    backfilingrequestcreate as v1_backfilingrequestcreate,
+    backfilingrequestcreateresponse as v1_backfilingrequestcreateresponse,
+    backfilingrequestoptionsresponse as v1_backfilingrequestoptionsresponse,
+    backfilingrequestregistrationinput as v1_backfilingrequestregistrationinput,
+    backfilingtermsread as v1_backfilingtermsread,
+    filingapproverequest as v1_filingapproverequest,
+    filingdetailsread as v1_filingdetailsread,
+    filingread as v1_filingread,
+    page_filingread_ as v1_page_filingread_,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -37,12 +53,14 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageFilingRead:
+    ) -> v1_page_filingread_.PageFilingRead:
         r"""Get filings
 
         The Get Filings API retrieves a paginated list of filings based on
         filters such as dates, jurisdiction, Country, status, etc. This helps track
         and manage tax filings efficiently across multiple jurisdictions.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param status_in: Filter filings by status
@@ -106,6 +124,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -134,20 +153,25 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageFilingRead, http_res)
+            return unmarshal_json_response(v1_page_filingread_.PageFilingRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcFilingsResponsesValidationErrorResponseData, http_res
+                v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcFilingsResponsesValidationErrorResponse(
+            raise v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -182,12 +206,14 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageFilingRead:
+    ) -> v1_page_filingread_.PageFilingRead:
         r"""Get filings
 
         The Get Filings API retrieves a paginated list of filings based on
         filters such as dates, jurisdiction, Country, status, etc. This helps track
         and manage tax filings efficiently across multiple jurisdictions.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param status_in: Filter filings by status
@@ -251,6 +277,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -279,20 +306,25 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageFilingRead, http_res)
+            return unmarshal_json_response(v1_page_filingread_.PageFilingRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcFilingsResponsesValidationErrorResponseData, http_res
+                v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcFilingsResponsesValidationErrorResponse(
+            raise v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -307,18 +339,24 @@ class Filings(BaseSDK):
         *,
         x_organization_id: Nullable[str],
         requests: Union[
-            Iterable[models.BackFilingRequestRegistrationInput],
-            Iterable[models.BackFilingRequestRegistrationInputTypedDict],
+            Iterable[
+                v1_backfilingrequestregistrationinput.BackFilingRequestRegistrationInput
+            ],
+            Iterable[
+                v1_backfilingrequestregistrationinput.BackFilingRequestRegistrationInputTypedDict
+            ],
         ],
         notes: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackFilingRequestCreateResponse:
+    ) -> v1_backfilingrequestcreateresponse.BackFilingRequestCreateResponse:
         r"""Create back filing request
 
         Create unapproved BACK_FILING rows for requested in-bounds periods.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id:
         :param requests:
@@ -340,9 +378,12 @@ class Filings(BaseSDK):
 
         request = models.CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest(
             x_organization_id=x_organization_id,
-            back_filing_request_create=models.BackFilingRequestCreate(
+            back_filing_request_create=v1_backfilingrequestcreate.BackFilingRequestCreate(
                 requests=utils.get_pydantic_model(
-                    requests, List[models.BackFilingRequestRegistrationInput]
+                    requests,
+                    List[
+                        v1_backfilingrequestregistrationinput.BackFilingRequestRegistrationInput
+                    ],
                 ),
                 notes=notes,
             ),
@@ -366,9 +407,10 @@ class Filings(BaseSDK):
                 False,
                 False,
                 "json",
-                models.BackFilingRequestCreate,
+                v1_backfilingrequestcreate.BackFilingRequestCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -398,13 +440,14 @@ class Filings(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.BackFilingRequestCreateResponse, http_res
+                v1_backfilingrequestcreateresponse.BackFilingRequestCreateResponse,
+                http_res,
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -419,18 +462,24 @@ class Filings(BaseSDK):
         *,
         x_organization_id: Nullable[str],
         requests: Union[
-            Iterable[models.BackFilingRequestRegistrationInput],
-            Iterable[models.BackFilingRequestRegistrationInputTypedDict],
+            Iterable[
+                v1_backfilingrequestregistrationinput.BackFilingRequestRegistrationInput
+            ],
+            Iterable[
+                v1_backfilingrequestregistrationinput.BackFilingRequestRegistrationInputTypedDict
+            ],
         ],
         notes: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackFilingRequestCreateResponse:
+    ) -> v1_backfilingrequestcreateresponse.BackFilingRequestCreateResponse:
         r"""Create back filing request
 
         Create unapproved BACK_FILING rows for requested in-bounds periods.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id:
         :param requests:
@@ -452,9 +501,12 @@ class Filings(BaseSDK):
 
         request = models.CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest(
             x_organization_id=x_organization_id,
-            back_filing_request_create=models.BackFilingRequestCreate(
+            back_filing_request_create=v1_backfilingrequestcreate.BackFilingRequestCreate(
                 requests=utils.get_pydantic_model(
-                    requests, List[models.BackFilingRequestRegistrationInput]
+                    requests,
+                    List[
+                        v1_backfilingrequestregistrationinput.BackFilingRequestRegistrationInput
+                    ],
                 ),
                 notes=notes,
             ),
@@ -478,9 +530,10 @@ class Filings(BaseSDK):
                 False,
                 False,
                 "json",
-                models.BackFilingRequestCreate,
+                v1_backfilingrequestcreate.BackFilingRequestCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -510,13 +563,14 @@ class Filings(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.BackFilingRequestCreateResponse, http_res
+                v1_backfilingrequestcreateresponse.BackFilingRequestCreateResponse,
+                http_res,
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -534,10 +588,12 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackFilingRequestOptionsResponse:
+    ) -> v1_backfilingrequestoptionsresponse.BackFilingRequestOptionsResponse:
         r"""Get back filing request options
 
         Eligible US registrations and periods for a customer back-filing request.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param retries: Override the default retry configuration for this method
@@ -573,6 +629,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -602,13 +659,14 @@ class Filings(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.BackFilingRequestOptionsResponse, http_res
+                v1_backfilingrequestoptionsresponse.BackFilingRequestOptionsResponse,
+                http_res,
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -626,10 +684,12 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackFilingRequestOptionsResponse:
+    ) -> v1_backfilingrequestoptionsresponse.BackFilingRequestOptionsResponse:
         r"""Get back filing request options
 
         Eligible US registrations and periods for a customer back-filing request.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param retries: Override the default retry configuration for this method
@@ -665,6 +725,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -694,13 +755,14 @@ class Filings(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.BackFilingRequestOptionsResponse, http_res
+                v1_backfilingrequestoptionsresponse.BackFilingRequestOptionsResponse,
+                http_res,
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -718,10 +780,12 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackFilingTermsRead:
+    ) -> v1_backfilingtermsread.BackFilingTermsRead:
         r"""Get current back filing terms
 
         Current back filing terms shown before BACK_FILING approval.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param retries: Override the default retry configuration for this method
@@ -759,6 +823,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -787,12 +852,14 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.BackFilingTermsRead, http_res)
+            return unmarshal_json_response(
+                v1_backfilingtermsread.BackFilingTermsRead, http_res
+            )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -810,10 +877,12 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackFilingTermsRead:
+    ) -> v1_backfilingtermsread.BackFilingTermsRead:
         r"""Get current back filing terms
 
         Current back filing terms shown before BACK_FILING approval.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param retries: Override the default retry configuration for this method
@@ -851,6 +920,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -879,12 +949,14 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.BackFilingTermsRead, http_res)
+            return unmarshal_json_response(
+                v1_backfilingtermsread.BackFilingTermsRead, http_res
+            )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -905,7 +977,7 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageFilingRead:
+    ) -> v1_page_filingread_.PageFilingRead:
         r"""Get filings by registration id
 
         The Get Filings By Registration ID API
@@ -913,6 +985,8 @@ class Filings(BaseSDK):
         associated with a specific registration ID. This allows users to query detailed
         filing information tied to
         a specific registration record.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id: Unique identifier for the registration
             associated with the filings.
@@ -955,6 +1029,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -983,20 +1058,25 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageFilingRead, http_res)
+            return unmarshal_json_response(v1_page_filingread_.PageFilingRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcFilingsResponsesValidationErrorResponseData, http_res
+                v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcFilingsResponsesValidationErrorResponse(
+            raise v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1017,7 +1097,7 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageFilingRead:
+    ) -> v1_page_filingread_.PageFilingRead:
         r"""Get filings by registration id
 
         The Get Filings By Registration ID API
@@ -1025,6 +1105,8 @@ class Filings(BaseSDK):
         associated with a specific registration ID. This allows users to query detailed
         filing information tied to
         a specific registration record.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param registration_id: Unique identifier for the registration
             associated with the filings.
@@ -1067,6 +1149,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1095,20 +1178,25 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageFilingRead, http_res)
+            return unmarshal_json_response(v1_page_filingread_.PageFilingRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcFilingsResponsesValidationErrorResponseData, http_res
+                v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcFilingsResponsesValidationErrorResponse(
+            raise v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1127,11 +1215,13 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.FilingDetailsRead:
+    ) -> v1_filingdetailsread.FilingDetailsRead:
         r"""Get filing by id
 
         This API retrieves detailed information about a specific
         filing using its unique identifier (filing_id).
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param filing_id: Unique identifier for the filing to retrieve.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1169,6 +1259,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1197,20 +1288,27 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.FilingDetailsRead, http_res)
+            return unmarshal_json_response(
+                v1_filingdetailsread.FilingDetailsRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcFilingsResponsesValidationErrorResponseData, http_res
+                v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcFilingsResponsesValidationErrorResponse(
+            raise v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1229,11 +1327,13 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.FilingDetailsRead:
+    ) -> v1_filingdetailsread.FilingDetailsRead:
         r"""Get filing by id
 
         This API retrieves detailed information about a specific
         filing using its unique identifier (filing_id).
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param filing_id: Unique identifier for the filing to retrieve.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1271,6 +1371,7 @@ class Filings(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1299,20 +1400,27 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.FilingDetailsRead, http_res)
+            return unmarshal_json_response(
+                v1_filingdetailsread.FilingDetailsRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcFilingsResponsesValidationErrorResponseData, http_res
+                v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponseData,
+                http_res,
             )
-            raise errors.BackendSrcFilingsResponsesValidationErrorResponse(
+            raise v1_backend_src_filings_responses_validationerrorresponse.BackendSrcFilingsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1334,10 +1442,12 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.FilingRead:
+    ) -> v1_filingread.FilingRead:
         r"""Approve filing
 
         Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param filing_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1362,7 +1472,7 @@ class Filings(BaseSDK):
         request = models.ApproveFilingV1FilingsFilingIDApprovePutRequest(
             filing_id=filing_id,
             x_organization_id=x_organization_id,
-            filing_approve_request=models.FilingApproveRequest(
+            filing_approve_request=v1_filingapproverequest.FilingApproveRequest(
                 back_filing_terms_id=back_filing_terms_id,
                 back_filing_terms_accepted_at=back_filing_terms_accepted_at,
                 request_id=request_id,
@@ -1387,9 +1497,10 @@ class Filings(BaseSDK):
                 True,
                 True,
                 "json",
-                OptionalNullable[models.FilingApproveRequest],
+                OptionalNullable[v1_filingapproverequest.FilingApproveRequest],
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1418,15 +1529,17 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.FilingRead, http_res)
+            return unmarshal_json_response(v1_filingread.FilingRead, http_res)
         if utils.match_response(http_res, "409", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1448,10 +1561,12 @@ class Filings(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.FilingRead:
+    ) -> v1_filingread.FilingRead:
         r"""Approve filing
 
         Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param filing_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1476,7 +1591,7 @@ class Filings(BaseSDK):
         request = models.ApproveFilingV1FilingsFilingIDApprovePutRequest(
             filing_id=filing_id,
             x_organization_id=x_organization_id,
-            filing_approve_request=models.FilingApproveRequest(
+            filing_approve_request=v1_filingapproverequest.FilingApproveRequest(
                 back_filing_terms_id=back_filing_terms_id,
                 back_filing_terms_accepted_at=back_filing_terms_accepted_at,
                 request_id=request_id,
@@ -1501,9 +1616,10 @@ class Filings(BaseSDK):
                 True,
                 True,
                 "json",
-                OptionalNullable[models.FilingApproveRequest],
+                OptionalNullable[v1_filingapproverequest.FilingApproveRequest],
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1532,15 +1648,17 @@ class Filings(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.FilingRead, http_res)
+            return unmarshal_json_response(v1_filingread.FilingRead, http_res)
         if utils.match_response(http_res, "409", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)

@@ -4,6 +4,23 @@ from .basesdk import BaseSDK
 from datetime import date
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_exemptions_responses_validationerrorresponse as v1_backend_src_exemptions_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+    httpvalidationerror as v1_httpvalidationerror,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    attachmentread as v1_attachmentread,
+    backend_src_exemptions_schemas_exemption_exemptionread as v1_backend_src_exemptions_schemas_exemption_exemptionread,
+    backend_src_exemptions_serializers_exemptionread as v1_backend_src_exemptions_serializers_exemptionread,
+    body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post as v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post,
+    countrycodeenum as v1_countrycodeenum,
+    exemptioncreate as v1_exemptioncreate,
+    exemptionstatus as v1_exemptionstatus,
+    exemptiontype as v1_exemptiontype,
+    fastapi_pagination_default_page_exemptionread_2 as v1_fastapi_pagination_default_page_exemptionread_2,
+    partialcertificatetyperead as v1_partialcertificatetyperead,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -37,10 +54,12 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.FastapiPaginationDefaultPageExemptionRead2:
+    ) -> v1_fastapi_pagination_default_page_exemptionread_2.FastapiPaginationDefaultPageExemptionRead2:
         r"""Get exemptions
 
         Retrieve a list of exemptions based on filters.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param search_query: Search term to filter exemptions by exemption ID, customer name, or customer email
@@ -103,6 +122,7 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -132,22 +152,27 @@ class Exemptions(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.FastapiPaginationDefaultPageExemptionRead2, http_res
-            )
-        if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "422", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_fastapi_pagination_default_page_exemptionread_2.FastapiPaginationDefaultPageExemptionRead2,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                http_res,
+            )
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -182,10 +207,12 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.FastapiPaginationDefaultPageExemptionRead2:
+    ) -> v1_fastapi_pagination_default_page_exemptionread_2.FastapiPaginationDefaultPageExemptionRead2:
         r"""Get exemptions
 
         Retrieve a list of exemptions based on filters.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param search_query: Search term to filter exemptions by exemption ID, customer name, or customer email
@@ -248,6 +275,7 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -277,22 +305,27 @@ class Exemptions(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.FastapiPaginationDefaultPageExemptionRead2, http_res
-            )
-        if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "422", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_fastapi_pagination_default_page_exemptionread_2.FastapiPaginationDefaultPageExemptionRead2,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                http_res,
+            )
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -306,14 +339,14 @@ class Exemptions(BaseSDK):
         self,
         *,
         x_organization_id: Nullable[str],
-        exemption_type: models.ExemptionType,
+        exemption_type: v1_exemptiontype.ExemptionType,
         start_date: date,
         customer_id: str,
         fein: str,
         sales_tax_id: str,
-        status: models.ExemptionStatus,
+        exemption_status: v1_exemptionstatus.ExemptionStatus,
         jurisdiction: OptionalNullable[str] = UNSET,
-        country_code: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country_code: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         end_date: OptionalNullable[date] = UNSET,
         transaction_id: OptionalNullable[str] = UNSET,
         reseller: Optional[bool] = False,
@@ -322,12 +355,14 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackendSrcExemptionsSerializersExemptionRead:
+    ) -> v1_backend_src_exemptions_serializers_exemptionread.BackendSrcExemptionsSerializersExemptionRead:
         r"""Create exemption
 
         The Create Exemption API allows you to create a new exemption record.
         This includes defining details such as exemption type, jurisdiction,
         Country, State, validity dates, etc.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param exemption_type:
@@ -335,7 +370,7 @@ class Exemptions(BaseSDK):
         :param customer_id: Unique identifier for the customer associated with the exemption
         :param fein: Federal Employer Identification Number
         :param sales_tax_id: Sales tax ID for the exemption
-        :param status:
+        :param exemption_status:
         :param jurisdiction: The jurisdiction identifier for the exemption
         :param country_code: Country code in ISO 3166-1 alpha-2 format (e.g., 'US')
         :param end_date: End date for the exemption validity period (YYYY-MM-DD format)
@@ -359,7 +394,7 @@ class Exemptions(BaseSDK):
 
         request = models.CreateExemptionV1ExemptionsPostRequest(
             x_organization_id=x_organization_id,
-            exemption_create=models.ExemptionCreate(
+            exemption_create=v1_exemptioncreate.ExemptionCreate(
                 exemption_type=exemption_type,
                 jurisdiction=jurisdiction,
                 country_code=country_code,
@@ -370,7 +405,7 @@ class Exemptions(BaseSDK):
                 reseller=reseller,
                 fein=fein,
                 sales_tax_id=sales_tax_id,
-                status=status,
+                exemption_status=exemption_status,
                 certificate_type=certificate_type,
             ),
         )
@@ -389,9 +424,14 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.exemption_create, False, False, "json", models.ExemptionCreate
+                request.exemption_create,
+                False,
+                False,
+                "json",
+                v1_exemptioncreate.ExemptionCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -421,22 +461,27 @@ class Exemptions(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.BackendSrcExemptionsSerializersExemptionRead, http_res
-            )
-        if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "422", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_backend_src_exemptions_serializers_exemptionread.BackendSrcExemptionsSerializersExemptionRead,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                http_res,
+            )
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -450,14 +495,14 @@ class Exemptions(BaseSDK):
         self,
         *,
         x_organization_id: Nullable[str],
-        exemption_type: models.ExemptionType,
+        exemption_type: v1_exemptiontype.ExemptionType,
         start_date: date,
         customer_id: str,
         fein: str,
         sales_tax_id: str,
-        status: models.ExemptionStatus,
+        exemption_status: v1_exemptionstatus.ExemptionStatus,
         jurisdiction: OptionalNullable[str] = UNSET,
-        country_code: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country_code: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         end_date: OptionalNullable[date] = UNSET,
         transaction_id: OptionalNullable[str] = UNSET,
         reseller: Optional[bool] = False,
@@ -466,12 +511,14 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackendSrcExemptionsSerializersExemptionRead:
+    ) -> v1_backend_src_exemptions_serializers_exemptionread.BackendSrcExemptionsSerializersExemptionRead:
         r"""Create exemption
 
         The Create Exemption API allows you to create a new exemption record.
         This includes defining details such as exemption type, jurisdiction,
         Country, State, validity dates, etc.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param exemption_type:
@@ -479,7 +526,7 @@ class Exemptions(BaseSDK):
         :param customer_id: Unique identifier for the customer associated with the exemption
         :param fein: Federal Employer Identification Number
         :param sales_tax_id: Sales tax ID for the exemption
-        :param status:
+        :param exemption_status:
         :param jurisdiction: The jurisdiction identifier for the exemption
         :param country_code: Country code in ISO 3166-1 alpha-2 format (e.g., 'US')
         :param end_date: End date for the exemption validity period (YYYY-MM-DD format)
@@ -503,7 +550,7 @@ class Exemptions(BaseSDK):
 
         request = models.CreateExemptionV1ExemptionsPostRequest(
             x_organization_id=x_organization_id,
-            exemption_create=models.ExemptionCreate(
+            exemption_create=v1_exemptioncreate.ExemptionCreate(
                 exemption_type=exemption_type,
                 jurisdiction=jurisdiction,
                 country_code=country_code,
@@ -514,7 +561,7 @@ class Exemptions(BaseSDK):
                 reseller=reseller,
                 fein=fein,
                 sales_tax_id=sales_tax_id,
-                status=status,
+                exemption_status=exemption_status,
                 certificate_type=certificate_type,
             ),
         )
@@ -533,9 +580,14 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.exemption_create, False, False, "json", models.ExemptionCreate
+                request.exemption_create,
+                False,
+                False,
+                "json",
+                v1_exemptioncreate.ExemptionCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -565,22 +617,27 @@ class Exemptions(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.BackendSrcExemptionsSerializersExemptionRead, http_res
-            )
-        if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "422", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_backend_src_exemptions_serializers_exemptionread.BackendSrcExemptionsSerializersExemptionRead,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                http_res,
+            )
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -599,10 +656,12 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.PartialCertificateTypeRead]:
+    ) -> List[v1_partialcertificatetyperead.PartialCertificateTypeRead]:
         r"""List partial certificate types
 
         Certificate forms a partial exemption may use. Pass jurisdiction to limit the list to that state.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param jurisdiction: Jurisdiction code. Only forms for this jurisdiction are returned.
@@ -640,6 +699,7 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -669,13 +729,13 @@ class Exemptions(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                List[models.PartialCertificateTypeRead], http_res
+                List[v1_partialcertificatetyperead.PartialCertificateTypeRead], http_res
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -694,10 +754,12 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.PartialCertificateTypeRead]:
+    ) -> List[v1_partialcertificatetyperead.PartialCertificateTypeRead]:
         r"""List partial certificate types
 
         Certificate forms a partial exemption may use. Pass jurisdiction to limit the list to that state.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param jurisdiction: Jurisdiction code. Only forms for this jurisdiction are returned.
@@ -735,6 +797,7 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -764,13 +827,13 @@ class Exemptions(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                List[models.PartialCertificateTypeRead], http_res
+                List[v1_partialcertificatetyperead.PartialCertificateTypeRead], http_res
             )
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -789,13 +852,15 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackendSrcExemptionsSchemasExemptionExemptionRead:
+    ) -> v1_backend_src_exemptions_schemas_exemption_exemptionread.BackendSrcExemptionsSchemasExemptionExemptionRead:
         r"""Get exemption by id
 
         The Get Exemption By ID API retrieves a specific exemption record by
         its unique ID. This API is useful for retrieving detailed information
         about a particular exemption, including its associated
         customer, organisation id, status, etc.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param exemption_id: The unique identifier for the exemption being retrieved.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -833,6 +898,7 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -862,22 +928,27 @@ class Exemptions(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.BackendSrcExemptionsSchemasExemptionExemptionRead, http_res
-            )
-        if utils.match_response(http_res, "404", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "422", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_backend_src_exemptions_schemas_exemption_exemptionread.BackendSrcExemptionsSchemasExemptionExemptionRead,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                http_res,
+            )
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -896,13 +967,15 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.BackendSrcExemptionsSchemasExemptionExemptionRead:
+    ) -> v1_backend_src_exemptions_schemas_exemption_exemptionread.BackendSrcExemptionsSchemasExemptionExemptionRead:
         r"""Get exemption by id
 
         The Get Exemption By ID API retrieves a specific exemption record by
         its unique ID. This API is useful for retrieving detailed information
         about a particular exemption, including its associated
         customer, organisation id, status, etc.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param exemption_id: The unique identifier for the exemption being retrieved.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -940,6 +1013,7 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -969,22 +1043,27 @@ class Exemptions(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(
-                models.BackendSrcExemptionsSchemasExemptionExemptionRead, http_res
-            )
-        if utils.match_response(http_res, "404", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
-        if utils.match_response(http_res, "422", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_backend_src_exemptions_schemas_exemption_exemptionread.BackendSrcExemptionsSchemasExemptionExemptionRead,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                http_res,
+            )
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1003,13 +1082,15 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.AttachmentRead]:
+    ) -> List[v1_attachmentread.AttachmentRead]:
         r"""Get attachments for exemption
 
         The Get Attachments for Exemption API retrieves all
         attachments associated with a specific exemption.
         This is used to view and manage supporting documents
         like exemption certificates uploaded for a particular exemption record.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param exemption_id: The unique identifier for the exemption
             whose attachments are being retrieved.
@@ -1048,6 +1129,7 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1076,16 +1158,20 @@ class Exemptions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(List[models.AttachmentRead], http_res)
+            return unmarshal_json_response(
+                List[v1_attachmentread.AttachmentRead], http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "4XX", "*"):
@@ -1106,13 +1192,15 @@ class Exemptions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.AttachmentRead]:
+    ) -> List[v1_attachmentread.AttachmentRead]:
         r"""Get attachments for exemption
 
         The Get Attachments for Exemption API retrieves all
         attachments associated with a specific exemption.
         This is used to view and manage supporting documents
         like exemption certificates uploaded for a particular exemption record.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param exemption_id: The unique identifier for the exemption
             whose attachments are being retrieved.
@@ -1151,6 +1239,7 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1179,16 +1268,20 @@ class Exemptions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(List[models.AttachmentRead], http_res)
+            return unmarshal_json_response(
+                List[v1_attachmentread.AttachmentRead], http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "4XX", "*"):
@@ -1206,20 +1299,22 @@ class Exemptions(BaseSDK):
         exemption_id: str,
         x_organization_id: Nullable[str],
         file: Union[
-            models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
-            models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict,
+            v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+            v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.AttachmentRead:
+    ) -> v1_attachmentread.AttachmentRead:
         r"""Upload exemption certificate
 
         The Upload Exemption Certificate API allows you
         to upload a file attachment (e.g., exemption certificate) for a specific exemption.
         This is primarily used to associate supporting documents with an exemption record
         to ensure compliance and facilitate verification.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param exemption_id: The unique identifier for the exemption to which the attachment will be associated.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1242,10 +1337,10 @@ class Exemptions(BaseSDK):
         request = models.UploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostRequest(
             exemption_id=exemption_id,
             x_organization_id=x_organization_id,
-            body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post=models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost(
+            body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post=v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost(
                 file=utils.get_pydantic_model(
                     file,
-                    models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+                    v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
                 ),
             ),
         )
@@ -1268,9 +1363,10 @@ class Exemptions(BaseSDK):
                 False,
                 False,
                 "multipart",
-                models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost,
+                v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1299,21 +1395,25 @@ class Exemptions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.AttachmentRead, http_res)
+            return unmarshal_json_response(v1_attachmentread.AttachmentRead, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1329,20 +1429,22 @@ class Exemptions(BaseSDK):
         exemption_id: str,
         x_organization_id: Nullable[str],
         file: Union[
-            models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
-            models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict,
+            v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+            v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.AttachmentRead:
+    ) -> v1_attachmentread.AttachmentRead:
         r"""Upload exemption certificate
 
         The Upload Exemption Certificate API allows you
         to upload a file attachment (e.g., exemption certificate) for a specific exemption.
         This is primarily used to associate supporting documents with an exemption record
         to ensure compliance and facilitate verification.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param exemption_id: The unique identifier for the exemption to which the attachment will be associated.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1365,10 +1467,10 @@ class Exemptions(BaseSDK):
         request = models.UploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostRequest(
             exemption_id=exemption_id,
             x_organization_id=x_organization_id,
-            body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post=models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost(
+            body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post=v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost(
                 file=utils.get_pydantic_model(
                     file,
-                    models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
+                    v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPostFile,
                 ),
             ),
         )
@@ -1391,9 +1493,10 @@ class Exemptions(BaseSDK):
                 False,
                 False,
                 "multipart",
-                models.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost,
+                v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post.BodyUploadExemptionCertificateV1ExemptionsExemptionIDAttachmentsPost,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1422,21 +1525,25 @@ class Exemptions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.AttachmentRead, http_res)
+            return unmarshal_json_response(v1_attachmentread.AttachmentRead, http_res)
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcExemptionsResponsesValidationErrorResponseData,
+                v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcExemptionsResponsesValidationErrorResponse(
+            raise v1_backend_src_exemptions_responses_validationerrorresponse.BackendSrcExemptionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)

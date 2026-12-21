@@ -3,10 +3,10 @@
 
 ## Supported Types
 
-### `models.CountryCodeEnum`
+### `v1_countrycodeenum.CountryCodeEnum`
 
 ```python
-value: models.CountryCodeEnum = /* values here */
+value: v1_countrycodeenum.CountryCodeEnum = /* values here */
 ```
 
 ### `str`

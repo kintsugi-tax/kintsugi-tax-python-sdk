@@ -5,15 +5,15 @@ Successful Response
 
 ## Supported Types
 
-### `List[models.TransactionRead]`
+### `List[v1_transactionread.TransactionRead]`
 
 ```python
-value: List[models.TransactionRead] = /* values here */
+value: List[v1_transactionread.TransactionRead] = /* values here */
 ```
 
-### `models.PageTransactionRead`
+### `v1_page_transactionread_.PageTransactionRead`
 
 ```python
-value: models.PageTransactionRead = /* values here */
+value: v1_page_transactionread_.PageTransactionRead = /* values here */
 ```
 
