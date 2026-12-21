@@ -4,6 +4,37 @@ from .basesdk import BaseSDK
 from datetime import date, datetime
 from kintsugi_tax_platform_sdk import errors, models, utils
 from kintsugi_tax_platform_sdk._hooks import HookContext
+from kintsugi_tax_platform_sdk.errors.v1 import (
+    backend_src_transactions_responses_validationerrorresponse as v1_backend_src_transactions_responses_validationerrorresponse,
+    errorresponse as v1_errorresponse,
+    httpvalidationerror as v1_httpvalidationerror,
+)
+from kintsugi_tax_platform_sdk.models.v1 import (
+    countrycodeenum as v1_countrycodeenum,
+    creditnotecreate as v1_creditnotecreate,
+    creditnoteitemcreateupdate as v1_creditnoteitemcreateupdate,
+    currencyenum as v1_currencyenum,
+    customerupdate as v1_customerupdate,
+    documenttypeenum as v1_documenttypeenum,
+    exemptionrequired as v1_exemptionrequired,
+    page_transactionread_ as v1_page_transactionread_,
+    sourceenum as v1_sourceenum,
+    taxliabilitysourceenum as v1_taxliabilitysourceenum,
+    taxonlyupdate as v1_taxonlyupdate,
+    transactionaddressbuilder as v1_transactionaddressbuilder,
+    transactionaddresspublic as v1_transactionaddresspublic,
+    transactiondirectionenum as v1_transactiondirectionenum,
+    transactionembeddedexemption as v1_transactionembeddedexemption,
+    transactionexemptstatusenum as v1_transactionexemptstatusenum,
+    transactionitembuilder as v1_transactionitembuilder,
+    transactionitemcreateupdate as v1_transactionitemcreateupdate,
+    transactionpublicrequest as v1_transactionpublicrequest,
+    transactionread as v1_transactionread,
+    transactionrefundstatus as v1_transactionrefundstatus,
+    transactionstatusenum as v1_transactionstatusenum,
+    transactiontypeenum as v1_transactiontypeenum,
+    transactionupdate as v1_transactionupdate,
+)
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
     unmarshal_json_response,
@@ -28,8 +59,12 @@ class Transactions(BaseSDK):
         ] = UNSET,
         state: OptionalNullable[str] = UNSET,
         address_status_in: OptionalNullable[str] = UNSET,
-        status: OptionalNullable[models.TransactionStatusEnum] = UNSET,
-        refund_status: OptionalNullable[models.TransactionRefundStatus] = UNSET,
+        status: OptionalNullable[
+            v1_transactionstatusenum.TransactionStatusEnum
+        ] = UNSET,
+        refund_status: OptionalNullable[
+            v1_transactionrefundstatus.TransactionRefundStatus
+        ] = UNSET,
         filing_id: OptionalNullable[str] = UNSET,
         order_by: OptionalNullable[str] = UNSET,
         date_gte: OptionalNullable[str] = UNSET,
@@ -38,7 +73,9 @@ class Transactions(BaseSDK):
         marketplace: OptionalNullable[bool] = UNSET,
         exempt_in: OptionalNullable[str] = UNSET,
         connection_id_in: OptionalNullable[str] = UNSET,
-        direction: OptionalNullable[models.TransactionDirectionEnum] = UNSET,
+        direction: OptionalNullable[
+            v1_transactiondirectionenum.TransactionDirectionEnum
+        ] = UNSET,
         count_limit: OptionalNullable[int] = UNSET,
         page: Optional[int] = 1,
         size: Optional[int] = 50,
@@ -46,11 +83,13 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageTransactionRead:
+    ) -> v1_page_transactionread_.PageTransactionRead:
         r"""Get transactions
 
         The Get Transactions API retrieves a list of transactions with
         optional filtering, sorting, and pagination.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param state_code: Filter transactions by state code.
@@ -147,6 +186,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -175,21 +215,27 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageTransactionRead, http_res)
+            return unmarshal_json_response(
+                v1_page_transactionread_.PageTransactionRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -215,8 +261,12 @@ class Transactions(BaseSDK):
         ] = UNSET,
         state: OptionalNullable[str] = UNSET,
         address_status_in: OptionalNullable[str] = UNSET,
-        status: OptionalNullable[models.TransactionStatusEnum] = UNSET,
-        refund_status: OptionalNullable[models.TransactionRefundStatus] = UNSET,
+        status: OptionalNullable[
+            v1_transactionstatusenum.TransactionStatusEnum
+        ] = UNSET,
+        refund_status: OptionalNullable[
+            v1_transactionrefundstatus.TransactionRefundStatus
+        ] = UNSET,
         filing_id: OptionalNullable[str] = UNSET,
         order_by: OptionalNullable[str] = UNSET,
         date_gte: OptionalNullable[str] = UNSET,
@@ -225,7 +275,9 @@ class Transactions(BaseSDK):
         marketplace: OptionalNullable[bool] = UNSET,
         exempt_in: OptionalNullable[str] = UNSET,
         connection_id_in: OptionalNullable[str] = UNSET,
-        direction: OptionalNullable[models.TransactionDirectionEnum] = UNSET,
+        direction: OptionalNullable[
+            v1_transactiondirectionenum.TransactionDirectionEnum
+        ] = UNSET,
         count_limit: OptionalNullable[int] = UNSET,
         page: Optional[int] = 1,
         size: Optional[int] = 50,
@@ -233,11 +285,13 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.PageTransactionRead:
+    ) -> v1_page_transactionread_.PageTransactionRead:
         r"""Get transactions
 
         The Get Transactions API retrieves a list of transactions with
         optional filtering, sorting, and pagination.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param state_code: Filter transactions by state code.
@@ -334,6 +388,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -362,21 +417,27 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.PageTransactionRead, http_res)
+            return unmarshal_json_response(
+                v1_page_transactionread_.PageTransactionRead, http_res
+            )
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -394,36 +455,50 @@ class Transactions(BaseSDK):
         external_id: str,
         date_: datetime,
         addresses: Union[
-            Iterable[models.TransactionAddressPublic],
-            Iterable[models.TransactionAddressPublicTypedDict],
+            Iterable[v1_transactionaddresspublic.TransactionAddressPublic],
+            Iterable[v1_transactionaddresspublic.TransactionAddressPublicTypedDict],
         ],
         transaction_items: Union[
-            Iterable[models.TransactionItemBuilder],
-            Iterable[models.TransactionItemBuilderTypedDict],
+            Iterable[v1_transactionitembuilder.TransactionItemBuilder],
+            Iterable[v1_transactionitembuilder.TransactionItemBuilderTypedDict],
         ],
-        customer: Union[models.Customer, models.CustomerTypedDict],
-        type_: models.TransactionTypeEnum,
-        direction: Optional[models.TransactionDirectionEnum] = None,
+        customer: Union[
+            v1_transactionpublicrequest.Customer,
+            v1_transactionpublicrequest.CustomerTypedDict,
+        ],
+        transaction_type_enum: v1_transactiontypeenum.TransactionTypeEnum,
+        transaction_direction_enum: Optional[
+            v1_transactiondirectionenum.TransactionDirectionEnum
+        ] = None,
         requires_exemption: OptionalNullable[
-            Union[models.ExemptionRequired, models.ExemptionRequiredTypedDict]
+            Union[
+                v1_exemptionrequired.ExemptionRequired,
+                v1_exemptionrequired.ExemptionRequiredTypedDict,
+            ]
         ] = UNSET,
         shop_date: OptionalNullable[date] = UNSET,
         shop_date_tz: OptionalNullable[str] = UNSET,
         description: OptionalNullable[str] = UNSET,
-        refund_status: OptionalNullable[models.TransactionRefundStatus] = UNSET,
+        refund_status: OptionalNullable[
+            v1_transactionrefundstatus.TransactionRefundStatus
+        ] = UNSET,
         total_amount: Optional[
             Union[
-                models.TransactionPublicRequestTotalAmount,
-                models.TransactionPublicRequestTotalAmountTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalAmount,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalAmountTypedDict,
             ]
         ] = None,
         customer_id: OptionalNullable[str] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
-        exempt: OptionalNullable[models.TransactionExemptStatusEnum] = UNSET,
+        exempt: OptionalNullable[
+            v1_transactionexemptstatusenum.TransactionExemptStatusEnum
+        ] = UNSET,
         exemptions: OptionalNullable[
             Union[
-                Iterable[models.TransactionEmbeddedExemption],
-                Iterable[models.TransactionEmbeddedExemptionTypedDict],
+                Iterable[v1_transactionembeddedexemption.TransactionEmbeddedExemption],
+                Iterable[
+                    v1_transactionembeddedexemption.TransactionEmbeddedExemptionTypedDict
+                ],
             ]
         ] = UNSET,
         related_to: OptionalNullable[str] = UNSET,
@@ -432,64 +507,70 @@ class Transactions(BaseSDK):
         external_friendly_id: OptionalNullable[str] = UNSET,
         total_tax_amount_imported: Optional[
             Union[
-                models.TransactionPublicRequestTotalTaxAmountImported,
-                models.TransactionPublicRequestTotalTaxAmountImportedTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxAmountImported,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxAmountImportedTypedDict,
             ]
         ] = None,
         tax_rate_imported: Optional[
             Union[
-                models.TransactionPublicRequestTaxRateImported,
-                models.TransactionPublicRequestTaxRateImportedTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxRateImported,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxRateImportedTypedDict,
             ]
         ] = None,
         total_tax_amount_calculated: Optional[
             Union[
-                models.TransactionPublicRequestTotalTaxAmountCalculated,
-                models.TransactionPublicRequestTotalTaxAmountCalculatedTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxAmountCalculated,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxAmountCalculatedTypedDict,
             ]
         ] = None,
         tax_rate_calculated: Optional[
             Union[
-                models.TransactionPublicRequestTaxRateCalculated,
-                models.TransactionPublicRequestTaxRateCalculatedTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxRateCalculated,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxRateCalculatedTypedDict,
             ]
         ] = None,
         total_tax_liability_amount: Optional[
             Union[
-                models.TransactionPublicRequestTotalTaxLiabilityAmount,
-                models.TransactionPublicRequestTotalTaxLiabilityAmountTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxLiabilityAmount,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxLiabilityAmountTypedDict,
             ]
         ] = None,
-        tax_liability_source: OptionalNullable[models.TaxLiabilitySourceEnum] = UNSET,
+        tax_liability_source: OptionalNullable[
+            v1_taxliabilitysourceenum.TaxLiabilitySourceEnum
+        ] = UNSET,
         taxable_amount: Optional[
             Union[
-                models.TransactionPublicRequestTaxableAmount,
-                models.TransactionPublicRequestTaxableAmountTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxableAmount,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxableAmountTypedDict,
             ]
         ] = None,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
-        currency: Optional[models.CurrencyEnum] = None,
+        currency_enum: Optional[v1_currencyenum.CurrencyEnum] = None,
         locked: Optional[bool] = False,
-        source: Optional[models.SourceEnum] = None,
+        source_enum: Optional[v1_sourceenum.SourceEnum] = None,
         connection_id: OptionalNullable[str] = UNSET,
         filing_id: OptionalNullable[str] = UNSET,
         city: OptionalNullable[str] = UNSET,
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
         tax_id: OptionalNullable[str] = UNSET,
-        status: Optional[models.TransactionStatusEnum] = None,
-        document_type: OptionalNullable[models.DocumentTypeEnum] = UNSET,
+        transaction_status_enum: Optional[
+            v1_transactionstatusenum.TransactionStatusEnum
+        ] = None,
+        document_type: OptionalNullable[v1_documenttypeenum.DocumentTypeEnum] = UNSET,
         created_from: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Create transaction
 
         Create a transaction. Set `marketplace: true` for reseller or marketplace orders where tax was remitted externally; gross sales still count toward nexus, but tax liability is excluded.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param organization_id: Unique identifier of the organization. This field is deprecated, and should no longer be used. The value is populated through the 'x-organization-id' header.
@@ -498,8 +579,8 @@ class Transactions(BaseSDK):
         :param addresses:
         :param transaction_items:
         :param customer:
-        :param type_:
-        :param direction:
+        :param transaction_type_enum:
+        :param transaction_direction_enum:
         :param requires_exemption: Indicates if transaction requires tax exemption.
         :param shop_date: Transaction date in the shop's local timezone
         :param shop_date_tz: Timezone of the shop
@@ -522,9 +603,9 @@ class Transactions(BaseSDK):
         :param tax_liability_source: Source of tax liability.
         :param taxable_amount: Taxable amount.
         :param is_tax_inclusive: Whether source amounts include tax. NULL means the source did not say.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param locked: Transaction lock status.
-        :param source:
+        :param source_enum:
         :param connection_id: Connection Identifier
         :param filing_id: Filing identifier.
         :param city: City of the transaction address.
@@ -533,7 +614,7 @@ class Transactions(BaseSDK):
         :param country: Country code (ISO Alpha-2).
         :param postal_code: Postal code of the transaction.
         :param tax_id: Tax ID associated with the transaction. DEPRECATED: This field is only populated for QuickBooks integrations and will be removed in a future version.
-        :param status:
+        :param transaction_status_enum:
         :param document_type: Document type distinguishing invoices from sales orders.
         :param created_from: Identifier of the invoice that created from a sales order.
         :param retries: Override the default retry configuration for this method
@@ -553,10 +634,11 @@ class Transactions(BaseSDK):
 
         request = models.CreateTransactionV1TransactionsPostRequest(
             x_organization_id=x_organization_id,
-            transaction_public_request=models.TransactionPublicRequest(
-                direction=direction,
+            transaction_public_request=v1_transactionpublicrequest.TransactionPublicRequest(
+                transaction_direction_enum=transaction_direction_enum,
                 requires_exemption=utils.get_pydantic_model(
-                    requires_exemption, OptionalNullable[models.ExemptionRequired]
+                    requires_exemption,
+                    OptionalNullable[v1_exemptionrequired.ExemptionRequired],
                 ),
                 organization_id=organization_id,
                 external_id=external_id,
@@ -571,7 +653,11 @@ class Transactions(BaseSDK):
                 exempt=exempt,
                 exemptions=utils.get_pydantic_model(
                     exemptions,
-                    OptionalNullable[List[models.TransactionEmbeddedExemption]],
+                    OptionalNullable[
+                        List[
+                            v1_transactionembeddedexemption.TransactionEmbeddedExemption
+                        ]
+                    ],
                 ),
                 related_to=related_to,
                 secondary_external_id=secondary_external_id,
@@ -585,9 +671,9 @@ class Transactions(BaseSDK):
                 tax_liability_source=tax_liability_source,
                 taxable_amount=taxable_amount,
                 is_tax_inclusive=is_tax_inclusive,
-                currency=currency,
+                currency_enum=currency_enum,
                 locked=locked,
-                source=source,
+                source_enum=source_enum,
                 connection_id=connection_id,
                 filing_id=filing_id,
                 city=city,
@@ -596,17 +682,21 @@ class Transactions(BaseSDK):
                 country=country,
                 postal_code=postal_code,
                 tax_id=tax_id,
-                status=status,
+                transaction_status_enum=transaction_status_enum,
                 document_type=document_type,
                 created_from=created_from,
                 addresses=utils.get_pydantic_model(
-                    addresses, List[models.TransactionAddressPublic]
+                    addresses,
+                    List[v1_transactionaddresspublic.TransactionAddressPublic],
                 ),
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.TransactionItemBuilder]
+                    transaction_items,
+                    List[v1_transactionitembuilder.TransactionItemBuilder],
                 ),
-                customer=utils.get_pydantic_model(customer, models.Customer),
-                type=type_,
+                customer=utils.get_pydantic_model(
+                    customer, v1_transactionpublicrequest.Customer
+                ),
+                transaction_type_enum=transaction_type_enum,
             ),
         )
 
@@ -628,9 +718,10 @@ class Transactions(BaseSDK):
                 False,
                 False,
                 "json",
-                models.TransactionPublicRequest,
+                v1_transactionpublicrequest.TransactionPublicRequest,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -659,21 +750,25 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "202", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, ["400", "401"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -691,36 +786,50 @@ class Transactions(BaseSDK):
         external_id: str,
         date_: datetime,
         addresses: Union[
-            Iterable[models.TransactionAddressPublic],
-            Iterable[models.TransactionAddressPublicTypedDict],
+            Iterable[v1_transactionaddresspublic.TransactionAddressPublic],
+            Iterable[v1_transactionaddresspublic.TransactionAddressPublicTypedDict],
         ],
         transaction_items: Union[
-            Iterable[models.TransactionItemBuilder],
-            Iterable[models.TransactionItemBuilderTypedDict],
+            Iterable[v1_transactionitembuilder.TransactionItemBuilder],
+            Iterable[v1_transactionitembuilder.TransactionItemBuilderTypedDict],
         ],
-        customer: Union[models.Customer, models.CustomerTypedDict],
-        type_: models.TransactionTypeEnum,
-        direction: Optional[models.TransactionDirectionEnum] = None,
+        customer: Union[
+            v1_transactionpublicrequest.Customer,
+            v1_transactionpublicrequest.CustomerTypedDict,
+        ],
+        transaction_type_enum: v1_transactiontypeenum.TransactionTypeEnum,
+        transaction_direction_enum: Optional[
+            v1_transactiondirectionenum.TransactionDirectionEnum
+        ] = None,
         requires_exemption: OptionalNullable[
-            Union[models.ExemptionRequired, models.ExemptionRequiredTypedDict]
+            Union[
+                v1_exemptionrequired.ExemptionRequired,
+                v1_exemptionrequired.ExemptionRequiredTypedDict,
+            ]
         ] = UNSET,
         shop_date: OptionalNullable[date] = UNSET,
         shop_date_tz: OptionalNullable[str] = UNSET,
         description: OptionalNullable[str] = UNSET,
-        refund_status: OptionalNullable[models.TransactionRefundStatus] = UNSET,
+        refund_status: OptionalNullable[
+            v1_transactionrefundstatus.TransactionRefundStatus
+        ] = UNSET,
         total_amount: Optional[
             Union[
-                models.TransactionPublicRequestTotalAmount,
-                models.TransactionPublicRequestTotalAmountTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalAmount,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalAmountTypedDict,
             ]
         ] = None,
         customer_id: OptionalNullable[str] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
-        exempt: OptionalNullable[models.TransactionExemptStatusEnum] = UNSET,
+        exempt: OptionalNullable[
+            v1_transactionexemptstatusenum.TransactionExemptStatusEnum
+        ] = UNSET,
         exemptions: OptionalNullable[
             Union[
-                Iterable[models.TransactionEmbeddedExemption],
-                Iterable[models.TransactionEmbeddedExemptionTypedDict],
+                Iterable[v1_transactionembeddedexemption.TransactionEmbeddedExemption],
+                Iterable[
+                    v1_transactionembeddedexemption.TransactionEmbeddedExemptionTypedDict
+                ],
             ]
         ] = UNSET,
         related_to: OptionalNullable[str] = UNSET,
@@ -729,64 +838,70 @@ class Transactions(BaseSDK):
         external_friendly_id: OptionalNullable[str] = UNSET,
         total_tax_amount_imported: Optional[
             Union[
-                models.TransactionPublicRequestTotalTaxAmountImported,
-                models.TransactionPublicRequestTotalTaxAmountImportedTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxAmountImported,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxAmountImportedTypedDict,
             ]
         ] = None,
         tax_rate_imported: Optional[
             Union[
-                models.TransactionPublicRequestTaxRateImported,
-                models.TransactionPublicRequestTaxRateImportedTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxRateImported,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxRateImportedTypedDict,
             ]
         ] = None,
         total_tax_amount_calculated: Optional[
             Union[
-                models.TransactionPublicRequestTotalTaxAmountCalculated,
-                models.TransactionPublicRequestTotalTaxAmountCalculatedTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxAmountCalculated,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxAmountCalculatedTypedDict,
             ]
         ] = None,
         tax_rate_calculated: Optional[
             Union[
-                models.TransactionPublicRequestTaxRateCalculated,
-                models.TransactionPublicRequestTaxRateCalculatedTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxRateCalculated,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxRateCalculatedTypedDict,
             ]
         ] = None,
         total_tax_liability_amount: Optional[
             Union[
-                models.TransactionPublicRequestTotalTaxLiabilityAmount,
-                models.TransactionPublicRequestTotalTaxLiabilityAmountTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxLiabilityAmount,
+                v1_transactionpublicrequest.TransactionPublicRequestTotalTaxLiabilityAmountTypedDict,
             ]
         ] = None,
-        tax_liability_source: OptionalNullable[models.TaxLiabilitySourceEnum] = UNSET,
+        tax_liability_source: OptionalNullable[
+            v1_taxliabilitysourceenum.TaxLiabilitySourceEnum
+        ] = UNSET,
         taxable_amount: Optional[
             Union[
-                models.TransactionPublicRequestTaxableAmount,
-                models.TransactionPublicRequestTaxableAmountTypedDict,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxableAmount,
+                v1_transactionpublicrequest.TransactionPublicRequestTaxableAmountTypedDict,
             ]
         ] = None,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
-        currency: Optional[models.CurrencyEnum] = None,
+        currency_enum: Optional[v1_currencyenum.CurrencyEnum] = None,
         locked: Optional[bool] = False,
-        source: Optional[models.SourceEnum] = None,
+        source_enum: Optional[v1_sourceenum.SourceEnum] = None,
         connection_id: OptionalNullable[str] = UNSET,
         filing_id: OptionalNullable[str] = UNSET,
         city: OptionalNullable[str] = UNSET,
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
         tax_id: OptionalNullable[str] = UNSET,
-        status: Optional[models.TransactionStatusEnum] = None,
-        document_type: OptionalNullable[models.DocumentTypeEnum] = UNSET,
+        transaction_status_enum: Optional[
+            v1_transactionstatusenum.TransactionStatusEnum
+        ] = None,
+        document_type: OptionalNullable[v1_documenttypeenum.DocumentTypeEnum] = UNSET,
         created_from: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Create transaction
 
         Create a transaction. Set `marketplace: true` for reseller or marketplace orders where tax was remitted externally; gross sales still count toward nexus, but tax liability is excluded.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param x_organization_id: The unique identifier for the organization making the request
         :param organization_id: Unique identifier of the organization. This field is deprecated, and should no longer be used. The value is populated through the 'x-organization-id' header.
@@ -795,8 +910,8 @@ class Transactions(BaseSDK):
         :param addresses:
         :param transaction_items:
         :param customer:
-        :param type_:
-        :param direction:
+        :param transaction_type_enum:
+        :param transaction_direction_enum:
         :param requires_exemption: Indicates if transaction requires tax exemption.
         :param shop_date: Transaction date in the shop's local timezone
         :param shop_date_tz: Timezone of the shop
@@ -819,9 +934,9 @@ class Transactions(BaseSDK):
         :param tax_liability_source: Source of tax liability.
         :param taxable_amount: Taxable amount.
         :param is_tax_inclusive: Whether source amounts include tax. NULL means the source did not say.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param locked: Transaction lock status.
-        :param source:
+        :param source_enum:
         :param connection_id: Connection Identifier
         :param filing_id: Filing identifier.
         :param city: City of the transaction address.
@@ -830,7 +945,7 @@ class Transactions(BaseSDK):
         :param country: Country code (ISO Alpha-2).
         :param postal_code: Postal code of the transaction.
         :param tax_id: Tax ID associated with the transaction. DEPRECATED: This field is only populated for QuickBooks integrations and will be removed in a future version.
-        :param status:
+        :param transaction_status_enum:
         :param document_type: Document type distinguishing invoices from sales orders.
         :param created_from: Identifier of the invoice that created from a sales order.
         :param retries: Override the default retry configuration for this method
@@ -850,10 +965,11 @@ class Transactions(BaseSDK):
 
         request = models.CreateTransactionV1TransactionsPostRequest(
             x_organization_id=x_organization_id,
-            transaction_public_request=models.TransactionPublicRequest(
-                direction=direction,
+            transaction_public_request=v1_transactionpublicrequest.TransactionPublicRequest(
+                transaction_direction_enum=transaction_direction_enum,
                 requires_exemption=utils.get_pydantic_model(
-                    requires_exemption, OptionalNullable[models.ExemptionRequired]
+                    requires_exemption,
+                    OptionalNullable[v1_exemptionrequired.ExemptionRequired],
                 ),
                 organization_id=organization_id,
                 external_id=external_id,
@@ -868,7 +984,11 @@ class Transactions(BaseSDK):
                 exempt=exempt,
                 exemptions=utils.get_pydantic_model(
                     exemptions,
-                    OptionalNullable[List[models.TransactionEmbeddedExemption]],
+                    OptionalNullable[
+                        List[
+                            v1_transactionembeddedexemption.TransactionEmbeddedExemption
+                        ]
+                    ],
                 ),
                 related_to=related_to,
                 secondary_external_id=secondary_external_id,
@@ -882,9 +1002,9 @@ class Transactions(BaseSDK):
                 tax_liability_source=tax_liability_source,
                 taxable_amount=taxable_amount,
                 is_tax_inclusive=is_tax_inclusive,
-                currency=currency,
+                currency_enum=currency_enum,
                 locked=locked,
-                source=source,
+                source_enum=source_enum,
                 connection_id=connection_id,
                 filing_id=filing_id,
                 city=city,
@@ -893,17 +1013,21 @@ class Transactions(BaseSDK):
                 country=country,
                 postal_code=postal_code,
                 tax_id=tax_id,
-                status=status,
+                transaction_status_enum=transaction_status_enum,
                 document_type=document_type,
                 created_from=created_from,
                 addresses=utils.get_pydantic_model(
-                    addresses, List[models.TransactionAddressPublic]
+                    addresses,
+                    List[v1_transactionaddresspublic.TransactionAddressPublic],
                 ),
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.TransactionItemBuilder]
+                    transaction_items,
+                    List[v1_transactionitembuilder.TransactionItemBuilder],
                 ),
-                customer=utils.get_pydantic_model(customer, models.Customer),
-                type=type_,
+                customer=utils.get_pydantic_model(
+                    customer, v1_transactionpublicrequest.Customer
+                ),
+                transaction_type_enum=transaction_type_enum,
             ),
         )
 
@@ -925,9 +1049,10 @@ class Transactions(BaseSDK):
                 False,
                 False,
                 "json",
-                models.TransactionPublicRequest,
+                v1_transactionpublicrequest.TransactionPublicRequest,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -956,21 +1081,25 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "202", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, ["400", "401"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -994,6 +1123,8 @@ class Transactions(BaseSDK):
 
         Archive transactions by transaction id
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param transaction_id:
         :param x_organization_id: The unique identifier for the organization making the request
         :param retries: Override the default retry configuration for this method
@@ -1030,6 +1161,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1061,9 +1193,9 @@ class Transactions(BaseSDK):
             return unmarshal_json_response(Any, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1087,6 +1219,8 @@ class Transactions(BaseSDK):
 
         Archive transactions by transaction id
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param transaction_id:
         :param x_organization_id: The unique identifier for the organization making the request
         :param retries: Override the default retry configuration for this method
@@ -1123,6 +1257,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1154,9 +1289,9 @@ class Transactions(BaseSDK):
             return unmarshal_json_response(Any, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1175,11 +1310,13 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Get transaction by external id
 
         Retrieves a specific transaction based on its external ID.
         This allows users to fetch transaction details using an identifier from an external system.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param external_id: The unique external identifier of the transaction.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1219,6 +1356,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1247,21 +1385,25 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1280,11 +1422,13 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Get transaction by external id
 
         Retrieves a specific transaction based on its external ID.
         This allows users to fetch transaction details using an identifier from an external system.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param external_id: The unique external identifier of the transaction.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1324,6 +1468,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1352,21 +1497,25 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1385,10 +1534,12 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.TransactionRead]:
+    ) -> List[v1_transactionread.TransactionRead]:
         r"""Get transactions by filing id
 
         Retrieve transactions by filing ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param filing_id: The unique identifier of the filing
             whose transactions you wish to retrieve.
@@ -1430,6 +1581,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1458,21 +1610,27 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(List[models.TransactionRead], http_res)
+            return unmarshal_json_response(
+                List[v1_transactionread.TransactionRead], http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1491,10 +1649,12 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> List[models.TransactionRead]:
+    ) -> List[v1_transactionread.TransactionRead]:
         r"""Get transactions by filing id
 
         Retrieve transactions by filing ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param filing_id: The unique identifier of the filing
             whose transactions you wish to retrieve.
@@ -1536,6 +1696,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1564,21 +1725,27 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(List[models.TransactionRead], http_res)
+            return unmarshal_json_response(
+                List[v1_transactionread.TransactionRead], http_res
+            )
         if utils.match_response(http_res, "401", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1595,15 +1762,15 @@ class Transactions(BaseSDK):
         x_organization_id: Nullable[str],
         external_id: str,
         date_: datetime,
-        status: models.Status,
+        status: v1_creditnotecreate.Status,
         total_amount: Union[
-            models.CreditNoteCreateTotalAmount,
-            models.CreditNoteCreateTotalAmountTypedDict,
+            v1_creditnotecreate.CreditNoteCreateTotalAmount,
+            v1_creditnotecreate.CreditNoteCreateTotalAmountTypedDict,
         ],
-        currency: models.CurrencyEnum,
+        currency_enum: v1_currencyenum.CurrencyEnum,
         transaction_items: Union[
-            Iterable[models.CreditNoteItemCreateUpdate],
-            Iterable[models.CreditNoteItemCreateUpdateTypedDict],
+            Iterable[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdate],
+            Iterable[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdateTypedDict],
         ],
         external_friendly_id: OptionalNullable[str] = UNSET,
         secondary_external_id: OptionalNullable[str] = UNSET,
@@ -1611,26 +1778,28 @@ class Transactions(BaseSDK):
         marketplace: OptionalNullable[bool] = UNSET,
         tax_amount_imported: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxAmountImported,
-                models.CreditNoteCreateTaxAmountImportedTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxAmountImported,
+                v1_creditnotecreate.CreditNoteCreateTaxAmountImportedTypedDict,
             ]
         ] = UNSET,
         tax_rate_imported: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxRateImported,
-                models.CreditNoteCreateTaxRateImportedTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxRateImported,
+                v1_creditnotecreate.CreditNoteCreateTaxRateImportedTypedDict,
             ]
         ] = UNSET,
         taxable_amount: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxableAmount,
-                models.CreditNoteCreateTaxableAmountTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxableAmount,
+                v1_creditnotecreate.CreditNoteCreateTaxableAmountTypedDict,
             ]
         ] = UNSET,
         addresses: OptionalNullable[
             Union[
-                Iterable[models.TransactionAddressBuilder],
-                Iterable[models.TransactionAddressBuilderTypedDict],
+                Iterable[v1_transactionaddressbuilder.TransactionAddressBuilder],
+                Iterable[
+                    v1_transactionaddressbuilder.TransactionAddressBuilderTypedDict
+                ],
             ]
         ] = UNSET,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
@@ -1638,10 +1807,12 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Create credit note by transaction id
 
         Create a new credit note for a specific transaction. Idempotent on ``(organization_id, connection_id, source, external_id)`` for the same parent: a re-POST returns ``200`` with the stored credit note unchanged. The same external id against a different parent still conflicts. Use PUT to update fields.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param original_transaction_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1649,7 +1820,7 @@ class Transactions(BaseSDK):
         :param date_: Date when the credit note was issued or created.
         :param status: Current state of the credit note in its lifecycle.
         :param total_amount: Total monetary value of the credit note, including all items and taxes.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param transaction_items: Detailed list of individual items included in this credit note.
         :param external_friendly_id: Human-readable identifier for the credit note, often used for display purposes.
         :param secondary_external_id: Secondary external identifier, reserved for marketplace/channel source ids (paired with secondary_source).
@@ -1678,7 +1849,7 @@ class Transactions(BaseSDK):
         request = models.POSTCreateCreditNoteByTransactionIDRequest(
             original_transaction_id=original_transaction_id,
             x_organization_id=x_organization_id,
-            credit_note_create=models.CreditNoteCreate(
+            credit_note_create=v1_creditnotecreate.CreditNoteCreate(
                 external_id=external_id,
                 external_friendly_id=external_friendly_id,
                 secondary_external_id=secondary_external_id,
@@ -1690,13 +1861,17 @@ class Transactions(BaseSDK):
                 tax_amount_imported=tax_amount_imported,
                 tax_rate_imported=tax_rate_imported,
                 taxable_amount=taxable_amount,
-                currency=currency,
+                currency_enum=currency_enum,
                 addresses=utils.get_pydantic_model(
-                    addresses, OptionalNullable[List[models.TransactionAddressBuilder]]
+                    addresses,
+                    OptionalNullable[
+                        List[v1_transactionaddressbuilder.TransactionAddressBuilder]
+                    ],
                 ),
                 is_tax_inclusive=is_tax_inclusive,
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.CreditNoteItemCreateUpdate]
+                    transaction_items,
+                    List[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdate],
                 ),
             ),
         )
@@ -1719,9 +1894,10 @@ class Transactions(BaseSDK):
                 False,
                 False,
                 "json",
-                models.CreditNoteCreate,
+                v1_creditnotecreate.CreditNoteCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1750,12 +1926,12 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "201", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1772,15 +1948,15 @@ class Transactions(BaseSDK):
         x_organization_id: Nullable[str],
         external_id: str,
         date_: datetime,
-        status: models.Status,
+        status: v1_creditnotecreate.Status,
         total_amount: Union[
-            models.CreditNoteCreateTotalAmount,
-            models.CreditNoteCreateTotalAmountTypedDict,
+            v1_creditnotecreate.CreditNoteCreateTotalAmount,
+            v1_creditnotecreate.CreditNoteCreateTotalAmountTypedDict,
         ],
-        currency: models.CurrencyEnum,
+        currency_enum: v1_currencyenum.CurrencyEnum,
         transaction_items: Union[
-            Iterable[models.CreditNoteItemCreateUpdate],
-            Iterable[models.CreditNoteItemCreateUpdateTypedDict],
+            Iterable[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdate],
+            Iterable[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdateTypedDict],
         ],
         external_friendly_id: OptionalNullable[str] = UNSET,
         secondary_external_id: OptionalNullable[str] = UNSET,
@@ -1788,26 +1964,28 @@ class Transactions(BaseSDK):
         marketplace: OptionalNullable[bool] = UNSET,
         tax_amount_imported: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxAmountImported,
-                models.CreditNoteCreateTaxAmountImportedTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxAmountImported,
+                v1_creditnotecreate.CreditNoteCreateTaxAmountImportedTypedDict,
             ]
         ] = UNSET,
         tax_rate_imported: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxRateImported,
-                models.CreditNoteCreateTaxRateImportedTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxRateImported,
+                v1_creditnotecreate.CreditNoteCreateTaxRateImportedTypedDict,
             ]
         ] = UNSET,
         taxable_amount: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxableAmount,
-                models.CreditNoteCreateTaxableAmountTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxableAmount,
+                v1_creditnotecreate.CreditNoteCreateTaxableAmountTypedDict,
             ]
         ] = UNSET,
         addresses: OptionalNullable[
             Union[
-                Iterable[models.TransactionAddressBuilder],
-                Iterable[models.TransactionAddressBuilderTypedDict],
+                Iterable[v1_transactionaddressbuilder.TransactionAddressBuilder],
+                Iterable[
+                    v1_transactionaddressbuilder.TransactionAddressBuilderTypedDict
+                ],
             ]
         ] = UNSET,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
@@ -1815,10 +1993,12 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Create credit note by transaction id
 
         Create a new credit note for a specific transaction. Idempotent on ``(organization_id, connection_id, source, external_id)`` for the same parent: a re-POST returns ``200`` with the stored credit note unchanged. The same external id against a different parent still conflicts. Use PUT to update fields.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param original_transaction_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -1826,7 +2006,7 @@ class Transactions(BaseSDK):
         :param date_: Date when the credit note was issued or created.
         :param status: Current state of the credit note in its lifecycle.
         :param total_amount: Total monetary value of the credit note, including all items and taxes.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param transaction_items: Detailed list of individual items included in this credit note.
         :param external_friendly_id: Human-readable identifier for the credit note, often used for display purposes.
         :param secondary_external_id: Secondary external identifier, reserved for marketplace/channel source ids (paired with secondary_source).
@@ -1855,7 +2035,7 @@ class Transactions(BaseSDK):
         request = models.POSTCreateCreditNoteByTransactionIDRequest(
             original_transaction_id=original_transaction_id,
             x_organization_id=x_organization_id,
-            credit_note_create=models.CreditNoteCreate(
+            credit_note_create=v1_creditnotecreate.CreditNoteCreate(
                 external_id=external_id,
                 external_friendly_id=external_friendly_id,
                 secondary_external_id=secondary_external_id,
@@ -1867,13 +2047,17 @@ class Transactions(BaseSDK):
                 tax_amount_imported=tax_amount_imported,
                 tax_rate_imported=tax_rate_imported,
                 taxable_amount=taxable_amount,
-                currency=currency,
+                currency_enum=currency_enum,
                 addresses=utils.get_pydantic_model(
-                    addresses, OptionalNullable[List[models.TransactionAddressBuilder]]
+                    addresses,
+                    OptionalNullable[
+                        List[v1_transactionaddressbuilder.TransactionAddressBuilder]
+                    ],
                 ),
                 is_tax_inclusive=is_tax_inclusive,
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.CreditNoteItemCreateUpdate]
+                    transaction_items,
+                    List[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdate],
                 ),
             ),
         )
@@ -1896,9 +2080,10 @@ class Transactions(BaseSDK):
                 False,
                 False,
                 "json",
-                models.CreditNoteCreate,
+                v1_creditnotecreate.CreditNoteCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -1927,12 +2112,12 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "201", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -1950,15 +2135,15 @@ class Transactions(BaseSDK):
         x_organization_id: Nullable[str],
         external_id: str,
         date_: datetime,
-        status: models.Status,
+        status: v1_creditnotecreate.Status,
         total_amount: Union[
-            models.CreditNoteCreateTotalAmount,
-            models.CreditNoteCreateTotalAmountTypedDict,
+            v1_creditnotecreate.CreditNoteCreateTotalAmount,
+            v1_creditnotecreate.CreditNoteCreateTotalAmountTypedDict,
         ],
-        currency: models.CurrencyEnum,
+        currency_enum: v1_currencyenum.CurrencyEnum,
         transaction_items: Union[
-            Iterable[models.CreditNoteItemCreateUpdate],
-            Iterable[models.CreditNoteItemCreateUpdateTypedDict],
+            Iterable[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdate],
+            Iterable[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdateTypedDict],
         ],
         external_friendly_id: OptionalNullable[str] = UNSET,
         secondary_external_id: OptionalNullable[str] = UNSET,
@@ -1966,26 +2151,28 @@ class Transactions(BaseSDK):
         marketplace: OptionalNullable[bool] = UNSET,
         tax_amount_imported: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxAmountImported,
-                models.CreditNoteCreateTaxAmountImportedTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxAmountImported,
+                v1_creditnotecreate.CreditNoteCreateTaxAmountImportedTypedDict,
             ]
         ] = UNSET,
         tax_rate_imported: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxRateImported,
-                models.CreditNoteCreateTaxRateImportedTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxRateImported,
+                v1_creditnotecreate.CreditNoteCreateTaxRateImportedTypedDict,
             ]
         ] = UNSET,
         taxable_amount: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxableAmount,
-                models.CreditNoteCreateTaxableAmountTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxableAmount,
+                v1_creditnotecreate.CreditNoteCreateTaxableAmountTypedDict,
             ]
         ] = UNSET,
         addresses: OptionalNullable[
             Union[
-                Iterable[models.TransactionAddressBuilder],
-                Iterable[models.TransactionAddressBuilderTypedDict],
+                Iterable[v1_transactionaddressbuilder.TransactionAddressBuilder],
+                Iterable[
+                    v1_transactionaddressbuilder.TransactionAddressBuilderTypedDict
+                ],
             ]
         ] = UNSET,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
@@ -1998,6 +2185,8 @@ class Transactions(BaseSDK):
 
         Update an existing credit note for a specific transaction.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param original_transaction_id:
         :param credit_note_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2005,7 +2194,7 @@ class Transactions(BaseSDK):
         :param date_: Date when the credit note was issued or created.
         :param status: Current state of the credit note in its lifecycle.
         :param total_amount: Total monetary value of the credit note, including all items and taxes.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param transaction_items: Detailed list of individual items included in this credit note.
         :param external_friendly_id: Human-readable identifier for the credit note, often used for display purposes.
         :param secondary_external_id: Secondary external identifier, reserved for marketplace/channel source ids (paired with secondary_source).
@@ -2035,7 +2224,7 @@ class Transactions(BaseSDK):
             original_transaction_id=original_transaction_id,
             credit_note_id=credit_note_id,
             x_organization_id=x_organization_id,
-            credit_note_create=models.CreditNoteCreate(
+            credit_note_create=v1_creditnotecreate.CreditNoteCreate(
                 external_id=external_id,
                 external_friendly_id=external_friendly_id,
                 secondary_external_id=secondary_external_id,
@@ -2047,13 +2236,17 @@ class Transactions(BaseSDK):
                 tax_amount_imported=tax_amount_imported,
                 tax_rate_imported=tax_rate_imported,
                 taxable_amount=taxable_amount,
-                currency=currency,
+                currency_enum=currency_enum,
                 addresses=utils.get_pydantic_model(
-                    addresses, OptionalNullable[List[models.TransactionAddressBuilder]]
+                    addresses,
+                    OptionalNullable[
+                        List[v1_transactionaddressbuilder.TransactionAddressBuilder]
+                    ],
                 ),
                 is_tax_inclusive=is_tax_inclusive,
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.CreditNoteItemCreateUpdate]
+                    transaction_items,
+                    List[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdate],
                 ),
             ),
         )
@@ -2076,9 +2269,10 @@ class Transactions(BaseSDK):
                 False,
                 False,
                 "json",
-                models.CreditNoteCreate,
+                v1_creditnotecreate.CreditNoteCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -2110,9 +2304,9 @@ class Transactions(BaseSDK):
             return unmarshal_json_response(Any, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -2130,15 +2324,15 @@ class Transactions(BaseSDK):
         x_organization_id: Nullable[str],
         external_id: str,
         date_: datetime,
-        status: models.Status,
+        status: v1_creditnotecreate.Status,
         total_amount: Union[
-            models.CreditNoteCreateTotalAmount,
-            models.CreditNoteCreateTotalAmountTypedDict,
+            v1_creditnotecreate.CreditNoteCreateTotalAmount,
+            v1_creditnotecreate.CreditNoteCreateTotalAmountTypedDict,
         ],
-        currency: models.CurrencyEnum,
+        currency_enum: v1_currencyenum.CurrencyEnum,
         transaction_items: Union[
-            Iterable[models.CreditNoteItemCreateUpdate],
-            Iterable[models.CreditNoteItemCreateUpdateTypedDict],
+            Iterable[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdate],
+            Iterable[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdateTypedDict],
         ],
         external_friendly_id: OptionalNullable[str] = UNSET,
         secondary_external_id: OptionalNullable[str] = UNSET,
@@ -2146,26 +2340,28 @@ class Transactions(BaseSDK):
         marketplace: OptionalNullable[bool] = UNSET,
         tax_amount_imported: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxAmountImported,
-                models.CreditNoteCreateTaxAmountImportedTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxAmountImported,
+                v1_creditnotecreate.CreditNoteCreateTaxAmountImportedTypedDict,
             ]
         ] = UNSET,
         tax_rate_imported: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxRateImported,
-                models.CreditNoteCreateTaxRateImportedTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxRateImported,
+                v1_creditnotecreate.CreditNoteCreateTaxRateImportedTypedDict,
             ]
         ] = UNSET,
         taxable_amount: OptionalNullable[
             Union[
-                models.CreditNoteCreateTaxableAmount,
-                models.CreditNoteCreateTaxableAmountTypedDict,
+                v1_creditnotecreate.CreditNoteCreateTaxableAmount,
+                v1_creditnotecreate.CreditNoteCreateTaxableAmountTypedDict,
             ]
         ] = UNSET,
         addresses: OptionalNullable[
             Union[
-                Iterable[models.TransactionAddressBuilder],
-                Iterable[models.TransactionAddressBuilderTypedDict],
+                Iterable[v1_transactionaddressbuilder.TransactionAddressBuilder],
+                Iterable[
+                    v1_transactionaddressbuilder.TransactionAddressBuilderTypedDict
+                ],
             ]
         ] = UNSET,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
@@ -2178,6 +2374,8 @@ class Transactions(BaseSDK):
 
         Update an existing credit note for a specific transaction.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param original_transaction_id:
         :param credit_note_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2185,7 +2383,7 @@ class Transactions(BaseSDK):
         :param date_: Date when the credit note was issued or created.
         :param status: Current state of the credit note in its lifecycle.
         :param total_amount: Total monetary value of the credit note, including all items and taxes.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param transaction_items: Detailed list of individual items included in this credit note.
         :param external_friendly_id: Human-readable identifier for the credit note, often used for display purposes.
         :param secondary_external_id: Secondary external identifier, reserved for marketplace/channel source ids (paired with secondary_source).
@@ -2215,7 +2413,7 @@ class Transactions(BaseSDK):
             original_transaction_id=original_transaction_id,
             credit_note_id=credit_note_id,
             x_organization_id=x_organization_id,
-            credit_note_create=models.CreditNoteCreate(
+            credit_note_create=v1_creditnotecreate.CreditNoteCreate(
                 external_id=external_id,
                 external_friendly_id=external_friendly_id,
                 secondary_external_id=secondary_external_id,
@@ -2227,13 +2425,17 @@ class Transactions(BaseSDK):
                 tax_amount_imported=tax_amount_imported,
                 tax_rate_imported=tax_rate_imported,
                 taxable_amount=taxable_amount,
-                currency=currency,
+                currency_enum=currency_enum,
                 addresses=utils.get_pydantic_model(
-                    addresses, OptionalNullable[List[models.TransactionAddressBuilder]]
+                    addresses,
+                    OptionalNullable[
+                        List[v1_transactionaddressbuilder.TransactionAddressBuilder]
+                    ],
                 ),
                 is_tax_inclusive=is_tax_inclusive,
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.CreditNoteItemCreateUpdate]
+                    transaction_items,
+                    List[v1_creditnoteitemcreateupdate.CreditNoteItemCreateUpdate],
                 ),
             ),
         )
@@ -2256,9 +2458,10 @@ class Transactions(BaseSDK):
                 False,
                 False,
                 "json",
-                models.CreditNoteCreate,
+                v1_creditnotecreate.CreditNoteCreate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -2290,9 +2493,9 @@ class Transactions(BaseSDK):
             return unmarshal_json_response(Any, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -2311,11 +2514,13 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Get transaction by id
 
         The Get Transaction By Id API retrieves detailed information
         about a specific transaction by providing its unique transaction ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param transaction_id: The unique identifier of the transaction to retrieve.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2353,6 +2558,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -2381,21 +2587,25 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -2414,11 +2624,13 @@ class Transactions(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Get transaction by id
 
         The Get Transaction By Id API retrieves detailed information
         about a specific transaction by providing its unique transaction ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param transaction_id: The unique identifier of the transaction to retrieve.
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2456,6 +2668,7 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -2484,21 +2697,25 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, ["401", "404"], "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.BackendSrcTransactionsResponsesValidationErrorResponseData,
+                v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponseData,
                 http_res,
             )
-            raise errors.BackendSrcTransactionsResponsesValidationErrorResponse(
+            raise v1_backend_src_transactions_responses_validationerrorresponse.BackendSrcTransactionsResponsesValidationErrorResponse(
                 response_data, http_res
             )
         if utils.match_response(http_res, "500", "application/json"):
-            response_data = unmarshal_json_response(errors.ErrorResponseData, http_res)
-            raise errors.ErrorResponse(response_data, http_res)
+            response_data = unmarshal_json_response(
+                v1_errorresponse.ErrorResponseData, http_res
+            )
+            raise v1_errorresponse.ErrorResponse(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -2517,34 +2734,47 @@ class Transactions(BaseSDK):
         external_id: str,
         date_: datetime,
         addresses: Union[
-            models.TransactionUpdateAddresses,
-            models.TransactionUpdateAddressesTypedDict,
+            v1_transactionupdate.TransactionUpdateAddresses,
+            v1_transactionupdate.TransactionUpdateAddressesTypedDict,
         ],
         transaction_items: Union[
-            Iterable[models.TransactionItemCreateUpdate],
-            Iterable[models.TransactionItemCreateUpdateTypedDict],
+            Iterable[v1_transactionitemcreateupdate.TransactionItemCreateUpdate],
+            Iterable[
+                v1_transactionitemcreateupdate.TransactionItemCreateUpdateTypedDict
+            ],
         ],
-        customer: Union[models.CustomerUpdate, models.CustomerUpdateTypedDict],
+        customer_update: Union[
+            v1_customerupdate.CustomerUpdate, v1_customerupdate.CustomerUpdateTypedDict
+        ],
         requires_exemption: OptionalNullable[
-            Union[models.ExemptionRequired, models.ExemptionRequiredTypedDict]
+            Union[
+                v1_exemptionrequired.ExemptionRequired,
+                v1_exemptionrequired.ExemptionRequiredTypedDict,
+            ]
         ] = UNSET,
         shop_date: OptionalNullable[date] = UNSET,
         shop_date_tz: OptionalNullable[str] = UNSET,
         description: OptionalNullable[str] = UNSET,
-        refund_status: OptionalNullable[models.TransactionRefundStatus] = UNSET,
+        refund_status: OptionalNullable[
+            v1_transactionrefundstatus.TransactionRefundStatus
+        ] = UNSET,
         total_amount: Optional[
             Union[
-                models.TransactionUpdateTotalAmount,
-                models.TransactionUpdateTotalAmountTypedDict,
+                v1_transactionupdate.TransactionUpdateTotalAmount,
+                v1_transactionupdate.TransactionUpdateTotalAmountTypedDict,
             ]
         ] = None,
         customer_id: OptionalNullable[str] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
-        exempt: OptionalNullable[models.TransactionExemptStatusEnum] = UNSET,
+        exempt: OptionalNullable[
+            v1_transactionexemptstatusenum.TransactionExemptStatusEnum
+        ] = UNSET,
         exemptions: OptionalNullable[
             Union[
-                Iterable[models.TransactionEmbeddedExemption],
-                Iterable[models.TransactionEmbeddedExemptionTypedDict],
+                Iterable[v1_transactionembeddedexemption.TransactionEmbeddedExemption],
+                Iterable[
+                    v1_transactionembeddedexemption.TransactionEmbeddedExemptionTypedDict
+                ],
             ]
         ] = UNSET,
         related_to: OptionalNullable[str] = UNSET,
@@ -2553,64 +2783,70 @@ class Transactions(BaseSDK):
         external_friendly_id: OptionalNullable[str] = UNSET,
         total_tax_amount_imported: Optional[
             Union[
-                models.TransactionUpdateTotalTaxAmountImported,
-                models.TransactionUpdateTotalTaxAmountImportedTypedDict,
+                v1_transactionupdate.TransactionUpdateTotalTaxAmountImported,
+                v1_transactionupdate.TransactionUpdateTotalTaxAmountImportedTypedDict,
             ]
         ] = None,
         tax_rate_imported: Optional[
             Union[
-                models.TransactionUpdateTaxRateImported,
-                models.TransactionUpdateTaxRateImportedTypedDict,
+                v1_transactionupdate.TransactionUpdateTaxRateImported,
+                v1_transactionupdate.TransactionUpdateTaxRateImportedTypedDict,
             ]
         ] = None,
         total_tax_amount_calculated: Optional[
             Union[
-                models.TransactionUpdateTotalTaxAmountCalculated,
-                models.TransactionUpdateTotalTaxAmountCalculatedTypedDict,
+                v1_transactionupdate.TransactionUpdateTotalTaxAmountCalculated,
+                v1_transactionupdate.TransactionUpdateTotalTaxAmountCalculatedTypedDict,
             ]
         ] = None,
         tax_rate_calculated: Optional[
             Union[
-                models.TransactionUpdateTaxRateCalculated,
-                models.TransactionUpdateTaxRateCalculatedTypedDict,
+                v1_transactionupdate.TransactionUpdateTaxRateCalculated,
+                v1_transactionupdate.TransactionUpdateTaxRateCalculatedTypedDict,
             ]
         ] = None,
         total_tax_liability_amount: Optional[
             Union[
-                models.TransactionUpdateTotalTaxLiabilityAmount,
-                models.TransactionUpdateTotalTaxLiabilityAmountTypedDict,
+                v1_transactionupdate.TransactionUpdateTotalTaxLiabilityAmount,
+                v1_transactionupdate.TransactionUpdateTotalTaxLiabilityAmountTypedDict,
             ]
         ] = None,
-        tax_liability_source: OptionalNullable[models.TaxLiabilitySourceEnum] = UNSET,
+        tax_liability_source: OptionalNullable[
+            v1_taxliabilitysourceenum.TaxLiabilitySourceEnum
+        ] = UNSET,
         taxable_amount: Optional[
             Union[
-                models.TransactionUpdateTaxableAmount,
-                models.TransactionUpdateTaxableAmountTypedDict,
+                v1_transactionupdate.TransactionUpdateTaxableAmount,
+                v1_transactionupdate.TransactionUpdateTaxableAmountTypedDict,
             ]
         ] = None,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
-        currency: Optional[models.CurrencyEnum] = None,
+        currency_enum: Optional[v1_currencyenum.CurrencyEnum] = None,
         locked: Optional[bool] = False,
-        source: Optional[models.SourceEnum] = None,
+        source_enum: Optional[v1_sourceenum.SourceEnum] = None,
         connection_id: OptionalNullable[str] = UNSET,
         filing_id: OptionalNullable[str] = UNSET,
         city: OptionalNullable[str] = UNSET,
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
         tax_id: OptionalNullable[str] = UNSET,
-        status: Optional[models.TransactionStatusEnum] = None,
-        document_type: OptionalNullable[models.DocumentTypeEnum] = UNSET,
+        transaction_status_enum: Optional[
+            v1_transactionstatusenum.TransactionStatusEnum
+        ] = None,
+        document_type: OptionalNullable[v1_documenttypeenum.DocumentTypeEnum] = UNSET,
         created_from: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Update transaction
 
         Update a specific transaction by its ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param transaction_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2619,7 +2855,7 @@ class Transactions(BaseSDK):
         :param date_: Transaction date and time
         :param addresses:
         :param transaction_items:
-        :param customer:
+        :param customer_update:
         :param requires_exemption: Indicates if transaction requires tax exemption.
         :param shop_date: Transaction date in the shop's local timezone
         :param shop_date_tz: Timezone of the shop
@@ -2642,9 +2878,9 @@ class Transactions(BaseSDK):
         :param tax_liability_source: Source of tax liability.
         :param taxable_amount: Taxable amount.
         :param is_tax_inclusive: Whether source amounts include tax. NULL means the source did not say.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param locked: Transaction lock status.
-        :param source:
+        :param source_enum:
         :param connection_id: Connection Identifier
         :param filing_id: Filing identifier.
         :param city: City of the transaction address.
@@ -2653,7 +2889,7 @@ class Transactions(BaseSDK):
         :param country: Country code (ISO Alpha-2).
         :param postal_code: Postal code of the transaction.
         :param tax_id: Tax ID associated with the transaction. DEPRECATED: This field is only populated for QuickBooks integrations and will be removed in a future version.
-        :param status:
+        :param transaction_status_enum:
         :param document_type: Document type distinguishing invoices from sales orders.
         :param created_from: Identifier of the invoice that created from a sales order.
         :param retries: Override the default retry configuration for this method
@@ -2674,9 +2910,10 @@ class Transactions(BaseSDK):
         request = models.UpdateTransactionV1TransactionsTransactionIDPutRequest(
             transaction_id=transaction_id,
             x_organization_id=x_organization_id,
-            transaction_update=models.TransactionUpdate(
+            transaction_update=v1_transactionupdate.TransactionUpdate(
                 requires_exemption=utils.get_pydantic_model(
-                    requires_exemption, OptionalNullable[models.ExemptionRequired]
+                    requires_exemption,
+                    OptionalNullable[v1_exemptionrequired.ExemptionRequired],
                 ),
                 organization_id=organization_id,
                 external_id=external_id,
@@ -2691,7 +2928,11 @@ class Transactions(BaseSDK):
                 exempt=exempt,
                 exemptions=utils.get_pydantic_model(
                     exemptions,
-                    OptionalNullable[List[models.TransactionEmbeddedExemption]],
+                    OptionalNullable[
+                        List[
+                            v1_transactionembeddedexemption.TransactionEmbeddedExemption
+                        ]
+                    ],
                 ),
                 related_to=related_to,
                 secondary_external_id=secondary_external_id,
@@ -2705,9 +2946,9 @@ class Transactions(BaseSDK):
                 tax_liability_source=tax_liability_source,
                 taxable_amount=taxable_amount,
                 is_tax_inclusive=is_tax_inclusive,
-                currency=currency,
+                currency_enum=currency_enum,
                 locked=locked,
-                source=source,
+                source_enum=source_enum,
                 connection_id=connection_id,
                 filing_id=filing_id,
                 city=city,
@@ -2716,16 +2957,19 @@ class Transactions(BaseSDK):
                 country=country,
                 postal_code=postal_code,
                 tax_id=tax_id,
-                status=status,
+                transaction_status_enum=transaction_status_enum,
                 document_type=document_type,
                 created_from=created_from,
                 addresses=utils.get_pydantic_model(
-                    addresses, models.TransactionUpdateAddresses
+                    addresses, v1_transactionupdate.TransactionUpdateAddresses
                 ),
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.TransactionItemCreateUpdate]
+                    transaction_items,
+                    List[v1_transactionitemcreateupdate.TransactionItemCreateUpdate],
                 ),
-                customer=utils.get_pydantic_model(customer, models.CustomerUpdate),
+                customer_update=utils.get_pydantic_model(
+                    customer_update, v1_customerupdate.CustomerUpdate
+                ),
             ),
         )
 
@@ -2747,9 +2991,10 @@ class Transactions(BaseSDK):
                 False,
                 False,
                 "json",
-                models.TransactionUpdate,
+                v1_transactionupdate.TransactionUpdate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -2778,12 +3023,12 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -2802,34 +3047,47 @@ class Transactions(BaseSDK):
         external_id: str,
         date_: datetime,
         addresses: Union[
-            models.TransactionUpdateAddresses,
-            models.TransactionUpdateAddressesTypedDict,
+            v1_transactionupdate.TransactionUpdateAddresses,
+            v1_transactionupdate.TransactionUpdateAddressesTypedDict,
         ],
         transaction_items: Union[
-            Iterable[models.TransactionItemCreateUpdate],
-            Iterable[models.TransactionItemCreateUpdateTypedDict],
+            Iterable[v1_transactionitemcreateupdate.TransactionItemCreateUpdate],
+            Iterable[
+                v1_transactionitemcreateupdate.TransactionItemCreateUpdateTypedDict
+            ],
         ],
-        customer: Union[models.CustomerUpdate, models.CustomerUpdateTypedDict],
+        customer_update: Union[
+            v1_customerupdate.CustomerUpdate, v1_customerupdate.CustomerUpdateTypedDict
+        ],
         requires_exemption: OptionalNullable[
-            Union[models.ExemptionRequired, models.ExemptionRequiredTypedDict]
+            Union[
+                v1_exemptionrequired.ExemptionRequired,
+                v1_exemptionrequired.ExemptionRequiredTypedDict,
+            ]
         ] = UNSET,
         shop_date: OptionalNullable[date] = UNSET,
         shop_date_tz: OptionalNullable[str] = UNSET,
         description: OptionalNullable[str] = UNSET,
-        refund_status: OptionalNullable[models.TransactionRefundStatus] = UNSET,
+        refund_status: OptionalNullable[
+            v1_transactionrefundstatus.TransactionRefundStatus
+        ] = UNSET,
         total_amount: Optional[
             Union[
-                models.TransactionUpdateTotalAmount,
-                models.TransactionUpdateTotalAmountTypedDict,
+                v1_transactionupdate.TransactionUpdateTotalAmount,
+                v1_transactionupdate.TransactionUpdateTotalAmountTypedDict,
             ]
         ] = None,
         customer_id: OptionalNullable[str] = UNSET,
         marketplace: OptionalNullable[bool] = UNSET,
-        exempt: OptionalNullable[models.TransactionExemptStatusEnum] = UNSET,
+        exempt: OptionalNullable[
+            v1_transactionexemptstatusenum.TransactionExemptStatusEnum
+        ] = UNSET,
         exemptions: OptionalNullable[
             Union[
-                Iterable[models.TransactionEmbeddedExemption],
-                Iterable[models.TransactionEmbeddedExemptionTypedDict],
+                Iterable[v1_transactionembeddedexemption.TransactionEmbeddedExemption],
+                Iterable[
+                    v1_transactionembeddedexemption.TransactionEmbeddedExemptionTypedDict
+                ],
             ]
         ] = UNSET,
         related_to: OptionalNullable[str] = UNSET,
@@ -2838,64 +3096,70 @@ class Transactions(BaseSDK):
         external_friendly_id: OptionalNullable[str] = UNSET,
         total_tax_amount_imported: Optional[
             Union[
-                models.TransactionUpdateTotalTaxAmountImported,
-                models.TransactionUpdateTotalTaxAmountImportedTypedDict,
+                v1_transactionupdate.TransactionUpdateTotalTaxAmountImported,
+                v1_transactionupdate.TransactionUpdateTotalTaxAmountImportedTypedDict,
             ]
         ] = None,
         tax_rate_imported: Optional[
             Union[
-                models.TransactionUpdateTaxRateImported,
-                models.TransactionUpdateTaxRateImportedTypedDict,
+                v1_transactionupdate.TransactionUpdateTaxRateImported,
+                v1_transactionupdate.TransactionUpdateTaxRateImportedTypedDict,
             ]
         ] = None,
         total_tax_amount_calculated: Optional[
             Union[
-                models.TransactionUpdateTotalTaxAmountCalculated,
-                models.TransactionUpdateTotalTaxAmountCalculatedTypedDict,
+                v1_transactionupdate.TransactionUpdateTotalTaxAmountCalculated,
+                v1_transactionupdate.TransactionUpdateTotalTaxAmountCalculatedTypedDict,
             ]
         ] = None,
         tax_rate_calculated: Optional[
             Union[
-                models.TransactionUpdateTaxRateCalculated,
-                models.TransactionUpdateTaxRateCalculatedTypedDict,
+                v1_transactionupdate.TransactionUpdateTaxRateCalculated,
+                v1_transactionupdate.TransactionUpdateTaxRateCalculatedTypedDict,
             ]
         ] = None,
         total_tax_liability_amount: Optional[
             Union[
-                models.TransactionUpdateTotalTaxLiabilityAmount,
-                models.TransactionUpdateTotalTaxLiabilityAmountTypedDict,
+                v1_transactionupdate.TransactionUpdateTotalTaxLiabilityAmount,
+                v1_transactionupdate.TransactionUpdateTotalTaxLiabilityAmountTypedDict,
             ]
         ] = None,
-        tax_liability_source: OptionalNullable[models.TaxLiabilitySourceEnum] = UNSET,
+        tax_liability_source: OptionalNullable[
+            v1_taxliabilitysourceenum.TaxLiabilitySourceEnum
+        ] = UNSET,
         taxable_amount: Optional[
             Union[
-                models.TransactionUpdateTaxableAmount,
-                models.TransactionUpdateTaxableAmountTypedDict,
+                v1_transactionupdate.TransactionUpdateTaxableAmount,
+                v1_transactionupdate.TransactionUpdateTaxableAmountTypedDict,
             ]
         ] = None,
         is_tax_inclusive: OptionalNullable[bool] = UNSET,
-        currency: Optional[models.CurrencyEnum] = None,
+        currency_enum: Optional[v1_currencyenum.CurrencyEnum] = None,
         locked: Optional[bool] = False,
-        source: Optional[models.SourceEnum] = None,
+        source_enum: Optional[v1_sourceenum.SourceEnum] = None,
         connection_id: OptionalNullable[str] = UNSET,
         filing_id: OptionalNullable[str] = UNSET,
         city: OptionalNullable[str] = UNSET,
         county: OptionalNullable[str] = UNSET,
         state: OptionalNullable[str] = UNSET,
-        country: OptionalNullable[models.CountryCodeEnum] = UNSET,
+        country: OptionalNullable[v1_countrycodeenum.CountryCodeEnum] = UNSET,
         postal_code: OptionalNullable[str] = UNSET,
         tax_id: OptionalNullable[str] = UNSET,
-        status: Optional[models.TransactionStatusEnum] = None,
-        document_type: OptionalNullable[models.DocumentTypeEnum] = UNSET,
+        transaction_status_enum: Optional[
+            v1_transactionstatusenum.TransactionStatusEnum
+        ] = None,
+        document_type: OptionalNullable[v1_documenttypeenum.DocumentTypeEnum] = UNSET,
         created_from: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.TransactionRead:
+    ) -> v1_transactionread.TransactionRead:
         r"""Update transaction
 
         Update a specific transaction by its ID.
+
+        If set, this operation will use `api_key_header` from the global security.
 
         :param transaction_id:
         :param x_organization_id: The unique identifier for the organization making the request
@@ -2904,7 +3168,7 @@ class Transactions(BaseSDK):
         :param date_: Transaction date and time
         :param addresses:
         :param transaction_items:
-        :param customer:
+        :param customer_update:
         :param requires_exemption: Indicates if transaction requires tax exemption.
         :param shop_date: Transaction date in the shop's local timezone
         :param shop_date_tz: Timezone of the shop
@@ -2927,9 +3191,9 @@ class Transactions(BaseSDK):
         :param tax_liability_source: Source of tax liability.
         :param taxable_amount: Taxable amount.
         :param is_tax_inclusive: Whether source amounts include tax. NULL means the source did not say.
-        :param currency: ISO-4217 currency code. Pair with a monetary amount on the same object.
+        :param currency_enum: ISO-4217 currency code. Pair with a monetary amount on the same object.
         :param locked: Transaction lock status.
-        :param source:
+        :param source_enum:
         :param connection_id: Connection Identifier
         :param filing_id: Filing identifier.
         :param city: City of the transaction address.
@@ -2938,7 +3202,7 @@ class Transactions(BaseSDK):
         :param country: Country code (ISO Alpha-2).
         :param postal_code: Postal code of the transaction.
         :param tax_id: Tax ID associated with the transaction. DEPRECATED: This field is only populated for QuickBooks integrations and will be removed in a future version.
-        :param status:
+        :param transaction_status_enum:
         :param document_type: Document type distinguishing invoices from sales orders.
         :param created_from: Identifier of the invoice that created from a sales order.
         :param retries: Override the default retry configuration for this method
@@ -2959,9 +3223,10 @@ class Transactions(BaseSDK):
         request = models.UpdateTransactionV1TransactionsTransactionIDPutRequest(
             transaction_id=transaction_id,
             x_organization_id=x_organization_id,
-            transaction_update=models.TransactionUpdate(
+            transaction_update=v1_transactionupdate.TransactionUpdate(
                 requires_exemption=utils.get_pydantic_model(
-                    requires_exemption, OptionalNullable[models.ExemptionRequired]
+                    requires_exemption,
+                    OptionalNullable[v1_exemptionrequired.ExemptionRequired],
                 ),
                 organization_id=organization_id,
                 external_id=external_id,
@@ -2976,7 +3241,11 @@ class Transactions(BaseSDK):
                 exempt=exempt,
                 exemptions=utils.get_pydantic_model(
                     exemptions,
-                    OptionalNullable[List[models.TransactionEmbeddedExemption]],
+                    OptionalNullable[
+                        List[
+                            v1_transactionembeddedexemption.TransactionEmbeddedExemption
+                        ]
+                    ],
                 ),
                 related_to=related_to,
                 secondary_external_id=secondary_external_id,
@@ -2990,9 +3259,9 @@ class Transactions(BaseSDK):
                 tax_liability_source=tax_liability_source,
                 taxable_amount=taxable_amount,
                 is_tax_inclusive=is_tax_inclusive,
-                currency=currency,
+                currency_enum=currency_enum,
                 locked=locked,
-                source=source,
+                source_enum=source_enum,
                 connection_id=connection_id,
                 filing_id=filing_id,
                 city=city,
@@ -3001,16 +3270,19 @@ class Transactions(BaseSDK):
                 country=country,
                 postal_code=postal_code,
                 tax_id=tax_id,
-                status=status,
+                transaction_status_enum=transaction_status_enum,
                 document_type=document_type,
                 created_from=created_from,
                 addresses=utils.get_pydantic_model(
-                    addresses, models.TransactionUpdateAddresses
+                    addresses, v1_transactionupdate.TransactionUpdateAddresses
                 ),
                 transaction_items=utils.get_pydantic_model(
-                    transaction_items, List[models.TransactionItemCreateUpdate]
+                    transaction_items,
+                    List[v1_transactionitemcreateupdate.TransactionItemCreateUpdate],
                 ),
-                customer=utils.get_pydantic_model(customer, models.CustomerUpdate),
+                customer_update=utils.get_pydantic_model(
+                    customer_update, v1_customerupdate.CustomerUpdate
+                ),
             ),
         )
 
@@ -3032,9 +3304,10 @@ class Transactions(BaseSDK):
                 False,
                 False,
                 "json",
-                models.TransactionUpdate,
+                v1_transactionupdate.TransactionUpdate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -3063,12 +3336,12 @@ class Transactions(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.TransactionRead, http_res)
+            return unmarshal_json_response(v1_transactionread.TransactionRead, http_res)
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -3093,6 +3366,8 @@ class Transactions(BaseSDK):
 
         Mark or unmark a transaction as tax-only. SALE becomes TAX_COLLECTION; credit notes become TAX_REFUND. Unmark restores SALE or re-derives FULL/PARTIAL credit note. Only the type is changed; amounts are preserved.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param transaction_id:
         :param x_organization_id: The unique identifier for the organization making the request
         :param tax_only: True to mark as tax-only; false to remove the tax-only marking.
@@ -3115,7 +3390,7 @@ class Transactions(BaseSDK):
             models.SetTransactionTaxOnlyV1TransactionsTransactionIDTaxOnlyPostRequest(
                 transaction_id=transaction_id,
                 x_organization_id=x_organization_id,
-                tax_only_update=models.TaxOnlyUpdate(
+                tax_only_update=v1_taxonlyupdate.TaxOnlyUpdate(
                     tax_only=tax_only,
                 ),
             )
@@ -3135,9 +3410,14 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.tax_only_update, False, False, "json", models.TaxOnlyUpdate
+                request.tax_only_update,
+                False,
+                False,
+                "json",
+                v1_taxonlyupdate.TaxOnlyUpdate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -3169,9 +3449,9 @@ class Transactions(BaseSDK):
             return
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)
@@ -3196,6 +3476,8 @@ class Transactions(BaseSDK):
 
         Mark or unmark a transaction as tax-only. SALE becomes TAX_COLLECTION; credit notes become TAX_REFUND. Unmark restores SALE or re-derives FULL/PARTIAL credit note. Only the type is changed; amounts are preserved.
 
+        If set, this operation will use `api_key_header` from the global security.
+
         :param transaction_id:
         :param x_organization_id: The unique identifier for the organization making the request
         :param tax_only: True to mark as tax-only; false to remove the tax-only marking.
@@ -3218,7 +3500,7 @@ class Transactions(BaseSDK):
             models.SetTransactionTaxOnlyV1TransactionsTransactionIDTaxOnlyPostRequest(
                 transaction_id=transaction_id,
                 x_organization_id=x_organization_id,
-                tax_only_update=models.TaxOnlyUpdate(
+                tax_only_update=v1_taxonlyupdate.TaxOnlyUpdate(
                     tax_only=tax_only,
                 ),
             )
@@ -3238,9 +3520,14 @@ class Transactions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.tax_only_update, False, False, "json", models.TaxOnlyUpdate
+                request.tax_only_update,
+                False,
+                False,
+                "json",
+                v1_taxonlyupdate.TaxOnlyUpdate,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key_header"],
             timeout_ms=timeout_ms,
         )
 
@@ -3272,9 +3559,9 @@ class Transactions(BaseSDK):
             return
         if utils.match_response(http_res, "422", "application/json"):
             response_data = unmarshal_json_response(
-                errors.HTTPValidationErrorData, http_res
+                v1_httpvalidationerror.HTTPValidationErrorData, http_res
             )
-            raise errors.HTTPValidationError(response_data, http_res)
+            raise v1_httpvalidationerror.HTTPValidationError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.APIError("API error occurred", http_res, http_res_text)

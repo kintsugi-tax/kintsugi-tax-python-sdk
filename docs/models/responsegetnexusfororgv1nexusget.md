@@ -5,15 +5,15 @@ Successful Response
 
 ## Supported Types
 
-### `models.PageNexusResponse`
+### `v1_page_nexusresponse_.PageNexusResponse`
 
 ```python
-value: models.PageNexusResponse = /* values here */
+value: v1_page_nexusresponse_.PageNexusResponse = /* values here */
 ```
 
-### `List[models.NexusResponse]`
+### `List[v1_nexusresponse.NexusResponse]`
 
 ```python
-value: List[models.NexusResponse] = /* values here */
+value: List[v1_nexusresponse.NexusResponse] = /* values here */
 ```
 

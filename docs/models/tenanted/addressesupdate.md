@@ -1,0 +1,12 @@
+# AddressesUpdate
+
+Any subset of company / business / mailing addresses.
+
+
+## Fields
+
+| Field                                                                                                                 | Type                                                                                                                  | Required                                                                                                              | Description                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                             | [OptionalNullable[tenanted_companyaddressupdate.CompanyAddressUpdate]](../../models/tenanted/companyaddressupdate.md) | :heavy_minus_sign:                                                                                                    | Legal / company address. Absent means no change.                                                                      |
+| `business`                                                                                                            | [OptionalNullable[tenanted_addressupdate.AddressUpdate]](../../models/tenanted/addressupdate.md)                      | :heavy_minus_sign:                                                                                                    | Primary business address. Absent means no change.                                                                     |
+| `mailing`                                                                                                             | [OptionalNullable[tenanted_addressupdate.AddressUpdate]](../../models/tenanted/addressupdate.md)                      | :heavy_minus_sign:                                                                                                    | Mailing address. Absent means no change.                                                                              |

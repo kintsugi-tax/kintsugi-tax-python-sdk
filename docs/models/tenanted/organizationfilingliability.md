@@ -1,0 +1,11 @@
+# OrganizationFilingLiability
+
+Tax liability across an organization's counted returns in one currency.
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             | Example                                                                                                 |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `currency`                                                                                              | [Nullable[tenanted_publiccurrencyenum.PublicCurrencyEnum]](../../models/tenanted/publiccurrencyenum.md) | :heavy_check_mark:                                                                                      | ISO-4217 currency of the amount, or null for returns that have no currency yet.                         | USD                                                                                                     |
+| `amount`                                                                                                | *str*                                                                                                   | :heavy_check_mark:                                                                                      | Sum of the tax liability in this currency.                                                              | 10.00                                                                                                   |

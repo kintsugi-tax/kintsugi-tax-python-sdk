@@ -40,11 +40,11 @@ with SDK(
 
 ### Response
 
-**[models.CustomerTaxRegistrationRead](../../models/customertaxregistrationread.md)**
+**[v1_customertaxregistrationread.CustomerTaxRegistrationRead](../../models/v1/customertaxregistrationread.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
