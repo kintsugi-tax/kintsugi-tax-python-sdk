@@ -57,16 +57,16 @@ with SDK(
 
 ### Response
 
-**[models.PageRegistrationReadWithPassword](../../models/pageregistrationreadwithpassword.md)**
+**[v1_page_registrationreadwithpassword_.PageRegistrationReadWithPassword](../../models/v1/pageregistrationreadwithpassword.md)**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401, 404                                                       | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.APIError                                                | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                                                             | Status Code                                                                                                            | Content Type                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                                         | 401, 404                                                                                                               | application/json                                                                                                       |
+| v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                                                    | application/json                                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                                         | 500                                                                                                                    | application/json                                                                                                       |
+| errors.APIError                                                                                                        | 4XX, 5XX                                                                                                               | \*/\*                                                                                                                  |
 
 ## create
 
@@ -77,7 +77,8 @@ The Create Registration API allows users to create a new registration
 
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="oss" -->
 ```python
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum
 
 
 with SDK(
@@ -88,7 +89,7 @@ with SDK(
         "registration_import_type": "OSS",
         "password_plain_text": "oss_pass_fr",
         "password_metadata_plain_text": "{\"q\":\"a\"}",
-        "member_state_of_identification_code": models.CountryCodeEnum.FR,
+        "member_state_of_identification_code": v1_countrycodeenum.CountryCodeEnum.FR,
         "imported": True,
     })
 
@@ -101,7 +102,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_alabama" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import alabamaregistrationtype as v1_alabamaregistrationtype, countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -115,14 +117,14 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "AL",
         "state_name": "Alabama",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "alabama_user",
         "amount_fees": 100.0,
-        "jurisdiction_specific_fields": {
-            "registration_type": models.AlabamaRegistrationType.SALES_TAX,
+        "alabama_fields": {
+            "alabama_registration_type": v1_alabamaregistrationtype.AlabamaRegistrationType.SALES_TAX,
             "business_name": "Acme Corp",
             "sign_on_id": "acme_sign_on",
             "access_code": "abc123",
@@ -140,7 +142,8 @@ with SDK(
 
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_arizona" -->
 ```python
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, mississippiaccounttype as v1_mississippiaccounttype, mississippiregistrationtype as v1_mississippiregistrationtype
 
 
 with SDK(
@@ -151,16 +154,16 @@ with SDK(
         "registration_import_type": "REGULAR",
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.TD,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.TD,
         "state_code": "<value>",
         "state_name": "<value>",
-        "filing_frequency": models.FilingFrequencyEnum.FOUR_MONTHLY,
-        "jurisdiction_specific_fields": {
-            "registration_type": models.MississippiRegistrationType.SALES_AND_USE_TAX,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.FOUR_MONTHLY,
+        "mississippi_fields": {
+            "mississippi_registration_type": v1_mississippiregistrationtype.MississippiRegistrationType.SALES_AND_USE_TAX,
             "mfa_completed": False,
             "business_name": "<value>",
             "ms_state_tax_id": "<id>",
-            "ms_account_type": models.MississippiAccountType.USE_TAX_LICENSE,
+            "mississippi_account_type": v1_mississippiaccounttype.MississippiAccountType.USE_TAX_LICENSE,
             "letter_id": "<id>",
             "third_party_access_enabled": False,
         },
@@ -175,7 +178,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_arkansas" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import arkansasregistrationtype as v1_arkansasregistrationtype, countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -189,15 +193,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "AR",
         "state_name": "Arkansas",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "atap_user",
         "amount_fees": 100.0,
         "password_plain_text": "atap_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.ArkansasRegistrationType.REMOTE_SELLER,
+        "arkansas_fields": {
+            "arkansas_registration_type": v1_arkansasregistrationtype.ArkansasRegistrationType.REMOTE_SELLER,
             "business_name": "Acme Corp",
             "ar_account_id": "AR-123456789",
             "zip_code": "72201",
@@ -215,7 +219,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_california" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import californiaregistrationtype as v1_californiaregistrationtype, countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -229,15 +234,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "CA",
         "state_name": "California",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "cdtfa_user",
         "amount_fees": 100.0,
         "password_plain_text": "cdtfa_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.CaliforniaRegistrationType.REMOTE_SELLER,
+        "california_fields": {
+            "california_registration_type": v1_californiaregistrationtype.CaliforniaRegistrationType.REMOTE_SELLER,
             "mfa_completed": True,
             "business_name": "Acme Corp",
             "sales_tax_id": "CA-1234567890",
@@ -254,7 +259,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_connecticut" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import connecticutregistrationtype as v1_connecticutregistrationtype, countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -268,15 +274,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "CT",
         "state_name": "Connecticut",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "ct_user",
         "amount_fees": 100.0,
         "password_plain_text": "ct_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.ConnecticutRegistrationType.SALES_TAX,
+        "connecticut_fields": {
+            "connecticut_registration_type": v1_connecticutregistrationtype.ConnecticutRegistrationType.SALES_TAX,
             "business_name": "Test Connecticut Biz",
             "ct_tax_registration_number": "CT-REG-999",
             "registration_id": "REG-123456",
@@ -294,7 +300,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_district_of_columbia" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, districtofcolumbiaregistrationtype as v1_districtofcolumbiaregistrationtype, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -308,16 +315,16 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "DC",
         "state_name": "District of Columbia",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "mytax_dc_user",
         "amount_fees": 100.0,
         "password_plain_text": "mytax_dc_password",
-        "jurisdiction_specific_fields": {
+        "district_of_columbia_fields": {
             "mfa_completed": True,
-            "registration_type": models.DistrictOfColumbiaRegistrationType.SALES_AND_USE_TAX,
+            "district_of_columbia_registration_type": v1_districtofcolumbiaregistrationtype.DistrictOfColumbiaRegistrationType.SALES_AND_USE_TAX,
             "business_name": "Acme Corp District of Columbia",
             "dc_state_tax_id": "123456789012",
             "third_party_access_enabled": True,
@@ -333,7 +340,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_florida" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -347,10 +355,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "FL",
         "state_name": "Florida",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "florida_user",
         "amount_fees": 100.0,
         "password_plain_text": "florida_password",
@@ -371,7 +379,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_georgia" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, georgiaregistrationtype as v1_georgiaregistrationtype
 
 
 with SDK(
@@ -385,15 +394,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "GA",
         "state_name": "Georgia",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "gtc_user",
         "amount_fees": 100.0,
         "password_plain_text": "gtc_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.GeorgiaRegistrationType.SALES_TAX,
+        "georgia_fields": {
+            "georgia_registration_type": v1_georgiaregistrationtype.GeorgiaRegistrationType.SALES_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Georgia",
             "sales_tax_id": "GA-ST-12345",
@@ -411,7 +420,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_hawaii" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -425,10 +435,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "HI",
         "state_name": "Hawaii",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "hawaii_user",
         "amount_fees": 100.0,
         "password_plain_text": "hawaii_password",
@@ -452,7 +462,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_idaho" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, idahoregistrationtype as v1_idahoregistrationtype
 
 
 with SDK(
@@ -466,15 +477,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "ID",
         "state_name": "Idaho",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "idaho_user",
         "amount_fees": 100.0,
         "password_plain_text": "idaho_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.IdahoRegistrationType.SALES_TAX,
+        "idaho_fields": {
+            "idaho_registration_type": v1_idahoregistrationtype.IdahoRegistrationType.SALES_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Idaho",
             "sales_tax_id": "ID-ST-12345",
@@ -491,7 +502,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_illinois" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, illinoisregistrationtype as v1_illinoisregistrationtype
 
 
 with SDK(
@@ -505,15 +517,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "IL",
         "state_name": "Illinois",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "illinois_user",
         "amount_fees": 100.0,
         "password_plain_text": "illinois_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.IllinoisRegistrationType.SALES_AND_USE_TAX,
+        "illinois_fields": {
+            "illinois_registration_type": v1_illinoisregistrationtype.IllinoisRegistrationType.SALES_AND_USE_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Illinois",
             "illinois_account_id": "IL-9876543210",
@@ -534,7 +546,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_indiana" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -548,14 +561,14 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "IN",
         "state_name": "Indiana",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "indiana_user",
         "amount_fees": 100.0,
         "password_plain_text": "indiana_password",
-        "jurisdiction_specific_fields": {
+        "indiana_fields": {
             "mfa_completed": True,
             "registration_type": "SALES_TAX",
             "business_name": "Acme Corp Indiana",
@@ -575,7 +588,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_iowa" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, iowaaccounttype as v1_iowaaccounttype, iowaregistrationtype as v1_iowaregistrationtype
 
 
 with SDK(
@@ -589,18 +603,18 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "IA",
         "state_name": "Iowa",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "iowa_user",
         "amount_fees": 100.0,
         "password_plain_text": "iowa_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.IowaRegistrationType.SALES_TAX,
+        "iowa_fields": {
+            "iowa_registration_type": v1_iowaregistrationtype.IowaRegistrationType.SALES_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Iowa",
-            "ia_account_type": models.IowaAccountType.SALES_TAX_LICENSE,
+            "iowa_account_type": v1_iowaaccounttype.IowaAccountType.SALES_TAX_LICENSE,
             "ia_state_tax_permit_number": "IA-PERMIT-123",
             "idr_number": "1234567890",
         },
@@ -615,7 +629,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_kansas" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, kansasregistrationtype as v1_kansasregistrationtype
 
 
 with SDK(
@@ -629,15 +644,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "KS",
         "state_name": "Kansas",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "kansas_user",
         "amount_fees": 100.0,
         "password_plain_text": "kansas_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.KansasRegistrationType.RETAILERS_SALES_TAX,
+        "kansas_fields": {
+            "kansas_registration_type": v1_kansasregistrationtype.KansasRegistrationType.RETAILERS_SALES_TAX,
             "business_name": "Acme Corp Kansas",
             "ks_state_tax_id": "KS-TAX-001",
             "access_code": "ks-access-secret",
@@ -654,7 +669,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_kentucky" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -668,10 +684,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "KY",
         "state_name": "Kentucky",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "kentucky_user",
         "amount_fees": 100.0,
         "password_plain_text": "kentucky_password",
@@ -694,7 +710,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_legacy" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -708,10 +725,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "TX",
         "state_name": "Texas",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "comment": "Registering for monthly sales tax filings",
         "initial_sync": False,
         "amount_fees": 100.0,
@@ -726,7 +743,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_louisiana" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -740,10 +758,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "LA",
         "state_name": "Louisiana",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "louisiana_user",
         "amount_fees": 100.0,
         "password_plain_text": "louisiana_password",
@@ -769,7 +787,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_maine" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -783,14 +802,14 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "ME",
         "state_name": "Maine",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "maine_user",
         "amount_fees": 100.0,
         "password_plain_text": "maine_password",
-        "jurisdiction_specific_fields": {
+        "maine_fields": {
             "mfa_completed": True,
             "registration_type": "SALES_AND_USE_TAX",
             "business_name": "Acme Corp Maine",
@@ -807,7 +826,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_maryland" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -821,10 +841,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "MD",
         "state_name": "Maryland",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "maryland_user",
         "amount_fees": 100.0,
         "password_plain_text": "maryland_password",
@@ -846,7 +866,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_massachusetts" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, massachusettsregistrationtype as v1_massachusettsregistrationtype
 
 
 with SDK(
@@ -860,15 +881,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "MA",
         "state_name": "Massachusetts",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "massachusetts_user",
         "amount_fees": 100.0,
         "password_plain_text": "massachusetts_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.MassachusettsRegistrationType.SALES_TAX,
+        "massachusetts_fields": {
+            "massachusetts_registration_type": v1_massachusettsregistrationtype.MassachusettsRegistrationType.SALES_TAX,
             "business_name": "Acme Corp Massachusetts",
             "ma_state_account_id": "MA-ACCT-001",
             "mfa_completed": True,
@@ -885,7 +906,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_michigan" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, michiganregistrationtype as v1_michiganregistrationtype
 
 
 with SDK(
@@ -899,15 +921,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "MI",
         "state_name": "Michigan",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "michigan_user",
         "amount_fees": 100.0,
         "password_plain_text": "michigan_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.MichiganRegistrationType.SALES_TAX,
+        "michigan_fields": {
+            "michigan_registration_type": v1_michiganregistrationtype.MichiganRegistrationType.SALES_TAX,
             "business_name": "Acme Corp Michigan",
             "mi_state_tax_id": "MI-ACCT-001",
             "third_party_access_enabled": True,
@@ -923,7 +945,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_minnesota" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -937,14 +960,14 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "MN",
         "state_name": "Minnesota",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "minnesota_user",
         "amount_fees": 100.0,
         "password_plain_text": "minnesota_password",
-        "jurisdiction_specific_fields": {
+        "minnesota_fields": {
             "mfa_completed": True,
             "registration_type": "SALES_AND_USE_TAX",
             "business_name": "Acme Corp Minnesota",
@@ -961,7 +984,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_mississippi" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, mississippiaccounttype as v1_mississippiaccounttype, mississippiregistrationtype as v1_mississippiregistrationtype
 
 
 with SDK(
@@ -975,19 +999,19 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "MS",
         "state_name": "Mississippi",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "mississippi_user",
         "amount_fees": 100.0,
         "password_plain_text": "mississippi_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.MississippiRegistrationType.SALES_AND_USE_TAX,
+        "mississippi_fields": {
+            "mississippi_registration_type": v1_mississippiregistrationtype.MississippiRegistrationType.SALES_AND_USE_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Mississippi",
             "ms_state_tax_id": "12345678",
-            "ms_account_type": models.MississippiAccountType.SALES_TAX_LICENSE,
+            "mississippi_account_type": v1_mississippiaccounttype.MississippiAccountType.SALES_TAX_LICENSE,
             "letter_id": "LTR-MS-001",
             "third_party_access_enabled": False,
         },
@@ -1002,7 +1026,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_missouri" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, missouriregistrationtype as v1_missouriregistrationtype
 
 
 with SDK(
@@ -1016,15 +1041,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "MO",
         "state_name": "Missouri",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "missouri_user",
         "amount_fees": 100.0,
         "password_plain_text": "missouri_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.MissouriRegistrationType.SALES_TAX,
+        "missouri_fields": {
+            "missouri_registration_type": v1_missouriregistrationtype.MissouriRegistrationType.SALES_TAX,
             "business_name": "Acme Corp Missouri",
             "mo_state_tax_id": "MO-ACCT-001",
             "third_party_access_enabled": True,
@@ -1040,7 +1065,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_nebraska" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, nebraskaregistrationtype as v1_nebraskaregistrationtype
 
 
 with SDK(
@@ -1054,15 +1080,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "NE",
         "state_name": "Nebraska",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "nebraska_user",
         "amount_fees": 100.0,
         "password_plain_text": "nebraska_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.NebraskaRegistrationType.SALES_TAX,
+        "nebraska_fields": {
+            "nebraska_registration_type": v1_nebraskaregistrationtype.NebraskaRegistrationType.SALES_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Nebraska",
             "ne_user_id": "12345678",
@@ -1079,7 +1105,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_nevada" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1093,10 +1120,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "NV",
         "state_name": "Nevada",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "nevada_user",
         "amount_fees": 100.0,
         "password_plain_text": "nevada_password",
@@ -1117,7 +1144,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_new" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1131,10 +1159,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "TX",
         "state_name": "Texas",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "comment": "Registering for monthly sales tax filings",
         "initial_sync": False,
         "amount_fees": 100.0,
@@ -1148,7 +1176,8 @@ with SDK(
 
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_new_jersey" -->
 ```python
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, tennesseeregistrationtype as v1_tennesseeregistrationtype
 
 
 with SDK(
@@ -1159,12 +1188,12 @@ with SDK(
         "registration_import_type": "REGULAR",
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.SZ,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.SZ,
         "state_code": "<value>",
         "state_name": "<value>",
-        "filing_frequency": models.FilingFrequencyEnum.SEMI_MONTHLY,
-        "jurisdiction_specific_fields": {
-            "registration_type": models.TennesseeRegistrationType.USE_TAX,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.SEMI_MONTHLY,
+        "tennessee_fields": {
+            "tennessee_registration_type": v1_tennesseeregistrationtype.TennesseeRegistrationType.USE_TAX,
             "mfa_completed": False,
             "business_name": "<value>",
             "tn_state_tax_id": "<id>",
@@ -1182,7 +1211,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_new_mexico" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1196,10 +1226,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "NM",
         "state_name": "New Mexico",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "new_mexico_user",
         "amount_fees": 100.0,
         "password_plain_text": "new_mexico_password",
@@ -1220,7 +1250,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_new_york" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1234,10 +1265,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "NY",
         "state_name": "New York",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "new_york_user",
         "amount_fees": 100.0,
         "password_plain_text": "new_york_password",
@@ -1257,7 +1288,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_north_carolina" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1271,10 +1303,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "NC",
         "state_name": "North Carolina",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "north_carolina_user",
         "amount_fees": 100.0,
         "password_plain_text": "north_carolina_password",
@@ -1297,7 +1329,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_north_dakota" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1311,10 +1344,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "ND",
         "state_name": "North Dakota",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "north_dakota_user",
         "amount_fees": 100.0,
         "password_plain_text": "north_dakota_password",
@@ -1336,7 +1369,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_ohio" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1350,10 +1384,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "OH",
         "state_name": "Ohio",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "ohio_user",
         "amount_fees": 100.0,
         "password_plain_text": "ohio_password",
@@ -1375,7 +1409,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_oklahoma" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1389,10 +1424,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "OK",
         "state_name": "Oklahoma",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "oklahoma_user",
         "amount_fees": 100.0,
         "password_plain_text": "oklahoma_password",
@@ -1414,7 +1449,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_pennsylvania" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1428,10 +1464,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "PA",
         "state_name": "Pennsylvania",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "pennsylvania_user",
         "amount_fees": 100.0,
         "password_plain_text": "pennsylvania_password",
@@ -1459,7 +1495,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_rhode_island" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1473,10 +1510,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "RI",
         "state_name": "Rhode Island",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "rhode_island_user",
         "amount_fees": 100.0,
         "password_plain_text": "rhode_island_password",
@@ -1499,7 +1536,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_south_carolina" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1513,10 +1551,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "SC",
         "state_name": "South Carolina",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "south_carolina_user",
         "amount_fees": 100.0,
         "password_plain_text": "south_carolina_password",
@@ -1539,7 +1577,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_south_dakota" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1553,10 +1592,10 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "SD",
         "state_name": "South Dakota",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "south_dakota_user",
         "amount_fees": 100.0,
         "password_plain_text": "south_dakota_password",
@@ -1576,7 +1615,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_tennessee" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, tennesseeregistrationtype as v1_tennesseeregistrationtype
 
 
 with SDK(
@@ -1590,15 +1630,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "TN",
         "state_name": "Tennessee",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "tennessee_user",
         "amount_fees": 100.0,
         "password_plain_text": "tennessee_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.TennesseeRegistrationType.SALES_TAX,
+        "tennessee_fields": {
+            "tennessee_registration_type": v1_tennesseeregistrationtype.TennesseeRegistrationType.SALES_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Tennessee",
             "tn_state_tax_id": "TN-ACCT-001",
@@ -1616,7 +1656,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_texas" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, texasregistrationtype as v1_texasregistrationtype
 
 
 with SDK(
@@ -1630,15 +1671,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "TX",
         "state_name": "Texas",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "texas_user",
         "amount_fees": 100.0,
         "password_plain_text": "texas_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.TexasRegistrationType.SALES_TAX,
+        "texas_fields": {
+            "texas_registration_type": v1_texasregistrationtype.TexasRegistrationType.SALES_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Texas",
             "texas_taxpayer_number": "12345678901",
@@ -1657,7 +1698,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_utah" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, utahregistrationtype as v1_utahregistrationtype
 
 
 with SDK(
@@ -1671,15 +1713,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "UT",
         "state_name": "Utah",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "utah_user",
         "amount_fees": 100.0,
         "password_plain_text": "utah_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.UtahRegistrationType.SALES_TAX,
+        "utah_fields": {
+            "utah_registration_type": v1_utahregistrationtype.UtahRegistrationType.SALES_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Utah",
             "ut_state_tax_id": "UT-9876543210",
@@ -1696,7 +1738,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_vermont" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, vermontregistrationtype as v1_vermontregistrationtype
 
 
 with SDK(
@@ -1710,16 +1753,16 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "VT",
         "state_name": "Vermont",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "vermont_user",
         "amount_fees": 100.0,
         "password_plain_text": "vermont_password",
-        "jurisdiction_specific_fields": {
+        "vermont_fields": {
             "mfa_completed": True,
-            "registration_type": models.VermontRegistrationType.SALES_TAX,
+            "vermont_registration_type": v1_vermontregistrationtype.VermontRegistrationType.SALES_TAX,
             "business_name": "Acme Corp Vermont",
             "vt_state_tax_id": "SUT-12345678",
             "third_party_access_enabled": True,
@@ -1735,7 +1778,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_virginia" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, virginiaregistrationtype as v1_virginiaregistrationtype
 
 
 with SDK(
@@ -1749,15 +1793,15 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "VA",
         "state_name": "Virginia",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "virginia_user",
         "amount_fees": 100.0,
         "password_plain_text": "virginia_password",
-        "jurisdiction_specific_fields": {
-            "registration_type": models.VirginiaRegistrationType.RETAIL_SALES_TAX,
+        "virginia_fields": {
+            "virginia_registration_type": v1_virginiaregistrationtype.VirginiaRegistrationType.RETAIL_SALES_TAX,
             "mfa_completed": True,
             "business_name": "Acme Corp Virginia",
             "va_state_tax_id": "54-9876543",
@@ -1774,7 +1818,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_washington" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1788,14 +1833,14 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "WA",
         "state_name": "Washington",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "washington_user",
         "amount_fees": 100.0,
         "password_plain_text": "washington_password",
-        "jurisdiction_specific_fields": {
+        "washington_fields": {
             "mfa_completed": True,
             "registration_type": "EXCISE_TAX",
             "business_name": "Acme Corp Washington",
@@ -1815,7 +1860,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_west_virginia" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, westvirginiaregistrationtype as v1_westvirginiaregistrationtype
 
 
 with SDK(
@@ -1829,16 +1875,16 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "WV",
         "state_name": "West Virginia",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "west_virginia_user",
         "amount_fees": 100.0,
         "password_plain_text": "west_virginia_password",
-        "jurisdiction_specific_fields": {
+        "west_virginia_fields": {
             "mfa_completed": True,
-            "registration_type": models.WestVirginiaRegistrationType.SALES_AND_USE_TAX,
+            "west_virginia_registration_type": v1_westvirginiaregistrationtype.WestVirginiaRegistrationType.SALES_AND_USE_TAX,
             "business_name": "Acme Corp West Virginia",
             "wv_state_tax_id": "WV-12345678",
             "third_party_access_enabled": True,
@@ -1854,7 +1900,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_wisconsin" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum, wisconsinregistrationtype as v1_wisconsinregistrationtype
 
 
 with SDK(
@@ -1868,16 +1915,16 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "WI",
         "state_name": "Wisconsin",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "wisconsin_user",
         "amount_fees": 100.0,
         "password_plain_text": "wisconsin_password",
-        "jurisdiction_specific_fields": {
+        "wisconsin_fields": {
             "mfa_completed": True,
-            "registration_type": models.WisconsinRegistrationType.SALES_AND_USE_TAX,
+            "wisconsin_registration_type": v1_wisconsinregistrationtype.WisconsinRegistrationType.SALES_AND_USE_TAX,
             "business_name": "Acme Corp Wisconsin",
             "wi_state_tax_id": "WI-12345678",
             "third_party_access_enabled": True,
@@ -1893,7 +1940,8 @@ with SDK(
 <!-- UsageSnippet language="python" operationID="create_registration_v1_registrations_post" method="post" path="/v1/registrations" example="regular_wyoming" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import countrycodeenum as v1_countrycodeenum, filingfrequencyenum as v1_filingfrequencyenum
 
 
 with SDK(
@@ -1907,14 +1955,14 @@ with SDK(
         "auto_registered": True,
         "do_not_file": False,
         "is_pre_collecting": False,
-        "country_code": models.CountryCodeEnum.US,
+        "country_code_enum": v1_countrycodeenum.CountryCodeEnum.US,
         "state_code": "WY",
         "state_name": "Wyoming",
-        "filing_frequency": models.FilingFrequencyEnum.MONTHLY,
+        "filing_frequency": v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY,
         "username": "wyoming_user",
         "amount_fees": 100.0,
         "password_plain_text": "wyoming_password",
-        "jurisdiction_specific_fields": {
+        "wyoming_fields": {
             "registration_type": "SALES_AND_USE_TAX",
             "business_name": "Acme Corp Wyoming",
             "wy_state_tax_id": "WY-ACCT-001",
@@ -1959,16 +2007,16 @@ with SDK(
 
 ### Response
 
-**[models.RegistrationRead](../../models/registrationread.md)**
+**[v1_registrationread.RegistrationRead](../../models/v1/registrationread.md)**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401, 409                                                       | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.APIError                                                | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                                                             | Status Code                                                                                                            | Content Type                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                                         | 401, 409                                                                                                               | application/json                                                                                                       |
+| v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                                                    | application/json                                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                                         | 500                                                                                                                    | application/json                                                                                                       |
+| errors.APIError                                                                                                        | 4XX, 5XX                                                                                                               | \*/\*                                                                                                                  |
 
 ## get_jurisdiction_specific_fields_v1_registrations_jurisdiction_specific_fields_get
 
@@ -2003,14 +2051,14 @@ with SDK(
 
 ### Response
 
-**[models.CustomerJurisdictionSpecificFieldsResponse](../../models/customerjurisdictionspecificfieldsresponse.md)**
+**[v1_customerjurisdictionspecificfieldsresponse.CustomerJurisdictionSpecificFieldsResponse](../../models/v1/customerjurisdictionspecificfieldsresponse.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
 
 ## list_registration_jurisdictions_v1_registrations_jurisdictions_get
 
@@ -2044,14 +2092,14 @@ with SDK(
 
 ### Response
 
-**[List[models.RegistrationJurisdictionOptionRead]](../../models/.md)**
+**[List[v1_registrationjurisdictionoptionread.RegistrationJurisdictionOptionRead]](../../models/.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
 
 ## get
 
@@ -2087,16 +2135,16 @@ with SDK(
 
 ### Response
 
-**[models.RegistrationRead](../../models/registrationread.md)**
+**[v1_registrationread.RegistrationRead](../../models/v1/registrationread.md)**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401, 403                                                       | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.APIError                                                | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                                                             | Status Code                                                                                                            | Content Type                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                                         | 401, 403                                                                                                               | application/json                                                                                                       |
+| v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                                                    | application/json                                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                                         | 500                                                                                                                    | application/json                                                                                                       |
+| errors.APIError                                                                                                        | 4XX, 5XX                                                                                                               | \*/\*                                                                                                                  |
 
 ## update
 
@@ -2118,7 +2166,8 @@ The Update Registration API allows you to modify
 <!-- UsageSnippet language="python" operationID="update_registration_v1_registrations__registration_id__put" method="put" path="/v1/registrations/{registration_id}" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import changeregimestatusenum as v1_changeregimestatusenum, filingfrequencyenum as v1_filingfrequencyenum, registrationsregimeenum as v1_registrationsregimeenum
 from kintsugi_tax_platform_sdk.utils import parse_datetime
 
 
@@ -2126,7 +2175,7 @@ with SDK(
     api_key_header="<YOUR_API_KEY_HERE>",
 ) as sdk:
 
-    res = sdk.registrations.update(registration_id="<id>", x_organization_id="org_12345", registration_date=date.fromisoformat("2025-03-01"), registration_email="example@domain.com", registration_requested=parse_datetime("2025-02-18T19:43:32.684802"), auto_registered=True, registrations_regime=models.RegistrationsRegimeEnum.STANDARD, change_regime_status=models.ChangeRegimeStatusEnum.REQUESTED, do_not_file=False, is_pre_collecting=False, username="User Name", filing_frequency=models.FilingFrequencyEnum.MONTHLY, create_filings_from=date.fromisoformat("2025-03-01"), is_approaching=False, comment="Updated registration for compliance", vda=False, create_back_filing=False)
+    res = sdk.registrations.update(registration_id="<id>", x_organization_id="org_12345", registration_date=date.fromisoformat("2025-03-01"), registration_email="example@domain.com", registration_requested=parse_datetime("2025-02-18T19:43:32.684802"), auto_registered=True, registrations_regime=v1_registrationsregimeenum.RegistrationsRegimeEnum.STANDARD, change_regime_status=v1_changeregimestatusenum.ChangeRegimeStatusEnum.REQUESTED, do_not_file=False, is_pre_collecting=False, username="User Name", filing_frequency=v1_filingfrequencyenum.FilingFrequencyEnum.MONTHLY, create_filings_from=date.fromisoformat("2025-03-01"), is_approaching=False, comment="Updated registration for compliance", vda=False, create_back_filing=False)
 
     # Handle response
     print(res)
@@ -2146,8 +2195,8 @@ with SDK(
 | `deregistration_requested`                                                                                                                                                                           | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                   | Timestamp when deregistration was requested.                                                                                                                                                         |                                                                                                                                                                                                      |
 | `deregistration_completed`                                                                                                                                                                           | [date](https://docs.python.org/3/library/datetime.html#date-objects)                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                   | Timestamp when the deregistration was completed.                                                                                                                                                     |                                                                                                                                                                                                      |
 | `auto_registered`                                                                                                                                                                                    | *OptionalNullable[bool]*                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                   | Indicates whether the registration was completed automatically.                                                                                                                                      |                                                                                                                                                                                                      |
-| `registrations_regime`                                                                                                                                                                               | [OptionalNullable[models.RegistrationsRegimeEnum]](../../models/registrationsregimeenum.md)                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                   | The tax registration regime (e.g., STANDARD, SIMPLIFIED).                                                                                                                                            |                                                                                                                                                                                                      |
-| `change_regime_status`                                                                                                                                                                               | [OptionalNullable[models.ChangeRegimeStatusEnum]](../../models/changeregimestatusenum.md)                                                                                                            | :heavy_minus_sign:                                                                                                                                                                                   | N/A                                                                                                                                                                                                  |                                                                                                                                                                                                      |
+| `registrations_regime`                                                                                                                                                                               | [OptionalNullable[v1_registrationsregimeenum.RegistrationsRegimeEnum]](../../models/v1/registrationsregimeenum.md)                                                                                   | :heavy_minus_sign:                                                                                                                                                                                   | The tax registration regime (e.g., STANDARD, SIMPLIFIED).                                                                                                                                            |                                                                                                                                                                                                      |
+| `change_regime_status`                                                                                                                                                                               | [OptionalNullable[v1_changeregimestatusenum.ChangeRegimeStatusEnum]](../../models/v1/changeregimestatusenum.md)                                                                                      | :heavy_minus_sign:                                                                                                                                                                                   | N/A                                                                                                                                                                                                  |                                                                                                                                                                                                      |
 | `third_party_enabled`                                                                                                                                                                                | *OptionalNullable[bool]*                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                   | Indicates whether third-party access is enabled for this registration.                                                                                                                               |                                                                                                                                                                                                      |
 | `do_not_file`                                                                                                                                                                                        | *Optional[bool]*                                                                                                                                                                                     | :heavy_minus_sign:                                                                                                                                                                                   | If true, do not file for this registration (treated as False by default).                                                                                                                            |                                                                                                                                                                                                      |
 | `two_factor_enabled`                                                                                                                                                                                 | *OptionalNullable[bool]*                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                   | Indicates whether two-factor authentication (2FA) is enabled for this registration.                                                                                                                  |                                                                                                                                                                                                      |
@@ -2155,7 +2204,7 @@ with SDK(
 | `is_pre_collecting`                                                                                                                                                                                  | *Optional[bool]*                                                                                                                                                                                     | :heavy_minus_sign:                                                                                                                                                                                   | True when this PROCESSING registration marks the organization as collecting tax in the jurisdiction ahead of registration details. It skips the Tax Ops registration task until the flag is cleared. |                                                                                                                                                                                                      |
 | `encrypted_username`                                                                                                                                                                                 | *OptionalNullable[str]*                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                   | The encrypted username for the registration.                                                                                                                                                         |                                                                                                                                                                                                      |
 | `username`                                                                                                                                                                                           | *OptionalNullable[str]*                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                   | The username associated with the registration.                                                                                                                                                       |                                                                                                                                                                                                      |
-| `filing_frequency`                                                                                                                                                                                   | [OptionalNullable[models.FilingFrequencyEnum]](../../models/filingfrequencyenum.md)                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                   | The updated filing frequency (MONTHLY, QUARTERLY, etc.).                                                                                                                                             |                                                                                                                                                                                                      |
+| `filing_frequency`                                                                                                                                                                                   | [OptionalNullable[v1_filingfrequencyenum.FilingFrequencyEnum]](../../models/v1/filingfrequencyenum.md)                                                                                               | :heavy_minus_sign:                                                                                                                                                                                   | The updated filing frequency (MONTHLY, QUARTERLY, etc.).                                                                                                                                             |                                                                                                                                                                                                      |
 | `create_filings_from`                                                                                                                                                                                | [datetime](https://docs.python.org/3/library/datetime.html#datetime-objects)                                                                                                                         | :heavy_minus_sign:                                                                                                                                                                                   | The updated date from which filings should start (YYYY-MM-DD).                                                                                                                                       |                                                                                                                                                                                                      |
 | `is_approaching`                                                                                                                                                                                     | *OptionalNullable[bool]*                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                   | Indicates whether the registration is approaching an action (e.g., renewal).                                                                                                                         |                                                                                                                                                                                                      |
 | `comment`                                                                                                                                                                                            | *OptionalNullable[str]*                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                   | Additional notes or comments related to the registration.                                                                                                                                            |                                                                                                                                                                                                      |
@@ -2167,16 +2216,16 @@ with SDK(
 
 ### Response
 
-**[models.RegistrationRead](../../models/registrationread.md)**
+**[v1_registrationread.RegistrationRead](../../models/v1/registrationread.md)**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401, 403                                                       | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.APIError                                                | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                                                             | Status Code                                                                                                            | Content Type                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                                         | 401, 403                                                                                                               | application/json                                                                                                       |
+| v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                                                    | application/json                                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                                         | 500                                                                                                                    | application/json                                                                                                       |
+| errors.APIError                                                                                                        | 4XX, 5XX                                                                                                               | \*/\*                                                                                                                  |
 
 ## upload_registration_attachment_v1_registrations_registration_id_attachments_post
 
@@ -2205,23 +2254,23 @@ with SDK(
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                   | Type                                                                                                                                                                                        | Required                                                                                                                                                                                    | Description                                                                                                                                                                                 | Example                                                                                                                                                                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `registration_id`                                                                                                                                                                           | *str*                                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                                          | N/A                                                                                                                                                                                         |                                                                                                                                                                                             |
-| `x_organization_id`                                                                                                                                                                         | *Nullable[str]*                                                                                                                                                                             | :heavy_check_mark:                                                                                                                                                                          | The unique identifier for the organization making the request                                                                                                                               | org_12345                                                                                                                                                                                   |
-| `file`                                                                                                                                                                                      | [models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile](../../models/bodyuploadregistrationattachmentv1registrationsregistrationidattachmentspostfile.md) | :heavy_check_mark:                                                                                                                                                                          | N/A                                                                                                                                                                                         |                                                                                                                                                                                             |
-| `retries`                                                                                                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                            | :heavy_minus_sign:                                                                                                                                                                          | Configuration to override the default retry behavior of the client.                                                                                                                         |                                                                                                                                                                                             |
+| Parameter                                                                                                                                                                                                                                                                        | Type                                                                                                                                                                                                                                                                             | Required                                                                                                                                                                                                                                                                         | Description                                                                                                                                                                                                                                                                      | Example                                                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `registration_id`                                                                                                                                                                                                                                                                | *str*                                                                                                                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                                                                                                               | N/A                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                  |
+| `x_organization_id`                                                                                                                                                                                                                                                              | *Nullable[str]*                                                                                                                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                                                                                                                               | The unique identifier for the organization making the request                                                                                                                                                                                                                    | org_12345                                                                                                                                                                                                                                                                        |
+| `file`                                                                                                                                                                                                                                                                           | [v1_body_upload_registration_attachment_v1_registrations_registration_id_attachments_post.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIDAttachmentsPostFile](../../models/v1/bodyuploadregistrationattachmentv1registrationsregistrationidattachmentspostfile.md) | :heavy_check_mark:                                                                                                                                                                                                                                                               | N/A                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                  |
+| `retries`                                                                                                                                                                                                                                                                        | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                                                                                               | Configuration to override the default retry behavior of the client.                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                  |
 
 ### Response
 
-**[models.Attachment](../../models/attachment.md)**
+**[v1_attachment.Attachment](../../models/v1/attachment.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
 
 ## deregister
 
@@ -2233,14 +2282,15 @@ Deregister an existing registration. Stored credential fields in the
 <!-- UsageSnippet language="python" operationID="deregister_registration_v1_registrations__registration_id__deregister_post" method="post" path="/v1/registrations/{registration_id}/deregister" -->
 ```python
 from datetime import date
-from kintsugi_tax_platform_sdk import SDK, models
+from kintsugi_tax_platform_sdk import SDK
+from kintsugi_tax_platform_sdk.models.v1 import deregistrationreasonenum as v1_deregistrationreasonenum
 
 
 with SDK(
     api_key_header="<YOUR_API_KEY_HERE>",
 ) as sdk:
 
-    res = sdk.registrations.deregister(registration_id="regs_123456", x_organization_id="org_12345", closure_date=date.fromisoformat("2026-01-04"), reason=models.DeregistrationReasonEnum.CLOSING_NEXUS_IN_STATE)
+    res = sdk.registrations.deregister(registration_id="regs_123456", x_organization_id="org_12345", closure_date=date.fromisoformat("2026-01-04"), deregistration_reason_enum=v1_deregistrationreasonenum.DeregistrationReasonEnum.CLOSING_NEXUS_IN_STATE)
 
     # Handle response
     print(res)
@@ -2254,22 +2304,22 @@ with SDK(
 | `registration_id`                                                                                                                                     | *str*                                                                                                                                                 | :heavy_check_mark:                                                                                                                                    | The unique identifier of the registration to deregister.                                                                                              | regs_123456                                                                                                                                           |
 | `x_organization_id`                                                                                                                                   | *Nullable[str]*                                                                                                                                       | :heavy_check_mark:                                                                                                                                    | The unique identifier for the organization making the request                                                                                         | org_12345                                                                                                                                             |
 | `closure_date`                                                                                                                                        | [datetime](https://docs.python.org/3/library/datetime.html#datetime-objects)                                                                          | :heavy_check_mark:                                                                                                                                    | Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date. |                                                                                                                                                       |
-| `reason`                                                                                                                                              | [models.DeregistrationReasonEnum](../../models/deregistrationreasonenum.md)                                                                           | :heavy_check_mark:                                                                                                                                    | Reason a registration is being closed.                                                                                                                |                                                                                                                                                       |
+| `deregistration_reason_enum`                                                                                                                          | [v1_deregistrationreasonenum.DeregistrationReasonEnum](../../models/v1/deregistrationreasonenum.md)                                                   | :heavy_check_mark:                                                                                                                                    | Reason a registration is being closed.                                                                                                                |                                                                                                                                                       |
 | `request_id`                                                                                                                                          | *OptionalNullable[str]*                                                                                                                               | :heavy_minus_sign:                                                                                                                                    | Optional client-minted id for this confirm attempt.                                                                                                   |                                                                                                                                                       |
 | `retries`                                                                                                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                      | :heavy_minus_sign:                                                                                                                                    | Configuration to override the default retry behavior of the client.                                                                                   |                                                                                                                                                       |
 
 ### Response
 
-**[models.RegistrationRead](../../models/registrationread.md)**
+**[v1_registrationread.RegistrationRead](../../models/v1/registrationread.md)**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401                                                            | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.APIError                                                | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                                                                             | Status Code                                                                                                            | Content Type                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| v1_errorresponse.ErrorResponse                                                                                         | 401                                                                                                                    | application/json                                                                                                       |
+| v1_backend_src_registrations_responses_validationerrorresponse.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                                                                                    | application/json                                                                                                       |
+| v1_errorresponse.ErrorResponse                                                                                         | 500                                                                                                                    | application/json                                                                                                       |
+| errors.APIError                                                                                                        | 4XX, 5XX                                                                                                               | \*/\*                                                                                                                  |
 
 ## get_oss_countries_for_registration_v1_registrations_registration_id_oss_countries_get
 
@@ -2304,11 +2354,11 @@ with SDK(
 
 ### Response
 
-**[List[models.OssRegistrationCountryRead]](../../models/.md)**
+**[List[v1_ossregistrationcountryread.OssRegistrationCountryRead]](../../models/.md)**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.APIError            | 4XX, 5XX                   | \*/\*                      |
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| v1_httpvalidationerror.HTTPValidationError | 422                                        | application/json                           |
+| errors.APIError                            | 4XX, 5XX                                   | \*/\*                                      |
