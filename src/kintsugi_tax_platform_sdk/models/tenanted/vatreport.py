@@ -29,7 +29,7 @@ class VatReportTypedDict(TypedDict):
     organization_id: str
     r"""Id of the organization that owns it."""
     country_code: str
-    r"""ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`."""
+    r"""ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an EU-wide filing, such as a Poland IOSS return."""
     return_form: str
     r"""Return form the boxes follow, for example `CA_BC_PST`."""
     return_form_label: str
@@ -62,7 +62,7 @@ class VatReport(BaseModel):
     r"""Id of the organization that owns it."""
 
     country_code: Annotated[str, pydantic.Field(alias="countryCode")]
-    r"""ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`."""
+    r"""ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an EU-wide filing, such as a Poland IOSS return."""
 
     return_form: Annotated[str, pydantic.Field(alias="returnForm")]
     r"""Return form the boxes follow, for example `CA_BC_PST`."""
