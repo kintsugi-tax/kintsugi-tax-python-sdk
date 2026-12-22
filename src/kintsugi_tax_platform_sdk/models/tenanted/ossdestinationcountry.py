@@ -7,10 +7,10 @@ from typing_extensions import Annotated, TypedDict
 
 
 class OssDestinationCountryTypedDict(TypedDict):
-    r"""VAT owed to one EU destination country."""
+    r"""VAT owed to one EU destination country, or to one rate line of it on an IOSS return."""
 
     country_code: str
-    r"""ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`."""
+    r"""ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`."""
     country_name: str
     r"""Name of the destination country."""
     taxable_amount: str
@@ -22,10 +22,10 @@ class OssDestinationCountryTypedDict(TypedDict):
 
 
 class OssDestinationCountry(BaseModel):
-    r"""VAT owed to one EU destination country."""
+    r"""VAT owed to one EU destination country, or to one rate line of it on an IOSS return."""
 
     country_code: Annotated[str, pydantic.Field(alias="countryCode")]
-    r"""ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`."""
+    r"""ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`."""
 
     country_name: Annotated[str, pydantic.Field(alias="countryName")]
     r"""Name of the destination country."""

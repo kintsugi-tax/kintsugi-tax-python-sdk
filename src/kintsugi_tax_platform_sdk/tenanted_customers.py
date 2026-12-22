@@ -414,6 +414,7 @@ class TenantedCustomers(BaseSDK):
         state: OptionalNullable[str] = UNSET,
         source: OptionalNullable[str] = UNSET,
         connection_id_query_parameter: OptionalNullable[str] = UNSET,
+        tax_id_validation_status: OptionalNullable[str] = UNSET,
         limit: Optional[int] = 50,
         cursor: OptionalNullable[str] = UNSET,
         api_version: Optional[date] = date.fromisoformat("2026-12-12"),
@@ -438,6 +439,7 @@ class TenantedCustomers(BaseSDK):
         :param state: Comma-separated state or province codes; matches any of them.
         :param source: Comma-separated source systems; matches any of them.
         :param connection_id_query_parameter: Comma-separated connection ids; matches any of them. This filters rows by connection. To restrict which organization is read, send the `Connection-Id` header instead.
+        :param tax_id_validation_status: Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them.
         :param limit: Maximum number of items to return.
         :param cursor: Opaque cursor from a prior response's nextCursor or previousCursor. Omit for the first page.
         :param api_version:
@@ -468,6 +470,7 @@ class TenantedCustomers(BaseSDK):
             state=state,
             source=source,
             connection_id_query_parameter=connection_id_query_parameter,
+            tax_id_validation_status=tax_id_validation_status,
             limit=limit,
             cursor=cursor,
             api_version=api_version,
@@ -554,6 +557,7 @@ class TenantedCustomers(BaseSDK):
         state: OptionalNullable[str] = UNSET,
         source: OptionalNullable[str] = UNSET,
         connection_id_query_parameter: OptionalNullable[str] = UNSET,
+        tax_id_validation_status: OptionalNullable[str] = UNSET,
         limit: Optional[int] = 50,
         cursor: OptionalNullable[str] = UNSET,
         api_version: Optional[date] = date.fromisoformat("2026-12-12"),
@@ -578,6 +582,7 @@ class TenantedCustomers(BaseSDK):
         :param state: Comma-separated state or province codes; matches any of them.
         :param source: Comma-separated source systems; matches any of them.
         :param connection_id_query_parameter: Comma-separated connection ids; matches any of them. This filters rows by connection. To restrict which organization is read, send the `Connection-Id` header instead.
+        :param tax_id_validation_status: Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them.
         :param limit: Maximum number of items to return.
         :param cursor: Opaque cursor from a prior response's nextCursor or previousCursor. Omit for the first page.
         :param api_version:
@@ -608,6 +613,7 @@ class TenantedCustomers(BaseSDK):
             state=state,
             source=source,
             connection_id_query_parameter=connection_id_query_parameter,
+            tax_id_validation_status=tax_id_validation_status,
             limit=limit,
             cursor=cursor,
             api_version=api_version,

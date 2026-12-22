@@ -374,6 +374,7 @@ if TYPE_CHECKING:
     from .publicregistrationstatusenum import PublicRegistrationStatusEnum
     from .publicregistrationtypeenum import PublicRegistrationTypeEnum
     from .publicsalesortransactionsenum import PublicSalesOrTransactionsEnum
+    from .publictaxidvalidationstatusenum import PublicTaxIDValidationStatusEnum
     from .publictaxliabilitysourceenum import PublicTaxLiabilitySourceEnum
     from .publictaxtypeenum import PublicTaxTypeEnum
     from .publictransactiondirectionenum import PublicTransactionDirectionEnum
@@ -509,6 +510,7 @@ if TYPE_CHECKING:
     )
     from .vatreport import VatReport, VatReportTypedDict
     from .vatreturnbox import VatReturnBox, VatReturnBoxTypedDict
+    from .vatreturnboxcolumn import VatReturnBoxColumn
     from .vatreturnsection import VatReturnSection, VatReturnSectionTypedDict
     from .vatreturnsummary import VatReturnSummary, VatReturnSummaryTypedDict
 
@@ -843,6 +845,7 @@ __all__ = [
     "PublicRegistrationTypeEnum",
     "PublicRegistrationsRegimeEnum",
     "PublicSalesOrTransactionsEnum",
+    "PublicTaxIDValidationStatusEnum",
     "PublicTaxLiabilitySourceEnum",
     "PublicTaxTypeEnum",
     "PublicTransactionDirectionEnum",
@@ -943,6 +946,7 @@ __all__ = [
     "VatReport",
     "VatReportTypedDict",
     "VatReturnBox",
+    "VatReturnBoxColumn",
     "VatReturnBoxTypedDict",
     "VatReturnSection",
     "VatReturnSectionTypedDict",
@@ -1276,6 +1280,7 @@ _dynamic_imports: dict[str, str] = {
     "PublicRegistrationStatusEnum": ".publicregistrationstatusenum",
     "PublicRegistrationTypeEnum": ".publicregistrationtypeenum",
     "PublicSalesOrTransactionsEnum": ".publicsalesortransactionsenum",
+    "PublicTaxIDValidationStatusEnum": ".publictaxidvalidationstatusenum",
     "PublicTaxLiabilitySourceEnum": ".publictaxliabilitysourceenum",
     "PublicTaxTypeEnum": ".publictaxtypeenum",
     "PublicTransactionDirectionEnum": ".publictransactiondirectionenum",
@@ -1382,6 +1387,7 @@ _dynamic_imports: dict[str, str] = {
     "VatReportTypedDict": ".vatreport",
     "VatReturnBox": ".vatreturnbox",
     "VatReturnBoxTypedDict": ".vatreturnbox",
+    "VatReturnBoxColumn": ".vatreturnboxcolumn",
     "VatReturnSection": ".vatreturnsection",
     "VatReturnSectionTypedDict": ".vatreturnsection",
     "VatReturnSummary": ".vatreturnsummary",

@@ -33,6 +33,10 @@ class RegistrationRegisterRequestTypedDict(TypedDict):
     r"""State or province code to register in, within `countryCode`. Omit it for a country-level registration."""
     public_tax_type_enum: NotRequired[PublicTaxTypeEnum]
     r"""Which taxes a registration account covers."""
+    locality: NotRequired[Nullable[str]]
+    r"""Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back to the statewide registration."""
+    tax_id: NotRequired[Nullable[str]]
+    r"""The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. Blank is ignored. Not saved if the request joins an existing registration. A refused request may still have saved it."""
     filing_frequency: NotRequired[Nullable[PublicFilingFrequencyEnum]]
     r"""How often returns should be filed. Omit it and Kintsugi records UNKNOWN until the jurisdiction assigns one."""
     is_approaching: NotRequired[bool]
@@ -78,6 +82,12 @@ class RegistrationRegisterRequest(BaseModel):
         Optional[PublicTaxTypeEnum], pydantic.Field(alias="taxType")
     ] = None
     r"""Which taxes a registration account covers."""
+
+    locality: OptionalNullable[str] = UNSET
+    r"""Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back to the statewide registration."""
+
+    tax_id: Annotated[OptionalNullable[str], pydantic.Field(alias="taxId")] = UNSET
+    r"""The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. Blank is ignored. Not saved if the request joins an existing registration. A refused request may still have saved it."""
 
     filing_frequency: Annotated[
         OptionalNullable[PublicFilingFrequencyEnum],
@@ -135,6 +145,8 @@ class RegistrationRegisterRequest(BaseModel):
             [
                 "stateCode",
                 "PublicTaxTypeEnum",
+                "locality",
+                "taxId",
                 "filingFrequency",
                 "isApproaching",
                 "vda",
@@ -150,6 +162,8 @@ class RegistrationRegisterRequest(BaseModel):
         nullable_fields = set(
             [
                 "stateCode",
+                "locality",
+                "taxId",
                 "filingFrequency",
                 "registrationDate",
                 "registrationEmail",

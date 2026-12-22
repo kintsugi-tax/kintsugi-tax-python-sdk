@@ -2,8 +2,17 @@
 
 from __future__ import annotations
 from .publiccustomertaxtypeenum import PublicCustomerTaxTypeEnum
-from kintsugi_tax_platform_sdk.types import BaseModel
+from .publictaxidvalidationstatusenum import PublicTaxIDValidationStatusEnum
+from kintsugi_tax_platform_sdk.types import (
+    BaseModel,
+    Nullable,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from kintsugi_tax_platform_sdk.types.basemodel import current_filtered_dump
 import pydantic
+from pydantic import model_serializer
 from typing_extensions import Annotated, TypedDict
 
 
@@ -20,6 +29,8 @@ class CustomerTaxRegistrationTypedDict(TypedDict):
     r"""The tax registration number itself."""
     is_valid: bool
     r"""Whether the tax id passed validation for its country and type. Derived by Kintsugi; not accepted on write."""
+    validation_status: Nullable[PublicTaxIDValidationStatusEnum]
+    r"""Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started. It does not change tax."""
 
 
 class CustomerTaxRegistration(BaseModel):
@@ -41,6 +52,33 @@ class CustomerTaxRegistration(BaseModel):
 
     is_valid: Annotated[bool, pydantic.Field(alias="isValid")]
     r"""Whether the tax id passed validation for its country and type. Derived by Kintsugi; not accepted on write."""
+
+    validation_status: Annotated[
+        Nullable[PublicTaxIDValidationStatusEnum],
+        pydantic.Field(alias="validationStatus"),
+    ]
+    r"""Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started. It does not change tax."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m
 
 
 try:

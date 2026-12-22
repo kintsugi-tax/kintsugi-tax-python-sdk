@@ -176,7 +176,7 @@ class FilingTypedDict(TypedDict):
     prepared_return: NotRequired[Nullable[FilingPreparedReturnTypedDict]]
     r"""The filing's return laid out the way the tax authority's portal shows it. Absent unless the request passes `expand=preparedReturn`. Null when the filing has none, or while `preparedReturnStatus` is `PREPARING`. The list read never carries EU or UK returns; read the filing by id for those."""
     prepared_return_status: NotRequired[Nullable[FilingPreparedReturnStatus]]
-    r"""`READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly. `UNAVAILABLE`: there is none to show. Null on the list read for EU and UK filings; read those by id. Absent unless the request passes `expand=preparedReturn`."""
+    r"""`READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the filing again later. `UNAVAILABLE`: there is none to show. Null on the list read for EU and UK filings; read those by id. Absent unless the request passes `expand=preparedReturn`."""
 
 
 class Filing(BaseModel):
@@ -435,7 +435,7 @@ class Filing(BaseModel):
         OptionalNullable[FilingPreparedReturnStatus],
         pydantic.Field(alias="preparedReturnStatus"),
     ] = UNSET
-    r"""`READY`: `preparedReturn` is set. `PREPARING`: it is being built; read the filing again shortly. `UNAVAILABLE`: there is none to show. Null on the list read for EU and UK filings; read those by id. Absent unless the request passes `expand=preparedReturn`."""
+    r"""`READY`: `preparedReturn` is set. `PREPARING`: it is being built or waits to be built; read the filing again later. `UNAVAILABLE`: there is none to show. Null on the list read for EU and UK filings; read those by id. Absent unless the request passes `expand=preparedReturn`."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

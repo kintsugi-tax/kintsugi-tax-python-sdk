@@ -61,6 +61,8 @@ class ListCustomersCustomersGetRequestTypedDict(TypedDict):
     r"""Comma-separated source systems; matches any of them."""
     connection_id_query_parameter: NotRequired[Nullable[str]]
     r"""Comma-separated connection ids; matches any of them. This filters rows by connection. To restrict which organization is read, send the `Connection-Id` header instead."""
+    tax_id_validation_status: NotRequired[Nullable[str]]
+    r"""Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them."""
     limit: NotRequired[int]
     r"""Maximum number of items to return."""
     cursor: NotRequired[Nullable[str]]
@@ -119,6 +121,13 @@ class ListCustomersCustomersGetRequest(BaseModel):
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = UNSET
     r"""Comma-separated connection ids; matches any of them. This filters rows by connection. To restrict which organization is read, send the `Connection-Id` header instead."""
+
+    tax_id_validation_status: Annotated[
+        OptionalNullable[str],
+        pydantic.Field(alias="taxIdValidationStatus"),
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = UNSET
+    r"""Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them."""
 
     limit: Annotated[
         Optional[int],
@@ -180,6 +189,7 @@ class ListCustomersCustomersGetRequest(BaseModel):
                 "state",
                 "source",
                 "connectionIdQueryParameter",
+                "taxIdValidationStatus",
                 "limit",
                 "cursor",
                 "Api-Version",
@@ -196,6 +206,7 @@ class ListCustomersCustomersGetRequest(BaseModel):
                 "state",
                 "source",
                 "connectionIdQueryParameter",
+                "taxIdValidationStatus",
                 "cursor",
                 "Organization-Id",
                 "Connection-Id",
