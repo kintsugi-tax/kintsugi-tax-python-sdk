@@ -67,10 +67,9 @@ class TenantedExemptions(BaseSDK):
         :param security:
         :param public_exemption_type_enum: Scope of the exemption certificate.
 
-            ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-            specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-            rules. ``PARTIAL`` is a customer exemption for a named certificate form
-            that reduces tax rather than removing it.
+            ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+            sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+            tax from a named form. California MPU types are Regular or Blanket.
         :param start_date: First day the exemption is in force, as YYYY-MM-DD.
         :param customer_id: Customer to hold the exemption against. Must belong to the resolved organization; one that does not returns 400.
         :param api_version:
@@ -82,7 +81,7 @@ class TenantedExemptions(BaseSDK):
         :param end_date: Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`.
         :param country_code: ISO 3166-1 alpha-2 country code to scope the exemption to, such as `US`, `CA` or `GB`. An unrecognized code returns 400.
         :param jurisdiction: State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400.
-        :param reseller: Whether the exemption is claimed on the basis of resale.
+        :param reseller: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
         :param fein: Federal Employer Identification Number to record.
         :param sales_tax_id: Sales tax registration number to record.
         :param public_exemption_write_status_enum: Statuses an exemption may be created or updated with. ARCHIVED is not one.
@@ -230,10 +229,9 @@ class TenantedExemptions(BaseSDK):
         :param security:
         :param public_exemption_type_enum: Scope of the exemption certificate.
 
-            ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-            specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-            rules. ``PARTIAL`` is a customer exemption for a named certificate form
-            that reduces tax rather than removing it.
+            ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+            sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+            tax from a named form. California MPU types are Regular or Blanket.
         :param start_date: First day the exemption is in force, as YYYY-MM-DD.
         :param customer_id: Customer to hold the exemption against. Must belong to the resolved organization; one that does not returns 400.
         :param api_version:
@@ -245,7 +243,7 @@ class TenantedExemptions(BaseSDK):
         :param end_date: Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`.
         :param country_code: ISO 3166-1 alpha-2 country code to scope the exemption to, such as `US`, `CA` or `GB`. An unrecognized code returns 400.
         :param jurisdiction: State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400.
-        :param reseller: Whether the exemption is claimed on the basis of resale.
+        :param reseller: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
         :param fein: Federal Employer Identification Number to record.
         :param sales_tax_id: Sales tax registration number to record.
         :param public_exemption_write_status_enum: Statuses an exemption may be created or updated with. ARCHIVED is not one.
@@ -950,7 +948,7 @@ class TenantedExemptions(BaseSDK):
     ) -> tenanted_exemption.Exemption:
         r"""Update an exemption
 
-        Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
+        Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change the `exemptionType` of this and the customer's other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
 
         :param security:
         :param exemption_id: The unique identifier of the exemption.
@@ -961,7 +959,7 @@ class TenantedExemptions(BaseSDK):
         :param entity_source: Optional source to disambiguate an Entity-Id.
         :param start_date: First day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged.
         :param end_date: Last day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged; send `null` to remove it. While the exemption is `DEACTIVATED`, a later date or none becomes today (UTC), or `startDate` if later. Reactivating without `endDate` restores the end date the deactivation replaced.
-        :param reseller: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+        :param reseller: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
         :param fein: Federal Employer Identification Number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it.
         :param sales_tax_id: Sales tax registration number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it.
         :param public_exemption_write_status_enum: Statuses an exemption may be created or updated with. ARCHIVED is not one.
@@ -1096,7 +1094,7 @@ class TenantedExemptions(BaseSDK):
     ) -> tenanted_exemption.Exemption:
         r"""Update an exemption
 
-        Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
+        Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change the `exemptionType` of this and the customer's other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
 
         :param security:
         :param exemption_id: The unique identifier of the exemption.
@@ -1107,7 +1105,7 @@ class TenantedExemptions(BaseSDK):
         :param entity_source: Optional source to disambiguate an Entity-Id.
         :param start_date: First day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged.
         :param end_date: Last day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged; send `null` to remove it. While the exemption is `DEACTIVATED`, a later date or none becomes today (UTC), or `startDate` if later. Reactivating without `endDate` restores the end date the deactivation replaced.
-        :param reseller: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+        :param reseller: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
         :param fein: Federal Employer Identification Number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it.
         :param sales_tax_id: Sales tax registration number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it.
         :param public_exemption_write_status_enum: Statuses an exemption may be created or updated with. ARCHIVED is not one.
