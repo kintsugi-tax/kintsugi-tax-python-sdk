@@ -1,23 +1,23 @@
-speakeasyVersion: 1.814.7
+speakeasyVersion: 1.814.8
 sources:
     kintsugi-customer:
         sourceNamespace: kintsugi-customer
-        sourceRevisionDigest: sha256:9ef15d25e94bbd0b318ed90d9d7c8ab6e72b2534fb27184f4029c3fa8dd4ff6c
-        sourceBlobDigest: sha256:a20e1bdc00826d99855b6818673012eed12e9c0cecf1dbb5c62ba3c7869609f2
+        sourceRevisionDigest: sha256:a2f17063394f60f2091903ee8d059d20814b0c1158c203208c69cb3b10789a95
+        sourceBlobDigest: sha256:82b849f2594d51809cbad0a2abbd79518b72646ea8e935bfa3720a6a85ac2960
         tags:
             - latest
             - 1.0.0
     kintsugi-overlay:
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:89b060ad9d535cc8fd46f0aa2176f3ccf06d46a3fe14e37836d75c49b601739d
-        sourceBlobDigest: sha256:90d46b8c5d5747d732ab61b58f8d4f0fd2a0a4fc2695e63d5d88580d5c4cec24
+        sourceRevisionDigest: sha256:b65fab5bfd440e2f1a032322dd656a0e070dc15223cb02c1421f3b065b15808b
+        sourceBlobDigest: sha256:6a610c63064d210925e909132bf08dd17acb70c4d2f83c0cfb13e123c7c4620c
         tags:
             - latest
             - "2026-12-12"
     kintsugi-tenanted:
         sourceNamespace: kintsugi-tenanted
-        sourceRevisionDigest: sha256:b6aed7e2dfa45e943b95db0dc6254a90c0700dbc9152efebea11418e025ae2c5
-        sourceBlobDigest: sha256:a2bc13d5bf153639cfa1f84cfff93ae05ba6d188ca72b704ab35ffeb7c4edd16
+        sourceRevisionDigest: sha256:2847971100464cdaa35311e20cbed33e95b22e31cd33a0b29c3e7e2699badcca
+        sourceBlobDigest: sha256:588d205ed1397beceddd2004e6d08904f4e03f24e4908fff760e71a9b484e966
         tags:
             - latest
             - "2026-12-12"
@@ -25,10 +25,10 @@ targets:
     python:
         source: kintsugi-overlay
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:89b060ad9d535cc8fd46f0aa2176f3ccf06d46a3fe14e37836d75c49b601739d
-        sourceBlobDigest: sha256:90d46b8c5d5747d732ab61b58f8d4f0fd2a0a4fc2695e63d5d88580d5c4cec24
+        sourceRevisionDigest: sha256:b65fab5bfd440e2f1a032322dd656a0e070dc15223cb02c1421f3b065b15808b
+        sourceBlobDigest: sha256:6a610c63064d210925e909132bf08dd17acb70c4d2f83c0cfb13e123c7c4620c
         codeSamplesNamespace: kintsugi-overlay-python-code-samples
-        codeSamplesRevisionDigest: sha256:3b74743e73500917e168d37078ac70f920bc3990b5744df321783ada1d79ed32
+        codeSamplesRevisionDigest: sha256:a478697ce36e908a450ff0b9ce5ee11daeee7068c5345e0a0114f32775ea19d3
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

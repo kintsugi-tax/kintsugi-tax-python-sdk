@@ -26,10 +26,9 @@ class ExemptionCreateTypedDict(TypedDict):
     public_exemption_type_enum: PublicExemptionTypeEnum
     r"""Scope of the exemption certificate.
 
-    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-    specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-    rules. ``PARTIAL`` is a customer exemption for a named certificate form
-    that reduces tax rather than removing it.
+    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+    sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+    tax from a named form. California MPU types are Regular or Blanket.
     """
     start_date: date
     r"""First day the exemption is in force, as YYYY-MM-DD."""
@@ -44,7 +43,7 @@ class ExemptionCreateTypedDict(TypedDict):
     jurisdiction: NotRequired[Nullable[str]]
     r"""State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400."""
     reseller: NotRequired[bool]
-    r"""Whether the exemption is claimed on the basis of resale."""
+    r"""Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`."""
     fein: NotRequired[Nullable[str]]
     r"""Federal Employer Identification Number to record."""
     sales_tax_id: NotRequired[Nullable[str]]
@@ -63,10 +62,9 @@ class ExemptionCreate(BaseModel):
     ]
     r"""Scope of the exemption certificate.
 
-    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-    specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-    rules. ``PARTIAL`` is a customer exemption for a named certificate form
-    that reduces tax rather than removing it.
+    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+    sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+    tax from a named form. California MPU types are Regular or Blanket.
     """
 
     start_date: Annotated[date, pydantic.Field(alias="startDate")]
@@ -92,7 +90,7 @@ class ExemptionCreate(BaseModel):
     r"""State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400."""
 
     reseller: Optional[bool] = False
-    r"""Whether the exemption is claimed on the basis of resale."""
+    r"""Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`."""
 
     fein: OptionalNullable[str] = UNSET
     r"""Federal Employer Identification Number to record."""
