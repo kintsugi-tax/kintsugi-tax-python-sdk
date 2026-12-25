@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: a3b5f8df-3e69-405c-9eb8-40a21cc5faba
 management:
-  docChecksum: 801bfe42056b5a522203b4fff09ab0e1
+  docChecksum: d3c87e952e06ade0a18b2901634491a0
   docVersion: "2026-12-12"
-  speakeasyVersion: 1.814.7
-  generationVersion: 2.973.8
-  releaseVersion: 0.15.1
-  configChecksum: f15fad4621c97c56bbc671a5c15950ce
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.15.2
+  configChecksum: 85f635089f4f63b9dd9a811cc019c2f4
   repoURL: https://github.com/kintsugi-tax/kintsugi-tax-python-sdk.git
   installationURL: https://github.com/kintsugi-tax/kintsugi-tax-python-sdk.git
   published: true
 persistentEdits:
-  generation_id: 7b94fcbb-50f5-4db5-956f-f65aa66bb604
-  pristine_commit_hash: 83937180470fa67e066bb196033223b8210a14d8
-  pristine_tree_hash: fb12a9cf71a52b28a89184ce58b74d7206ae658c
+  generation_id: 1c525e55-9ff6-41b3-b0ed-f293e6bdd570
+  pristine_commit_hash: 05ae0ed7d401b24b82ccdc16af7f1b010892c43d
+  pristine_tree_hash: f7fcaab17092e3c8a75f3dc17d8789622e499716
 features:
   python:
     additionalDependencies: 1.1.0
@@ -227,8 +227,8 @@ trackedFiles:
     pristine_git_object: ceafb5710a8aa51709fa80bb3ce96a8b2717b059
   docs/models/createexemptionv1exemptionspostrequest.md:
     id: f18be355ec99
-    last_write_checksum: sha1:5b61cb237dff86132d57ba4d22eb5dba07716790
-    pristine_git_object: 2ab49ef6eaa615b2faa125ddd897fd66d5b4df64
+    last_write_checksum: sha1:5ec9a99bb10e83d7777f3d8267de463e30fa7fa5
+    pristine_git_object: 11c7a5e568a8c2f3ffdc302e79de528ed38067be
   docs/models/createphysicalnexusrequest.md:
     id: 583aa547087b
     last_write_checksum: sha1:0bd6fc5145d2ecaa2b0b75397e8e4dd2082f56fa
@@ -261,6 +261,10 @@ trackedFiles:
     id: d0c4ebef473f
     last_write_checksum: sha1:761e63bd63b3264f6ea2f9357bba22587ce84e1a
     pristine_git_object: c4ea492dffb44197fde55fbaed3ff48162d97471
+  docs/models/createregistrationregistrationspostresponse.md:
+    id: a4e2e3990eb9
+    last_write_checksum: sha1:dddd69ec25fbbcb49548bdb42caf69aea0e1615d
+    pristine_git_object: 4317374bf2072d802590ab8428e4d6f97e38da4c
   docs/models/createregistrationregistrationspostsecurity.md:
     id: 0e8c900dcaed
     last_write_checksum: sha1:0881a1882a9163be5adfeb7608224677a5b14ed9
@@ -1079,8 +1083,8 @@ trackedFiles:
     pristine_git_object: 56dc7d0802a99eb6414270651ee6590d11d55065
   docs/models/tenanted/exemption.md:
     id: 5203fef9a1ab
-    last_write_checksum: sha1:43d050a7b0569f7b2aa93db3e451d57d4c9df30d
-    pristine_git_object: 3a8d8c0630f594fb854e8cabf4e23551a5f88007
+    last_write_checksum: sha1:df476eaa61f23cd7550868df2bd0191d59013077
+    pristine_git_object: fbaf473643f170e11c0fc19b2bb34a74b896144a
   docs/models/tenanted/exemptioncertificate.md:
     id: 634e208e7bca
     last_write_checksum: sha1:8d0f251461b9db06def9fb1e05ea67236d450b69
@@ -1091,8 +1095,8 @@ trackedFiles:
     pristine_git_object: 25211ad937e95ac433c8735935074886f55c8328
   docs/models/tenanted/exemptioncreate.md:
     id: 1772241d7644
-    last_write_checksum: sha1:70c7e820d3967804a718b4fe33777eef5ae44169
-    pristine_git_object: b887ed50af9b825501333a691379f9ce23df6479
+    last_write_checksum: sha1:ac06f2d163e2c10b106f7365a7c50cca44011170
+    pristine_git_object: 53de22b3b7dd1f9771f0db333660071d058de5ee
   docs/models/tenanted/exemptioncustomer.md:
     id: ffcf40bffac9
     last_write_checksum: sha1:dcffb0097f5db400900f1b95678520c0acb9596c
@@ -1127,12 +1131,12 @@ trackedFiles:
     pristine_git_object: 7daf0cc259bf6ac04ec16756a539db2fd5feb9c4
   docs/models/tenanted/exemptionspec.md:
     id: e6c7ffabfe2d
-    last_write_checksum: sha1:50bc66593e2c931ba5e2dc701848868f4455c531
-    pristine_git_object: c519db035dbbfa0ece46154b3840ee4cf3f270c6
+    last_write_checksum: sha1:91f1edfbe22782aabdc09982d97b114d682317f2
+    pristine_git_object: fe7d1f0009578d65a5d0a537459e5ca4c5f87669
   docs/models/tenanted/exemptionupdate.md:
     id: fc66cc12730f
-    last_write_checksum: sha1:c9d60e2e66abbb862f309c6f0377f90ed1882035
-    pristine_git_object: f2145428e615362bcb21cc87875f75d89316ca8a
+    last_write_checksum: sha1:92c9821cb1575a7028314b829025021dd6e5741d
+    pristine_git_object: 4dc2fd6195d0d0bc0355bbfdfcf8497e2be5a2e1
   docs/models/tenanted/fielderror.md:
     id: 0e28c050b6e6
     last_write_checksum: sha1:75ad9c7c84afe79aca18d6198b8d1b5eb4aa959e
@@ -1259,8 +1263,8 @@ trackedFiles:
     pristine_git_object: ccf6620d1fc1c787297a325a4688ea510f8de5ad
   docs/models/tenanted/jurisdictionformmetadata.md:
     id: 71b04350d0f4
-    last_write_checksum: sha1:c6af3db99930f41e25cec24b0b5a07816b02466c
-    pristine_git_object: 0a79a162ca34113ade646d65ec6705d4270da523
+    last_write_checksum: sha1:df87a16bd48b291af08d4451b6f7c900795b872c
+    pristine_git_object: 8fa07818b071eb93d4988e90a58b5d65168ab0f4
   docs/models/tenanted/jurisdictionspecificfields.md:
     id: c0b6f8172efa
     last_write_checksum: sha1:a97ccb207adfdd571211e0e15a710f68df5c8d27
@@ -1359,8 +1363,8 @@ trackedFiles:
     pristine_git_object: 4866fae2ee95e505cd8d631e6ee504dc816dbf35
   docs/models/tenanted/ossregistrationcreate.md:
     id: 04f40ffb9292
-    last_write_checksum: sha1:ca63c7891d9575ba7332e6799753ac9df5750f0b
-    pristine_git_object: 9bc59cae6a34e31dce80e025164ff2840c77683c
+    last_write_checksum: sha1:e772cbd796d2fb1324a67f67f52af198b821623b
+    pristine_git_object: 7b677527f3c308511a2b4b5abe1633fec79702df
   docs/models/tenanted/period.md:
     id: ad2d3f453e24
     last_write_checksum: sha1:b80cfcb29f0a102f097fc3fbee1774d25a20f4f1
@@ -1527,8 +1531,8 @@ trackedFiles:
     pristine_git_object: e243cc4b4d9be66ad0477bca2f40716be89834cc
   docs/models/tenanted/publicestimateexemptionreasonenum.md:
     id: 993c54f7dc36
-    last_write_checksum: sha1:fba25cd96b5e04a112a6906ef9c224adcea86623
-    pristine_git_object: c260250f1006a5bf44d001dd8dc9a04e02116f7d
+    last_write_checksum: sha1:ff5d9f98da06aa00b43e402dfb5189175cf670ac
+    pristine_git_object: 6f11a71a66868c734071f0199708dd67ccd7e1dc
   docs/models/tenanted/publicestimatetaxoutcomeenum.md:
     id: 47c7eac46879
     last_write_checksum: sha1:609178f8719001dbc8a8e237600215491e82edc8
@@ -1559,8 +1563,8 @@ trackedFiles:
     pristine_git_object: 44063e95bdba852e4f2b4ece5e41edad977a143d
   docs/models/tenanted/publicexemptiontypeenum.md:
     id: 36bb7812b2a4
-    last_write_checksum: sha1:716877c8edcaaa5b4b5b64e82751ec384fd5ced6
-    pristine_git_object: bce5a008cf42f6402733e916e541841d035ccc27
+    last_write_checksum: sha1:99ffec577e313e83ea0cbbcc15d4bc50cdd9ffcb
+    pristine_git_object: 631268f825fd5722db5f602242de3b98ec7394f3
   docs/models/tenanted/publicexemptionwritestatusenum.md:
     id: 123d3880ee91
     last_write_checksum: sha1:20590d5b6286541ce04d8fc044c9e848dee0385f
@@ -1697,6 +1701,10 @@ trackedFiles:
     id: 4a55030fb50c
     last_write_checksum: sha1:099c7936641e95ae30362743306a063c289ecb03
     pristine_git_object: 79ae5d37b0741fe61a2b0fd9bafbf3c6d556d99a
+  docs/models/tenanted/publicsecurityquestion.md:
+    id: 9b69a6162fd4
+    last_write_checksum: sha1:43dca68f3774d513dd93713154d8eb0bffa939fd
+    pristine_git_object: 9bd57ed1a441f4e8d47945d2ea3c093237ff1305
   docs/models/tenanted/publictaxidvalidationstatusenum.md:
     id: 0244c87c7579
     last_write_checksum: sha1:33444a7365ffbb2bff003b5d836f76a48966fb02
@@ -1763,8 +1771,12 @@ trackedFiles:
     pristine_git_object: 8cfc0f1b09a97d544b71979440994ae3507922cd
   docs/models/tenanted/registrationcreate.md:
     id: 74bffcff632d
-    last_write_checksum: sha1:0a292b7227bee88f5028e41ab212b45baa80fbad
-    pristine_git_object: e1156f7183b1607607fd94d9839c5a450f3ffb64
+    last_write_checksum: sha1:6e96fc28e33042fb31026999ee236d26df272c5c
+    pristine_git_object: 0d68b49ff047627b09557743d38fc0dbae2a29b7
+  docs/models/tenanted/registrationcreateresult.md:
+    id: f4c2c4c7d67f
+    last_write_checksum: sha1:b4bf1e70318f992c1a34ec7da0db54c3245d3cfc
+    pristine_git_object: a2448bf28100884595a9c990c1f3a6db578dbe55
   docs/models/tenanted/registrationjurisdiction.md:
     id: f7028b112ba2
     last_write_checksum: sha1:f589935fcb45bd48964be079d87ed22d84c8608d
@@ -1935,8 +1947,8 @@ trackedFiles:
     pristine_git_object: 7b7b02e768786a63f8ec9ee9ccfcfc618a80c63f
   docs/models/tenanted/vatreturnbox.md:
     id: 32c51a96c4db
-    last_write_checksum: sha1:972320e62b6c9840bb13e92fa5ba8ad9cdbfa826
-    pristine_git_object: 1e7b830484637da0bae2f3255e98ae8cbab41bca
+    last_write_checksum: sha1:43ca49e6368c65a19bc4f2d280e93d625a0f0381
+    pristine_git_object: ad3244799dc34ddb9b43eb6a5ea847139bdb32e4
   docs/models/tenanted/vatreturnboxcolumn.md:
     id: d5db10c7e502
     last_write_checksum: sha1:d23bcfa78d531ae687410c83a5d7d675696d9b16
@@ -2457,10 +2469,6 @@ trackedFiles:
     id: 720e16f12643
     last_write_checksum: sha1:33040e6accacfb1535ba4ebe77d8512553674a86
     pristine_git_object: 1427617dbfc36d0d1ee6ef4c520d3420180e5e89
-  docs/models/v1/exemptioncreate.md:
-    id: e5f9cabdd960
-    last_write_checksum: sha1:3dffc46de7efe85a7b5c085a54616ff60b9e9d09
-    pristine_git_object: 65df16003cc7390c98184185ffcfc5a4c6153804
   docs/models/v1/exemptionrequired.md:
     id: 2ff8353df13a
     last_write_checksum: sha1:8b438eb23c74bf84b0e20de6f3d3064498304c82
@@ -2475,8 +2483,8 @@ trackedFiles:
     pristine_git_object: 32d4c8499e49fda4ae77ebdf46644905081fd6e7
   docs/models/v1/exemptiontype.md:
     id: e7e87400096c
-    last_write_checksum: sha1:c96f178b95accba205fb7c27baf5c7daf26a9e2a
-    pristine_git_object: 21017646b0b87fce9114cccf1c222561e20c7bdb
+    last_write_checksum: sha1:c0970fe135d3a1d8ef34c588aed23d676c170d10
+    pristine_git_object: 3370158a04f5a887ff52f6d071c400cfaaf538b2
   docs/models/v1/fastapipaginationdefaultpageexemptionread2.md:
     id: 333f28aa8ab6
     last_write_checksum: sha1:936b5e76f6f0695c5738881c91a0f073af2e6dc2
@@ -3171,8 +3179,8 @@ trackedFiles:
     pristine_git_object: 5dfa41b1c8e96305b24e13aa84c0a12f25238924
   docs/models/v1/taxexemptionenum.md:
     id: 43241822142c
-    last_write_checksum: sha1:f48c204155b9121cd39a5db937c869199753c8f9
-    pristine_git_object: 6972ff1f0cdeb7a157a83e51952f9873e5382886
+    last_write_checksum: sha1:10e2f77e8315248b7e7864f2e0ff5a68a1cf84a4
+    pristine_git_object: a1f280f2f9fcb379cb0feee9ac4ae708bd4afa00
   docs/models/v1/taxitembuilder.md:
     id: 99b597c735cd
     last_write_checksum: sha1:b909e05d07506ff7b7fcc2c445701784789c88f2
@@ -3351,8 +3359,8 @@ trackedFiles:
     pristine_git_object: 920f9bdf95168cc5abfd17558eb2a937d98aef65
   docs/models/v1/transactionimportcustomer.md:
     id: 0e75af984027
-    last_write_checksum: sha1:0988669e3b220205fc1facad08067eed657c92da
-    pristine_git_object: 4fa4af0d3ac851b1b815443385887f4a26058246
+    last_write_checksum: sha1:30b56822964a45c17bbb46b04f78da3fa153d773
+    pristine_git_object: e96264e9076678ffa1c4639f7dd9bcf0ea382455
   docs/models/v1/transactionitembuilder.md:
     id: f9bc80df9aa1
     last_write_checksum: sha1:284484587ee2820131ad4a3187df4f2d697673e2
@@ -3585,6 +3593,10 @@ trackedFiles:
     id: d9501ba04f66
     last_write_checksum: sha1:2cb52cf911ef5d34575d01f2a0b53c3f57d94854
     pristine_git_object: 54274daed39d2fe68f97317cf2438c37cb3df07e
+  docs/models/v1/v1exemptioncreate.md:
+    id: 4f32041c38f5
+    last_write_checksum: sha1:a33c823988b7691e9284b2871674fda301cc8cfd
+    pristine_git_object: 35e3e0e4e073ccb785c87c26e04e27003b615123
   docs/models/v1/validationaddress.md:
     id: 4b9182d8a0ac
     last_write_checksum: sha1:5e0ad872557bfcb4e2f083941b3789e2ee66623a
@@ -3739,8 +3751,8 @@ trackedFiles:
     pristine_git_object: a04a2054b38d9b6dbae0ad5bd053fd6a748c3024
   docs/sdks/filings/README.md:
     id: 3bc48cac3954
-    last_write_checksum: sha1:3829c6e5820a0ddb6dda39a1963503bb9f398a77
-    pristine_git_object: 631b4b1213a7f7042616e0b000d2fb171545233f
+    last_write_checksum: sha1:324d6a3a08cc6e2f6c80db83aca1f88641452636
+    pristine_git_object: feead2dbc78eaf50725a73a0e4d6a41fea222c7f
   docs/sdks/imports/README.md:
     id: eb2179e2b360
     last_write_checksum: sha1:29f5b6aba47555ac650373f5fcaa070e00eadffe
@@ -3779,12 +3791,12 @@ trackedFiles:
     pristine_git_object: f2399a5aa75a66c341a363c5ea4fd30d670c610d
   docs/sdks/tenantedexemptions/README.md:
     id: eac64480eff9
-    last_write_checksum: sha1:d7bfa806f67db5103597451130a5b8bbd3c044fe
-    pristine_git_object: 2276d27b236c53497bcce3ea81409dd604aeb6c8
+    last_write_checksum: sha1:05ddaba04163699a145ca8195c1d6fe74c0b4121
+    pristine_git_object: 8f4c237f2d0f8b592a2476d9ee0e5f4becab4f9d
   docs/sdks/tenantedfilings/README.md:
     id: abc126e22b2a
-    last_write_checksum: sha1:1a135f374e6d0033984e518aa2de622e20c0edc6
-    pristine_git_object: 878f261ced424e392261fdce69735f4fb73575ac
+    last_write_checksum: sha1:4358ef1e280f506ad40d138db7f1c58427f15741
+    pristine_git_object: ccb4f1afe61aa6296ce06c7300e3d8670205c737
   docs/sdks/tenantednexus/README.md:
     id: 749e32b85a2c
     last_write_checksum: sha1:b04dbd8ce68123982be8896679bd9c808436ab04
@@ -3795,12 +3807,12 @@ trackedFiles:
     pristine_git_object: ece2029e8d5e8f25de3090e9775a6edc0b10ac97
   docs/sdks/tenantedregistrations/README.md:
     id: f8582a28972d
-    last_write_checksum: sha1:6f0001a7673e54b163c7f388d18f836823f5c979
-    pristine_git_object: 24a8568a355900282c3698ba5b68cfce5175a02c
+    last_write_checksum: sha1:c35c71c7a248b6e412c282b3a5be4baa8c794393
+    pristine_git_object: d137a585a5f4ad292ff416dea4433ed5743a0ee0
   docs/sdks/tenantedtransactions/README.md:
     id: 8e9e20aac676
-    last_write_checksum: sha1:70ab530b08cc038ada71357c29c9c24c1f37ff23
-    pristine_git_object: bf8fbf375669a4cd56c24bad4feef0ae582e0bd2
+    last_write_checksum: sha1:e7533dd156306a02ad69f35a84d2e56f88d087c5
+    pristine_git_object: dd1f0fa01c7e3b64f7f03da6bcc0af5740ab45f3
   docs/sdks/transactions/README.md:
     id: 85592abe3c6b
     last_write_checksum: sha1:802bb30afbc2b49b1ed18e5ec739e0c1ea26fc60
@@ -3823,8 +3835,8 @@ trackedFiles:
     pristine_git_object: cb9c15d314c1930557401074329ed7a737147919
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:106d7d03efbfef23467402ec2e4a77855ca60b59
-    pristine_git_object: 9872ddf8baec61384b85296b9f859b2e2e6c32a2
+    last_write_checksum: sha1:1dd2f4393fcdbba847e1534b8f6f49a07b6532c9
+    pristine_git_object: 83fa862f4621cc44866c9c7df6afcd1914038443
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:4ea7d94835b88cb20895d848f2404f3ee7636b82
@@ -3851,8 +3863,8 @@ trackedFiles:
     pristine_git_object: df75d102592b8683b8d86e1cfbefd1aa5e91ac03
   src/kintsugi_tax_platform_sdk/_version.py:
     id: e7ee59f2041f
-    last_write_checksum: sha1:b031c321f8f150aada461195ed11521294108b57
-    pristine_git_object: ff3050300faa8637f7cc37f5865ac95d158cd17c
+    last_write_checksum: sha1:b7ee4b91bf8a9a62b7cc56e56e557f67927fbcb8
+    pristine_git_object: 6b05c93927aba4380c849ff7042d79ef003a0592
   src/kintsugi_tax_platform_sdk/addresses.py:
     id: e8cfa2b2f7e7
     last_write_checksum: sha1:b4e8d9b2daa4feae1a8597a82fdfde50d4500716
@@ -3975,12 +3987,12 @@ trackedFiles:
     pristine_git_object: 120619962fcb144c9710924f4d657d66490f1b68
   src/kintsugi_tax_platform_sdk/exemptions.py:
     id: 6db9a39f427a
-    last_write_checksum: sha1:a39889ab1e54bad78b443b67c326898a06724137
-    pristine_git_object: 886122f8d8182b6e67df8b23ef698fc9e757543b
+    last_write_checksum: sha1:0015c15948c4d70a86e78d4c2c96c25f6df85c9b
+    pristine_git_object: 21524475fa4308d98101dfea06f3f53016d1fed0
   src/kintsugi_tax_platform_sdk/filings.py:
     id: 10d58755684d
-    last_write_checksum: sha1:418ed3fd7fecf4495dcce2ab5fd098a72015b342
-    pristine_git_object: 056b18d278d4eb86d15077c435ec1506d73a6969
+    last_write_checksum: sha1:d50d1765a56ae294bbb34a712b30968bb13f7b6e
+    pristine_git_object: 702f162a154d6be4f7aa87fcf0796a52829701c1
   src/kintsugi_tax_platform_sdk/httpclient.py:
     id: be75739ba54f
     last_write_checksum: sha1:5e55338d6ee9f01ab648cad4380201a8a3da7dd7
@@ -3991,8 +4003,8 @@ trackedFiles:
     pristine_git_object: de9f9e2a9cdbf1da4e2699ed556a06de7e6ee353
   src/kintsugi_tax_platform_sdk/models/__init__.py:
     id: 51e2ad10baaa
-    last_write_checksum: sha1:018b2554cc1b07c7fd1aee3be2d50f69b6bf9a91
-    pristine_git_object: 4d9d7c84824f7f6c045a2dcfa89d76001fc75380
+    last_write_checksum: sha1:c6e8ea2b287e33fae0456e6913549a6a0574abd4
+    pristine_git_object: 4de514d5e804628461a4a1c83a5e307f5e28ad12
   src/kintsugi_tax_platform_sdk/models/approve_filing_filings_filing_id_approve_postop.py:
     id: 805dcc0ae742
     last_write_checksum: sha1:70baf976b6757ae048355f0dd935e0d23e78b872
@@ -4059,8 +4071,8 @@ trackedFiles:
     pristine_git_object: 9a2c7db55ac03f0738b038fd8fc56c8c0613a8b9
   src/kintsugi_tax_platform_sdk/models/create_exemption_v1_exemptions_postop.py:
     id: dd485dc71b7f
-    last_write_checksum: sha1:0e4ba9cc4ed2adf75bddf320aeb3edf68a57281b
-    pristine_git_object: 8e635f5de4f7a26086c9999c6975e1d69181d016
+    last_write_checksum: sha1:5db6326a429c39834dce1dda7fc57fa9fe37c52b
+    pristine_git_object: c84361f2726b71bbff1db74bc06136fa9ab57f2b
   src/kintsugi_tax_platform_sdk/models/create_physical_nexus_v1_nexus_physical_nexus_postop.py:
     id: 670be205efb2
     last_write_checksum: sha1:1ed10611c5631f1572ca4e0bad235a2f20662a47
@@ -4079,8 +4091,8 @@ trackedFiles:
     pristine_git_object: 01752f9310e21b912ed1d6f0a3dc0c8f17dc1954
   src/kintsugi_tax_platform_sdk/models/create_registration_registrations_postop.py:
     id: b5160d2fc023
-    last_write_checksum: sha1:477a50bd2a7aac30a3bf03209bd960ca2411a2b0
-    pristine_git_object: e2a40dcf7f9e7d71b3ed489726c79394b6854ec4
+    last_write_checksum: sha1:0690f04fd624c1ed84cf742974371bc1a2e52b56
+    pristine_git_object: d709e60b4089ebea43d12f0f3b6fe68ca405d136
   src/kintsugi_tax_platform_sdk/models/create_registration_v1_registrations_postop.py:
     id: a68fcc67ff4b
     last_write_checksum: sha1:c9cd76ac22ddf33a3fcbf734cdbbf07a4e8e532a
@@ -4447,8 +4459,8 @@ trackedFiles:
     pristine_git_object: 06703c58341d6262cdfad2a86986c7b13d016aaf
   src/kintsugi_tax_platform_sdk/models/tenanted/__init__.py:
     id: d3f98b7943fa
-    last_write_checksum: sha1:38ea32acc8f7a917840c3b959fddd0ca91872d62
-    pristine_git_object: e3f4e9f4314558133491037d9e1d093165fdfef8
+    last_write_checksum: sha1:b8c9d78b51b6abcb006b849c89d6dbc3b9a9beb9
+    pristine_git_object: c09a8f5250ab799aa743a41677c0d589bac55a3c
   src/kintsugi_tax_platform_sdk/models/tenanted/addressesupdate.py:
     id: 911ac8075495
     last_write_checksum: sha1:fcf05bed4d411ce0352e2e779336b2e86ae25c5d
@@ -4635,8 +4647,8 @@ trackedFiles:
     pristine_git_object: 07d755f420edfb5b3a80d2e80e072221a355e6e8
   src/kintsugi_tax_platform_sdk/models/tenanted/exemption.py:
     id: 73a4c7efed64
-    last_write_checksum: sha1:9b5c8ff889c60ae7a1959c914563d845ad5c7be4
-    pristine_git_object: 67252569d5031d6ca02c0f998ceb7f9534a7d008
+    last_write_checksum: sha1:06bfd7ba2832b4ffcd3382a9987cc09c8fb4af87
+    pristine_git_object: 7249f35ff99eaa45cb556d09d9f95019edafaf6b
   src/kintsugi_tax_platform_sdk/models/tenanted/exemptioncertificate.py:
     id: 5e875edf6e1e
     last_write_checksum: sha1:524b691339f6e4be2a4e9a47c7bdf0b7f07050f9
@@ -4647,8 +4659,8 @@ trackedFiles:
     pristine_git_object: 8d7fc4855bb4dc79eb983b2d1466f94f45e1e588
   src/kintsugi_tax_platform_sdk/models/tenanted/exemptioncreate.py:
     id: 903ba06354fa
-    last_write_checksum: sha1:02421c9864e8485aa2187ba246e29bc06fe6c537
-    pristine_git_object: c5a28f9210d0697a10825b5195c9ef5fd1440252
+    last_write_checksum: sha1:ab8036290ed41da370795f2f89c48e9bdcb72965
+    pristine_git_object: 57900d30c48eb17144cd8db33000b92931d536e2
   src/kintsugi_tax_platform_sdk/models/tenanted/exemptioncustomer.py:
     id: fe286f355289
     last_write_checksum: sha1:4ad42474b4f041f32bfda42ec80be6e8dabbf737
@@ -4683,12 +4695,12 @@ trackedFiles:
     pristine_git_object: dc2e09eed4f739d89112d87598fa97f127701b90
   src/kintsugi_tax_platform_sdk/models/tenanted/exemptionspec.py:
     id: 5400a287e696
-    last_write_checksum: sha1:1bca0da756d2307b1de556edc5ddb6a67af21db7
-    pristine_git_object: 182ac94833af492f3938f5a36e43288b01eccccb
+    last_write_checksum: sha1:807ef58e5dcd3378d3afd5639629b600a786c6e4
+    pristine_git_object: edbd87cfe5a5f85ed6833f88cc4e63c7017676d5
   src/kintsugi_tax_platform_sdk/models/tenanted/exemptionupdate.py:
     id: 17b5d8b19173
-    last_write_checksum: sha1:e1b56f97ae192fee67ccb10d6e27166ef5705518
-    pristine_git_object: df182c45c88af7b13dfd8449db2a43d5852748d3
+    last_write_checksum: sha1:721d52359f7fd8cafbedf7165aba3d6639300ef6
+    pristine_git_object: 5eab3900eec0a9e40faa77a5d510d165b42e4254
   src/kintsugi_tax_platform_sdk/models/tenanted/fielderror.py:
     id: fa41b64b1e5e
     last_write_checksum: sha1:ff99cfef4e36b64d21fc93f3759fd27909d4a2a0
@@ -4811,8 +4823,8 @@ trackedFiles:
     pristine_git_object: 4f1704792e4dc2fc9c9d60b48d8b44c5e334f720
   src/kintsugi_tax_platform_sdk/models/tenanted/jurisdictionformmetadata.py:
     id: "407567615139"
-    last_write_checksum: sha1:f84a3e0aa26d6a38fdec80a0b82517072b4a5226
-    pristine_git_object: 2b06bbdf9dc3a01e9a98725cdc61d96b027ef97f
+    last_write_checksum: sha1:046d0d8977327af356282a598ebf3041f94810b2
+    pristine_git_object: 50c2e016b9d7097dfcb2f80eb01dd11ac410d431
   src/kintsugi_tax_platform_sdk/models/tenanted/nexus.py:
     id: 4e1f90e751cf
     last_write_checksum: sha1:509759cc684dda247433b2e7c21dc662a5c574d7
@@ -4903,8 +4915,8 @@ trackedFiles:
     pristine_git_object: 5135e13b1cd53f171f022a96707bac7c7579a854
   src/kintsugi_tax_platform_sdk/models/tenanted/ossregistrationcreate.py:
     id: fe580a3c2e4d
-    last_write_checksum: sha1:e5be29c6a88a2b463935635be58859f7ebd71b74
-    pristine_git_object: 90c500954c74828800f30ae53887502828c228f9
+    last_write_checksum: sha1:6acbce84e0f4787ffcc7f1b8321fff08e8b07a53
+    pristine_git_object: 096390153b970f462424bbabb97716e8572a3dbc
   src/kintsugi_tax_platform_sdk/models/tenanted/period.py:
     id: 7883ce731563
     last_write_checksum: sha1:896fb5c466c39d30a59e1c3111d06f745da279dc
@@ -5055,8 +5067,8 @@ trackedFiles:
     pristine_git_object: f3115d89700471fa1b738110b00a3a76f5568ccd
   src/kintsugi_tax_platform_sdk/models/tenanted/publicestimateexemptionreasonenum.py:
     id: 6546b971b471
-    last_write_checksum: sha1:41acbafb088f683a81e3fcc540851ffc08229d4e
-    pristine_git_object: 9ff0d78719dcc7b21c374ea59b71cfe4410a3caa
+    last_write_checksum: sha1:526362769795e9115947c06e77308863dd404fbd
+    pristine_git_object: 69663541f94220230579094fa086db94dc03224e
   src/kintsugi_tax_platform_sdk/models/tenanted/publicestimatetaxoutcomeenum.py:
     id: d85f46b46884
     last_write_checksum: sha1:59e21ac1b72189d050193c236bdac95fa9aa34a5
@@ -5087,8 +5099,8 @@ trackedFiles:
     pristine_git_object: 9a2219118b37d67c5cfc19f444caea30a7fbaf84
   src/kintsugi_tax_platform_sdk/models/tenanted/publicexemptiontypeenum.py:
     id: a2a8fdd1b6a6
-    last_write_checksum: sha1:d132d607ebd13498b11cb0218e3cae7f5ea2f489
-    pristine_git_object: 9e3e28b659b68b6a3dd3ce529409a7dae231c2dd
+    last_write_checksum: sha1:489fb28be91ba5f953839c84598e0827fef364aa
+    pristine_git_object: 3da1c3cf64b142941d48b476f738b62ee3f2148d
   src/kintsugi_tax_platform_sdk/models/tenanted/publicexemptionwritestatusenum.py:
     id: bfa1b965c203
     last_write_checksum: sha1:d8690b56b3cc1731399437f03698b91048bab15b
@@ -5225,6 +5237,10 @@ trackedFiles:
     id: 599d97c80b9a
     last_write_checksum: sha1:b3b4a666b1ea2eecefd04d8bc3eb3e57c40c747a
     pristine_git_object: 597b1d1b18e6c9f243aafa37183141406f9937bd
+  src/kintsugi_tax_platform_sdk/models/tenanted/publicsecurityquestion.py:
+    id: 9c1eda93747f
+    last_write_checksum: sha1:3b5485fd22ca6093f599e596d74b97a1eebebff4
+    pristine_git_object: 00989cd2558ad8d0db45d9539dd661bfe4f9f235
   src/kintsugi_tax_platform_sdk/models/tenanted/publictaxidvalidationstatusenum.py:
     id: 60a065b07b84
     last_write_checksum: sha1:777973ccf73f4d4027716a3a6c39ad93f69e0fd6
@@ -5291,8 +5307,12 @@ trackedFiles:
     pristine_git_object: 466b61c4181e5fa3c3762bf4c36b4dace1757b94
   src/kintsugi_tax_platform_sdk/models/tenanted/registrationcreate.py:
     id: f115b30d3869
-    last_write_checksum: sha1:8e730038f2fec34fb7edc75cb236d6d441d8aa6d
-    pristine_git_object: 04a35239d02ec46f60dd86b7c8c1420b42d7fa19
+    last_write_checksum: sha1:54c73233322b9337f462fd326686ecdad087054c
+    pristine_git_object: 171c7771fb99aaad239ccf4901f45fd66ec7e06c
+  src/kintsugi_tax_platform_sdk/models/tenanted/registrationcreateresult.py:
+    id: 589c7b255ab7
+    last_write_checksum: sha1:3a6b16ddd543dfc31fd35dbfcd4e4f3fed786727
+    pristine_git_object: 65a4309c89f2c351c04a924395fe601a8ac20b19
   src/kintsugi_tax_platform_sdk/models/tenanted/registrationjurisdiction.py:
     id: 31c9e7f3470c
     last_write_checksum: sha1:feb9be5b4539adf3f4969e449e52811b2e98027b
@@ -5439,8 +5459,8 @@ trackedFiles:
     pristine_git_object: a407e57d253787043efba97e9599726816459141
   src/kintsugi_tax_platform_sdk/models/tenanted/vatreturnbox.py:
     id: 607a7ea4f825
-    last_write_checksum: sha1:e5ff8871cb86060ccf3c007b21c7a51c6e4a93db
-    pristine_git_object: e404ca8c6394b125fc3c4c32215b62757d659d4c
+    last_write_checksum: sha1:969cc4e1b76ad988750be9ba24aeeffc2c4ec9ac
+    pristine_git_object: 1fe6f3a5bd5eff7b9693e61940dd2c7de9608840
   src/kintsugi_tax_platform_sdk/models/tenanted/vatreturnboxcolumn.py:
     id: 7109c1e58c98
     last_write_checksum: sha1:0d94434a8acc95566c565d7af67721da6174abe4
@@ -5531,8 +5551,8 @@ trackedFiles:
     pristine_git_object: 163fdf70490af7ac0d0af4d3d8545ae3d3cdc1c7
   src/kintsugi_tax_platform_sdk/models/v1/__init__.py:
     id: 15ae96496c58
-    last_write_checksum: sha1:f56d00d7f58a73a495dcf2421305a514499a43c5
-    pristine_git_object: 7ae80b85dcb524b9a2dfb3ab25b1c86a567605fe
+    last_write_checksum: sha1:163c095bc8ee472f587f4fad6cbf18d79afb3903
+    pristine_git_object: ffdb10981e00a449f63607f4a6db84ec14680802
   src/kintsugi_tax_platform_sdk/models/v1/addressbase.py:
     id: 9bf3ed6bd434
     last_write_checksum: sha1:b0d007701cf93472fd736b9c5c5a9246559b6d41
@@ -5813,10 +5833,6 @@ trackedFiles:
     id: d8d2a2f5936f
     last_write_checksum: sha1:c7bf2468d9f5b8697c1763db6f06f71437358a78
     pristine_git_object: caed91e5deb4404a0288d21192b077ac8b177fc8
-  src/kintsugi_tax_platform_sdk/models/v1/exemptioncreate.py:
-    id: 4c644874dd2b
-    last_write_checksum: sha1:650e8a326d225f30e582f2b58c4718e5211cd388
-    pristine_git_object: cdf4f5b5b85ecb1199da5cd0385eec45b5558c2a
   src/kintsugi_tax_platform_sdk/models/v1/exemptionrequired.py:
     id: e785bf0b61fa
     last_write_checksum: sha1:c9a14f71188d757d00c162e26ad577df463ddd78
@@ -5831,8 +5847,8 @@ trackedFiles:
     pristine_git_object: c5217cabf115082dd58d3dfbcb7abe5ef1f1efbe
   src/kintsugi_tax_platform_sdk/models/v1/exemptiontype.py:
     id: 01024d9cd07f
-    last_write_checksum: sha1:98a62faf37e913f6d34d82938007f98f4becebde
-    pristine_git_object: 5fbb1e34ab2b4865f1582a01041c43e1fc862b49
+    last_write_checksum: sha1:f25f42bdf84447aefb36172c4002570d4ef24460
+    pristine_git_object: be57194f874ea562bc8a16617d70a03a786d4406
   src/kintsugi_tax_platform_sdk/models/v1/fastapi_pagination_default_page_exemptionread_2.py:
     id: 1f3fd4abd9f2
     last_write_checksum: sha1:6d666b74709837e03be857e92574e5aa518b116c
@@ -6375,8 +6391,8 @@ trackedFiles:
     pristine_git_object: 3a06d374e0e1bbd74711edc04db2e827a8d44814
   src/kintsugi_tax_platform_sdk/models/v1/taxexemptionenum.py:
     id: dac902eb7aff
-    last_write_checksum: sha1:2398c65ce45c973db4438d286e476f1e996ce0e9
-    pristine_git_object: 111df27cbb15fc9257b4b95d449b894767127149
+    last_write_checksum: sha1:24112dc3c9b560ed735d0bcf02f7f491711b90f5
+    pristine_git_object: 19ae5c16b42ff0961f809f20c13fdc72890d8d18
   src/kintsugi_tax_platform_sdk/models/v1/taxitembuilder.py:
     id: 941521763d45
     last_write_checksum: sha1:eada565b8ad1ccf2a1c73befa567b55b98e6cc15
@@ -6475,8 +6491,8 @@ trackedFiles:
     pristine_git_object: 463f0e5bc85a767753a78b84ced108387e953e0c
   src/kintsugi_tax_platform_sdk/models/v1/transactionimportcustomer.py:
     id: b6640e7bde77
-    last_write_checksum: sha1:90e6841e8a04f75c12d4ba2adcc60c46c586cafe
-    pristine_git_object: af8652598b3912aaf4a44609a34bdd832cc6052e
+    last_write_checksum: sha1:d9b128a0da1030e962557ac6741cb41586f098c0
+    pristine_git_object: 0a8dc2433bc8a6f7153c99f2badcd91f94d9cfb8
   src/kintsugi_tax_platform_sdk/models/v1/transactionitembuilder.py:
     id: 13aa0f1e6802
     last_write_checksum: sha1:e0ab21c48e93d3f6c95fb5eb05e83fb6d8612983
@@ -6541,6 +6557,10 @@ trackedFiles:
     id: 74aed2a72765
     last_write_checksum: sha1:1137c7b23c739303b002ad76010759585b09e77c
     pristine_git_object: 95f9b19b4fdced589030e4696f1a232e27ef272d
+  src/kintsugi_tax_platform_sdk/models/v1/v1exemptioncreate.py:
+    id: f815515d94d4
+    last_write_checksum: sha1:3798cc19c9beeb427dbc7c64516e657093c9916a
+    pristine_git_object: d5f54824b1c795a8f13a7e89e66226a6fe81624c
   src/kintsugi_tax_platform_sdk/models/v1/validationaddress.py:
     id: 5491658ed672
     last_write_checksum: sha1:8b971f12f18ca2949e1b520f82a7667c01df51c8
@@ -6647,8 +6667,8 @@ trackedFiles:
     pristine_git_object: 39ffba8699d9d251cb9b57a0fa1880b52b973688
   src/kintsugi_tax_platform_sdk/sdk.py:
     id: 705f4691b5b8
-    last_write_checksum: sha1:b1699a1db7576b86e322d7bedd4c2a29e453ad99
-    pristine_git_object: 01d6c7da8dfe2530370ef4c59a14d455cfe9f649
+    last_write_checksum: sha1:0291ad845c1a89c3b22fd994e462782c6047af8c
+    pristine_git_object: f15ce508d94a409c6232ed1b3eb7d4ac035b5535
   src/kintsugi_tax_platform_sdk/sdkconfiguration.py:
     id: 89ded8081ef0
     last_write_checksum: sha1:85fa5eb1a167b26897c0bc1c351c5d1cfb32ed35
@@ -6671,12 +6691,12 @@ trackedFiles:
     pristine_git_object: 7198449b04d38762a592014716acd289a6462953
   src/kintsugi_tax_platform_sdk/tenanted_exemptions.py:
     id: 369e6070b16e
-    last_write_checksum: sha1:ee353e08e9c11259452c6d96bb12fdd50bc164d5
-    pristine_git_object: 35d00e42219d3cb9724f61d96653d0d2cc7d7ab9
+    last_write_checksum: sha1:3a47cfac1f10e2da00c99cde702d884fc1456f0d
+    pristine_git_object: 6c81af7f85f8f44735de92ac9ddbcaf8fac1dc40
   src/kintsugi_tax_platform_sdk/tenanted_filings.py:
     id: e9bf3cdf5eec
-    last_write_checksum: sha1:b2c66ed8669a343ac8fec8cce7e9a9e81b76dafc
-    pristine_git_object: 0f80b9e524f1ca90b19bff71344d025eed3fd319
+    last_write_checksum: sha1:3ee9f819ac4d68ac87b1f13bdf43d1e4b1f4e380
+    pristine_git_object: 386e6da3dd4fcda45e2c3f1e8288588f5554fa30
   src/kintsugi_tax_platform_sdk/tenanted_nexus.py:
     id: 180a00dadcc9
     last_write_checksum: sha1:bd1e01b9366b92cc7d7fba050eb68c1181dc1c4c
@@ -6687,8 +6707,8 @@ trackedFiles:
     pristine_git_object: 5be4b3820fb69d114ec2af9c0ed05ba306b815cc
   src/kintsugi_tax_platform_sdk/tenanted_registrations.py:
     id: 3f89dc5becbd
-    last_write_checksum: sha1:d699097b5d3df88db73e6a593924eb7217c0fb34
-    pristine_git_object: 5ce1323f33fc891fa2bbe2dff686b4d0cd8a7f59
+    last_write_checksum: sha1:ef583bc075cdcbf0c5cfcd9b604b1f1a5155f539
+    pristine_git_object: 6abdbf912cc401bffc75cb4b3b4c002196c28ede
   src/kintsugi_tax_platform_sdk/tenanted_transactions.py:
     id: 6c6a65ed3717
     last_write_checksum: sha1:2511b627d41ec3ef447f6caf51f71b15a6046572
@@ -9246,10 +9266,10 @@ examples:
           Entity-Id: "realm_12345"
           Entity-Source: "QUICKBOOKS"
       requestBody:
-        application/json: {"exemptionType": "customer", "startDate": "2026-01-01", "endDate": "2026-12-31", "countryCode": "US", "jurisdiction": "CA", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765", "customerId": "cust_2mNpQr7Ls8f3k"}
+        application/json: {"exemptionType": "customer", "jurisdictionUsePercent": "25.00", "startDate": "2026-01-01", "endDate": "2026-12-31", "countryCode": "US", "jurisdiction": "CA", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765", "customerId": "cust_2mNpQr7Ls8f3k"}
       responses:
         "201":
-          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "partial", "status": "EXPIRED", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": false, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
+          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "partial", "jurisdictionUsePercent": "25.00", "status": "EXPIRED", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": false, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
         "400":
           application/json: {"code": "bank_mandate_not_required", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "invalid_type", "message": "This field is required."}]}
     default:
@@ -9261,10 +9281,10 @@ examples:
           Entity-Id: "realm_12345"
           Entity-Source: "QUICKBOOKS"
       requestBody:
-        application/json: {"exemptionType": "customer", "startDate": "2026-01-01", "endDate": "2026-12-31", "countryCode": "US", "jurisdiction": "CA", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765", "customerId": "cust_2mNpQr7Ls8f3k"}
+        application/json: {"exemptionType": "customer", "jurisdictionUsePercent": "25.00", "startDate": "2026-01-01", "endDate": "2026-12-31", "countryCode": "US", "jurisdiction": "CA", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765", "customerId": "cust_2mNpQr7Ls8f3k"}
       responses:
         "201":
-          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "partial", "status": "EXPIRED", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": false, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
+          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "partial", "jurisdictionUsePercent": "25.00", "status": "EXPIRED", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": false, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
         "400":
           application/json: {"code": "bank_mandate_not_required", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "invalid_type", "message": "This field is required."}]}
   list_exemptions_exemptions_get:
@@ -9323,7 +9343,7 @@ examples:
           Entity-Source: "QUICKBOOKS"
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "wholesale", "status": "INACTIVE", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": true, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": true, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
+          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "wholesale", "jurisdictionUsePercent": "25.00", "status": "INACTIVE", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": true, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": true, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
         "400":
           application/json: {"code": "white_label_host_mismatch", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
     speakeasy-default-get-exemption-exemptions-exemption-id-get:
@@ -9338,7 +9358,7 @@ examples:
           Entity-Source: "QUICKBOOKS"
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "wholesale", "status": "INACTIVE", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": true, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": true, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
+          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "wholesale", "jurisdictionUsePercent": "25.00", "status": "INACTIVE", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": true, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": true, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
         "400":
           application/json: {"code": "white_label_host_mismatch", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
   update_exemption_exemptions__exemption_id__patch:
@@ -9356,7 +9376,7 @@ examples:
         application/json: {"startDate": "2026-01-01", "endDate": "2026-12-31", "fein": "12-3456789", "salesTaxId": "ST-98765"}
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "wholesale", "status": "INACTIVE", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": true, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": true, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
+          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "wholesale", "jurisdictionUsePercent": "25.00", "status": "INACTIVE", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": true, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": true, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
         "400":
           application/json: {"code": "bank_mandate_copy_mismatch", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
     default:
@@ -9373,7 +9393,7 @@ examples:
         application/json: {"startDate": "2026-01-01", "endDate": "2026-12-31", "fein": "12-3456789", "salesTaxId": "ST-98765"}
       responses:
         "200":
-          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "wholesale", "status": "INACTIVE", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": true, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": true, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
+          application/json: {"id": "<id>", "organizationId": "<id>", "customerName": "Acme Wholesale", "exemptionType": "wholesale", "jurisdictionUsePercent": "25.00", "status": "INACTIVE", "countryCode": "US", "jurisdiction": "CA", "startDate": "2026-01-01", "endDate": "2026-12-31", "reseller": true, "fein": "12-3456789", "salesTaxId": "ST-98765", "hasCertificate": true, "certificates": [{"id": "<id>", "fileName": "resale-certificate.pdf", "mimeType": "application/pdf", "fileSizeBytes": 20481}], "customer": {"customerName": "Acme Wholesale", "companyName": "Acme Holdings LLC"}}
         "400":
           application/json: {"code": "bank_mandate_copy_mismatch", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
   archive_exemption_exemptions__exemption_id__delete:
@@ -10575,6 +10595,8 @@ examples:
           application/json: {"id": "<id>", "organizationId": "<id>", "countryCode": "US", "stateCode": "CA", "stateName": "California", "locality": "DELTA", "status": "DEREGISTERING", "isPreCollecting": false, "registrationType": "EU_OSS", "registrationCategory": "IMPORTED", "taxType": "SALES_AND_USE_TAX", "filingFrequency": "ANNUALLY", "filingFrequencyEffectiveDate": "2027-01-01", "registrationDate": "2026-01-01", "createFilingsFrom": "2026-01-01", "registrationRequested": "2026-07-28T12:00:00Z", "registrationCompleted": "2026-07-28T12:00:00Z", "deregistrationRequested": "2026-07-28T12:00:00Z", "deregistrationCompleted": "2026-07-28T12:00:00Z", "deregistrationClosureDate": "2026-02-15", "deregistrationAcknowledgedAt": "2026-07-28T12:00:00Z", "registrationEmail": "tax@example.com", "salesTaxId": "123-456789", "iorNumber": "", "iorDate": "2026-01-01", "comment": "", "ossMemberStateOfIdentificationCode": "IE", "filingWebsiteUrl": "https://onlineservices.cdtfa.ca.gov/", "amountFees": "150.00", "amountFeesCurrency": "USD", "vda": true, "doNotFile": false, "imported": false, "autoRegistered": false, "registrationExecutedBy": "PARTNER", "filingExecutedBy": "PARTNER"}
         "400":
           application/json: {"code": "unauthorized", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "missing", "message": "This field is required."}]}
+        "503":
+          application/json: {"code": "unauthorized", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "missing", "message": "This field is required."}]}
     default:
       parameters:
         header:
@@ -10589,6 +10611,8 @@ examples:
         "201":
           application/json: {"id": "<id>", "organizationId": "<id>", "countryCode": "US", "stateCode": "CA", "stateName": "California", "locality": "DELTA", "status": "DEREGISTERING", "isPreCollecting": false, "registrationType": "EU_OSS", "registrationCategory": "IMPORTED", "taxType": "SALES_AND_USE_TAX", "filingFrequency": "ANNUALLY", "filingFrequencyEffectiveDate": "2027-01-01", "registrationDate": "2026-01-01", "createFilingsFrom": "2026-01-01", "registrationRequested": "2026-07-28T12:00:00Z", "registrationCompleted": "2026-07-28T12:00:00Z", "deregistrationRequested": "2026-07-28T12:00:00Z", "deregistrationCompleted": "2026-07-28T12:00:00Z", "deregistrationClosureDate": "2026-02-15", "deregistrationAcknowledgedAt": "2026-07-28T12:00:00Z", "registrationEmail": "tax@example.com", "salesTaxId": "123-456789", "iorNumber": "", "iorDate": "2026-01-01", "comment": "", "ossMemberStateOfIdentificationCode": "IE", "filingWebsiteUrl": "https://onlineservices.cdtfa.ca.gov/", "amountFees": "150.00", "amountFeesCurrency": "USD", "vda": true, "doNotFile": false, "imported": false, "autoRegistered": false, "registrationExecutedBy": "PARTNER", "filingExecutedBy": "PARTNER"}
         "400":
+          application/json: {"code": "unauthorized", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "missing", "message": "This field is required."}]}
+        "503":
           application/json: {"code": "unauthorized", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": [{"field": "lineItems[0].taxDate", "code": "missing", "message": "This field is required."}]}
   get_registration_registrations__registration_id__get:
     default:
@@ -11029,7 +11053,7 @@ examples:
           Entity-Id: "realm_12345"
           Entity-Source: "QUICKBOOKS"
       requestBody:
-        application/json: {"externalId": "order-1001", "date": "2026-08-15T14:42:56.895Z", "currency": "USD", "totalAmount": "10.00", "addresses": [{"type": "BILL_FROM", "countryCode": "US"}], "items": [{"externalProductId": "SKU-ABC", "date": "2024-08-17T22:51:53.949Z", "quantity": "3", "amount": "10.00", "taxAmountImported": "10.00", "taxableAmount": "10.00"}], "source": "API", "requiresExemption": {"exemptionType": "reverse_charge", "startDate": "2026-01-01", "endDate": "2026-12-31", "countryCode": "US", "jurisdiction": "CA", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765"}}
+        application/json: {"externalId": "order-1001", "date": "2026-08-15T14:42:56.895Z", "currency": "USD", "totalAmount": "10.00", "addresses": [{"type": "BILL_FROM", "countryCode": "US"}], "items": [{"externalProductId": "SKU-ABC", "date": "2024-08-17T22:51:53.949Z", "quantity": "3", "amount": "10.00", "taxAmountImported": "10.00", "taxableAmount": "10.00"}], "source": "API", "requiresExemption": {"exemptionType": "reverse_charge", "jurisdictionUsePercent": "25.00", "startDate": "2026-01-01", "endDate": "2026-12-31", "countryCode": "US", "jurisdiction": "CA", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765"}}
       responses:
         "200":
           application/json: {"id": "<id>", "organizationId": "<id>", "externalId": "<id>", "externalFriendlyId": "", "date": "2026-07-28T12:00:00Z", "type": "PARTIAL_CREDIT_NOTE", "status": "PARTIALLY_REFUNDED", "direction": "PURCHASE", "source": "API", "description": "", "currency": "USD", "totalAmount": "10.00", "taxableAmount": "10.00", "totalTaxAmountImported": "10.00", "totalTaxAmountCalculated": "10.00", "totalTaxLiabilityAmount": "10.00", "totalDiscount": "10.00", "finalTotalAmount": "10.00", "hasExemptions": false, "locked": true, "processingStatus": "PROCESSED", "taxLiabilitySource": "CALCULATED", "addressStatus": "BLANK", "destinationCurrency": "USD", "conversionRate": "25350.123456789", "convertedTotalAmount": "10.00", "convertedTotalTaxLiabilityAmount": "10.00", "convertedTotalDiscount": "10.00", "convertedFinalTotalAmount": "10.00", "createdAt": "2026-07-28T12:00:00Z", "updatedAt": "2026-07-28T12:00:00Z", "addresses": [{"id": "<id>", "type": "BILL_TO", "street1": "", "street2": "", "city": "", "county": "", "postalCode": "", "countryCode": "US", "isUnincorporated": false, "status": "INVALID"}], "items": [{"id": "<id>", "productName": "", "description": "", "quantity": "3", "amount": "10.00", "subtotal": "10.00", "discount": "10.00", "taxAmountImported": "10.00", "taxAmountCalculated": "10.00", "taxLiabilityAmount": "10.00", "exempt": true, "convertedAmount": "10.00", "convertedSubtotal": "10.00", "convertedDiscount": "10.00", "convertedTaxAmountImported": "10.00", "convertedTaxLiabilityAmount": "10.00", "taxItems": [{"name": "CA STATE TAX", "rate": "0.082500000", "amount": "10.00", "convertedAmount": "10.00", "jurisdictionType": "STATE", "jurisdictionName": "CA"}]}]}
@@ -11046,7 +11070,7 @@ examples:
           Entity-Id: "realm_12345"
           Entity-Source: "QUICKBOOKS"
       requestBody:
-        application/json: {"externalId": "order-1001", "date": "2026-08-15T14:42:56.895Z", "currency": "USD", "totalAmount": "10.00", "addresses": [{"type": "BILL_FROM", "countryCode": "US"}], "items": [{"externalProductId": "SKU-ABC", "date": "2024-08-17T22:51:53.949Z", "quantity": "3", "amount": "10.00", "taxAmountImported": "10.00", "taxableAmount": "10.00"}], "source": "API", "requiresExemption": {"exemptionType": "reverse_charge", "startDate": "2026-01-01", "endDate": "2026-12-31", "countryCode": "US", "jurisdiction": "CA", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765"}}
+        application/json: {"externalId": "order-1001", "date": "2026-08-15T14:42:56.895Z", "currency": "USD", "totalAmount": "10.00", "addresses": [{"type": "BILL_FROM", "countryCode": "US"}], "items": [{"externalProductId": "SKU-ABC", "date": "2024-08-17T22:51:53.949Z", "quantity": "3", "amount": "10.00", "taxAmountImported": "10.00", "taxableAmount": "10.00"}], "source": "API", "requiresExemption": {"exemptionType": "reverse_charge", "jurisdictionUsePercent": "25.00", "startDate": "2026-01-01", "endDate": "2026-12-31", "countryCode": "US", "jurisdiction": "CA", "reseller": false, "fein": "12-3456789", "salesTaxId": "ST-98765"}}
       responses:
         "200":
           application/json: {"id": "<id>", "organizationId": "<id>", "externalId": "<id>", "externalFriendlyId": "", "date": "2026-07-28T12:00:00Z", "type": "PARTIAL_CREDIT_NOTE", "status": "PARTIALLY_REFUNDED", "direction": "PURCHASE", "source": "API", "description": "", "currency": "USD", "totalAmount": "10.00", "taxableAmount": "10.00", "totalTaxAmountImported": "10.00", "totalTaxAmountCalculated": "10.00", "totalTaxLiabilityAmount": "10.00", "totalDiscount": "10.00", "finalTotalAmount": "10.00", "hasExemptions": false, "locked": true, "processingStatus": "PROCESSED", "taxLiabilitySource": "CALCULATED", "addressStatus": "BLANK", "destinationCurrency": "USD", "conversionRate": "25350.123456789", "convertedTotalAmount": "10.00", "convertedTotalTaxLiabilityAmount": "10.00", "convertedTotalDiscount": "10.00", "convertedFinalTotalAmount": "10.00", "createdAt": "2026-07-28T12:00:00Z", "updatedAt": "2026-07-28T12:00:00Z", "addresses": [{"id": "<id>", "type": "BILL_TO", "street1": "", "street2": "", "city": "", "county": "", "postalCode": "", "countryCode": "US", "isUnincorporated": false, "status": "INVALID"}], "items": [{"id": "<id>", "productName": "", "description": "", "quantity": "3", "amount": "10.00", "subtotal": "10.00", "discount": "10.00", "taxAmountImported": "10.00", "taxAmountCalculated": "10.00", "taxLiabilityAmount": "10.00", "exempt": true, "convertedAmount": "10.00", "convertedSubtotal": "10.00", "convertedDiscount": "10.00", "convertedTaxAmountImported": "10.00", "convertedTaxLiabilityAmount": "10.00", "taxItems": [{"name": "CA STATE TAX", "rate": "0.082500000", "amount": "10.00", "convertedAmount": "10.00", "jurisdictionType": "STATE", "jurisdictionName": "CA"}]}]}
@@ -11193,7 +11217,7 @@ examples:
         "503":
           application/json: {"code": "multiple_credentials", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.tenanted.customers.create_customer_customers_post()`:  `response.tax_registrations[].validation_status` **Added**\n* `sdk.tenanted.customers.list_customers_customers_get()`: \n  *  `request.tax_id_validation_status` **Added**\n  *  `response.items[].tax_registrations[].validation_status` **Added**\n* `sdk.tenanted.customers.get_customer_customers_customer_id_get()`:  `response.tax_registrations[].validation_status` **Added**\n* `sdk.tenanted.customers.update_customer_customers_customer_id_patch()`:  `response.tax_registrations[].validation_status` **Added**\n* `sdk.tenanted.customers.upsert_customer_tax_registration_customers_customer_id_tax_registrations_post()`:  `response.validation_status` **Added**\n* `sdk.tenanted.filings.list_filings_filings_get()`:  `response.items[].prepared_return.vat_report.sections[].boxes[]` **Changed**\n* `sdk.tenanted.filings.create_back_filing_request_filings_back_filing_request_post()`:  `response.created[].prepared_return.vat_report.sections[].boxes[]` **Changed**\n* `sdk.tenanted.filings.get_filing_filings_filing_id_get()`:  `response.prepared_return.vat_report.sections[].boxes[]` **Changed**\n* `sdk.tenanted.filings.approve_filing_filings_filing_id_approve_post()`:  `response.prepared_return.vat_report.sections[].boxes[]` **Changed**\n* `sdk.tenanted.registrations.create_registration_registrations_post()`: \n  *  `request_body.union(RegistrationRegisterRequest)` **Changed**\n"
+releaseNotes: "## Python SDK Changes:\n* `sdk.transactions.get_by_id()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.get_by_filing_id()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.list()`:  `response.items[].exemption_type` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.create()`: \n  *  `request.exemption_type` **Changed**\n  *  `response.exemption_type` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.get()`:  `response.exemption_type` **Changed** (Breaking ⚠️)\n* `sdk.tax_estimation.estimate()`:  `response.transaction_items[].exempt_reason` **Changed** (Breaking ⚠️)\n* `sdk.transactions.list()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.transactions.create()`: \n  *  `request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.get_by_external_id()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.update()`: \n  *  `request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.create_credit_note()`: \n  *  `request.transaction_items[].tax_exemption` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.tax_estimations.create_tax_estimate_tax_estimations_post()`:  `response.transaction_items[].exempt_reason` **Changed** (Breaking ⚠️)\n* `sdk.customers.create_transaction()`: \n  *  `request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.exemptions.create_exemption_exemptions_post()`: \n  *  `request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.customers.get_transactions()`:  `response.union(Array<TransactionRead>)[]` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.exemptions.list_exemptions_exemptions_get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.exemptions.get_exemption_exemptions_exemption_id_get()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.exemptions.update_exemption_exemptions_exemption_id_patch()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.filings.approve_filing_filings_filing_id_approve_post()`:  `response.prepared_return.vat_report.sections[].boxes[].value_text` **Added**\n* `sdk.tenanted.filings.create_back_filing_request_filings_back_filing_request_post()`:  `response.created[].prepared_return.vat_report.sections[].boxes[].value_text` **Added**\n* `sdk.tenanted.filings.get_filing_filings_filing_id_get()`:  `response.prepared_return.vat_report.sections[].boxes[].value_text` **Added**\n* `sdk.tenanted.filings.list_filings_filings_get()`:  `response.items[].prepared_return.vat_report.sections[].boxes[].value_text` **Added**\n* `sdk.tenanted.registrations.create_registration_registrations_post()`: \n  *  `request_body` **Changed**\n  *  `response.back_filing_notice` **Added**\n  *  `error.status[503]` **Added**\n* `sdk.transactions.update_credit_note()`: \n  *  `request.transaction_items[].tax_exemption` **Changed**\n* `sdk.tenanted.transactions.update_transaction_transactions_transaction_id_put()`:  `request.requires_exemption` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .vscode/settings.json
