@@ -20,11 +20,11 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class ExemptionUpdateTypedDict(TypedDict):
-    r"""Fields accepted when updating an exemption. Send only what you change.
+    r"""Fields accepted when updating an exemption.
 
-    Omitted fields are unchanged. `null` clears only `endDate`, `fein` and
-    `salesTaxId`; `null` on any other field is a 422. A partial exemption's
-    `certificateType` cannot change; create a new exemption instead.
+    Omitted fields are unchanged, except `status` and `endDate` (see each). `null`
+    clears only `endDate`, `fein` and `salesTaxId`; on any other field it is a 422.
+    A partial exemption's `certificateType` cannot change; create a new one instead.
     """
 
     start_date: NotRequired[date]
@@ -32,7 +32,7 @@ class ExemptionUpdateTypedDict(TypedDict):
     end_date: NotRequired[Nullable[date]]
     r"""Last day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged; send `null` to remove it. While the exemption is `DEACTIVATED`, a later date or none becomes today (UTC), or `startDate` if later. Reactivating without `endDate` restores the end date the deactivation replaced."""
     reseller: NotRequired[bool]
-    r"""Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace."""
+    r"""Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`."""
     fein: NotRequired[Nullable[str]]
     r"""Federal Employer Identification Number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it."""
     sales_tax_id: NotRequired[Nullable[str]]
@@ -44,11 +44,11 @@ class ExemptionUpdateTypedDict(TypedDict):
 
 
 class ExemptionUpdate(BaseModel):
-    r"""Fields accepted when updating an exemption. Send only what you change.
+    r"""Fields accepted when updating an exemption.
 
-    Omitted fields are unchanged. `null` clears only `endDate`, `fein` and
-    `salesTaxId`; `null` on any other field is a 422. A partial exemption's
-    `certificateType` cannot change; create a new exemption instead.
+    Omitted fields are unchanged, except `status` and `endDate` (see each). `null`
+    clears only `endDate`, `fein` and `salesTaxId`; on any other field it is a 422.
+    A partial exemption's `certificateType` cannot change; create a new one instead.
     """
 
     start_date: Annotated[Optional[date], pydantic.Field(alias="startDate")] = None
@@ -58,7 +58,7 @@ class ExemptionUpdate(BaseModel):
     r"""Last day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged; send `null` to remove it. While the exemption is `DEACTIVATED`, a later date or none becomes today (UTC), or `startDate` if later. Reactivating without `endDate` restores the end date the deactivation replaced."""
 
     reseller: Optional[bool] = None
-    r"""Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace."""
+    r"""Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`."""
 
     fein: OptionalNullable[str] = UNSET
     r"""Federal Employer Identification Number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it."""
