@@ -223,7 +223,6 @@ if TYPE_CHECKING:
     )
     from .districtofcolumbiaregistrationtype import DistrictOfColumbiaRegistrationType
     from .documenttypeenum import DocumentTypeEnum
-    from .exemptioncreate import ExemptionCreate, ExemptionCreateTypedDict
     from .exemptionrequired import ExemptionRequired, ExemptionRequiredTypedDict
     from .exemptionsourceenum import ExemptionSourceEnum
     from .exemptionstatus import ExemptionStatus
@@ -812,6 +811,7 @@ if TYPE_CHECKING:
         UtahRegistrationPayloadTypedDict,
     )
     from .utahregistrationtype import UtahRegistrationType
+    from .v1exemptioncreate import V1ExemptionCreate, V1ExemptionCreateTypedDict
     from .validationaddress import ValidationAddress, ValidationAddressTypedDict
     from .validationerror import (
         Context,
@@ -1042,8 +1042,6 @@ __all__ = [
     "DistrictOfColumbiaRegistrationPayloadTypedDict",
     "DistrictOfColumbiaRegistrationType",
     "DocumentTypeEnum",
-    "ExemptionCreate",
-    "ExemptionCreateTypedDict",
     "ExemptionRequired",
     "ExemptionRequiredTypedDict",
     "ExemptionSourceEnum",
@@ -1542,6 +1540,8 @@ __all__ = [
     "UtahRegistrationPayloadAmountFeesTypedDict",
     "UtahRegistrationPayloadTypedDict",
     "UtahRegistrationType",
+    "V1ExemptionCreate",
+    "V1ExemptionCreateTypedDict",
     "ValidationAddress",
     "ValidationAddressTypedDict",
     "ValidationError",
@@ -1749,8 +1749,6 @@ _dynamic_imports: dict[str, str] = {
     "DistrictOfColumbiaRegistrationPayloadTypedDict": ".districtofcolumbiaregistrationpayload",
     "DistrictOfColumbiaRegistrationType": ".districtofcolumbiaregistrationtype",
     "DocumentTypeEnum": ".documenttypeenum",
-    "ExemptionCreate": ".exemptioncreate",
-    "ExemptionCreateTypedDict": ".exemptioncreate",
     "ExemptionRequired": ".exemptionrequired",
     "ExemptionRequiredTypedDict": ".exemptionrequired",
     "ExemptionSourceEnum": ".exemptionsourceenum",
@@ -2258,6 +2256,8 @@ _dynamic_imports: dict[str, str] = {
     "UtahRegistrationPayloadAmountFeesTypedDict": ".utahregistrationpayload",
     "UtahRegistrationPayloadTypedDict": ".utahregistrationpayload",
     "UtahRegistrationType": ".utahregistrationtype",
+    "V1ExemptionCreate": ".v1exemptioncreate",
+    "V1ExemptionCreateTypedDict": ".v1exemptioncreate",
     "ValidationAddress": ".validationaddress",
     "ValidationAddressTypedDict": ".validationaddress",
     "Context": ".validationerror",

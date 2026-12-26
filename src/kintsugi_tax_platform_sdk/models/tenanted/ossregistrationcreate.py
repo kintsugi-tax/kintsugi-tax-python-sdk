@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 from .publicosstypeenum import PublicOssTypeEnum
+from .publicsecurityquestion import (
+    PublicSecurityQuestion,
+    PublicSecurityQuestionTypedDict,
+)
 from kintsugi_tax_platform_sdk.types import (
     BaseModel,
     Nullable,
@@ -16,7 +20,7 @@ from kintsugi_tax_platform_sdk.utils import validate_const
 import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -31,6 +35,12 @@ class OssRegistrationCreateTypedDict(TypedDict):
     r"""Which One Stop Shop scheme an EU OSS registration files under."""
     imported: NotRequired[bool]
     r"""Set true for a scheme you already hold and are bringing into Kintsugi, rather than one you are asking Kintsugi to register for you."""
+    username: NotRequired[Nullable[str]]
+    r"""Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint."""
+    password: NotRequired[Nullable[str]]
+    r"""Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint."""
+    security_questions: NotRequired[Nullable[List[PublicSecurityQuestionTypedDict]]]
+    r"""Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none."""
     request_id: NotRequired[Nullable[str]]
     r"""Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped."""
 
@@ -57,6 +67,18 @@ class OssRegistrationCreate(BaseModel):
     imported: Optional[bool] = False
     r"""Set true for a scheme you already hold and are bringing into Kintsugi, rather than one you are asking Kintsugi to register for you."""
 
+    username: OptionalNullable[str] = UNSET
+    r"""Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint."""
+
+    password: OptionalNullable[str] = UNSET
+    r"""Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint."""
+
+    security_questions: Annotated[
+        OptionalNullable[List[PublicSecurityQuestion]],
+        pydantic.Field(alias="securityQuestions"),
+    ] = UNSET
+    r"""Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none."""
+
     request_id: Annotated[OptionalNullable[str], pydantic.Field(alias="requestId")] = (
         UNSET
     )
@@ -67,8 +89,19 @@ class OssRegistrationCreate(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["PublicOssTypeEnum", "imported", "requestId"])
-        nullable_fields = set(["requestId"])
+        optional_fields = set(
+            [
+                "PublicOssTypeEnum",
+                "imported",
+                "username",
+                "password",
+                "securityQuestions",
+                "requestId",
+            ]
+        )
+        nullable_fields = set(
+            ["username", "password", "securityQuestions", "requestId"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
