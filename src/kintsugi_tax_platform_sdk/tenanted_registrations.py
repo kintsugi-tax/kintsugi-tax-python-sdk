@@ -19,6 +19,7 @@ from kintsugi_tax_platform_sdk.models.tenanted import (
     publicregistrationsregimeenum as tenanted_publicregistrationsregimeenum,
     registration as tenanted_registration,
     registrationattachment as tenanted_registrationattachment,
+    registrationcreateresult as tenanted_registrationcreateresult,
     registrationjurisdictionlist as tenanted_registrationjurisdictionlist,
     registrationosscountrylist as tenanted_registrationosscountrylist,
     registrationpage as tenanted_registrationpage,
@@ -823,7 +824,7 @@ class TenantedRegistrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> tenanted_registration.Registration:
+    ) -> models.CreateRegistrationRegistrationsPostResponse:
         r"""Create a registration
 
         Register in one jurisdiction or record a registration you already hold. Send an `Organization-Id`, `Connection-Id` or `Entity-Id` header to say which organization it belongs to
@@ -833,6 +834,8 @@ class TenantedRegistrations(BaseSDK):
         DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode`, `taxType` and `locality`, opens the registration in PROCESSING for its team to complete, and requires a paid plan that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED. A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct request for a use tax jurisdiction by an organization without Use Tax is refused with 403 PLAN_UPGRADE_REQUIRED
 
         Use `POST /registration-preflights` first to see whether an existing registration would cover it
+
+        A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`, `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN. A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
 
         An SST registration is write-only on this surface. It records the organization's Streamlined Sales Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET /registrations/{registrationId}` or the list
 
@@ -914,10 +917,20 @@ class TenantedRegistrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "201", "application/json"):
-            return unmarshal_json_response(tenanted_registration.Registration, http_res)
+            return models.CreateRegistrationRegistrationsPostResponse(
+                result=unmarshal_json_response(
+                    tenanted_registrationcreateresult.RegistrationCreateResult, http_res
+                ),
+                headers={},
+            )
         if utils.match_response(
             http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
         ):
+            response_data = unmarshal_json_response(
+                tenanted_errorenvelope.ErrorEnvelopeData, http_res
+            )
+            raise tenanted_errorenvelope.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
             response_data = unmarshal_json_response(
                 tenanted_errorenvelope.ErrorEnvelopeData, http_res
             )
@@ -948,7 +961,7 @@ class TenantedRegistrations(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> tenanted_registration.Registration:
+    ) -> models.CreateRegistrationRegistrationsPostResponse:
         r"""Create a registration
 
         Register in one jurisdiction or record a registration you already hold. Send an `Organization-Id`, `Connection-Id` or `Entity-Id` header to say which organization it belongs to
@@ -958,6 +971,8 @@ class TenantedRegistrations(BaseSDK):
         DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode`, `taxType` and `locality`, opens the registration in PROCESSING for its team to complete, and requires a paid plan that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED. A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct request for a use tax jurisdiction by an organization without Use Tax is refused with 403 PLAN_UPGRADE_REQUIRED
 
         Use `POST /registration-preflights` first to see whether an existing registration would cover it
+
+        A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`, `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN. A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
 
         An SST registration is write-only on this surface. It records the organization's Streamlined Sales Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET /registrations/{registrationId}` or the list
 
@@ -1039,10 +1054,20 @@ class TenantedRegistrations(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "201", "application/json"):
-            return unmarshal_json_response(tenanted_registration.Registration, http_res)
+            return models.CreateRegistrationRegistrationsPostResponse(
+                result=unmarshal_json_response(
+                    tenanted_registrationcreateresult.RegistrationCreateResult, http_res
+                ),
+                headers={},
+            )
         if utils.match_response(
             http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
         ):
+            response_data = unmarshal_json_response(
+                tenanted_errorenvelope.ErrorEnvelopeData, http_res
+            )
+            raise tenanted_errorenvelope.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
             response_data = unmarshal_json_response(
                 tenanted_errorenvelope.ErrorEnvelopeData, http_res
             )

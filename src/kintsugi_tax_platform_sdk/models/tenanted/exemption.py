@@ -33,10 +33,9 @@ class ExemptionTypedDict(TypedDict):
     public_exemption_type_enum: PublicExemptionTypeEnum
     r"""Scope of the exemption certificate.
 
-    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-    specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-    rules. ``PARTIAL`` is a customer exemption for a named certificate form
-    that reduces tax rather than removing it.
+    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+    sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+    tax from a named form. California MPU types are Regular or Blanket.
     """
     public_exemption_status_enum: PublicExemptionStatusEnum
     r"""Whether an exemption currently removes tax on matching sales.
@@ -55,9 +54,11 @@ class ExemptionTypedDict(TypedDict):
     customer_name: NotRequired[Nullable[str]]
     r"""Display name of the customer the exemption is held against, resolved when you list or fetch an exemption. `null` for an exemption recorded against a transaction alone (no customer). Sort a list by it with `sort=customerName`."""
     transaction_id: NotRequired[Nullable[str]]
-    r"""Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them."""
+    r"""Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the customer's first committed California digital sale that no other one-time certificate names."""
     certificate_type: NotRequired[Nullable[str]]
     r"""Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Null for every other exemption type."""
+    jurisdiction_use_percent: NotRequired[Nullable[str]]
+    r"""In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Null for Blanket and non-MPU."""
     country_code: NotRequired[Nullable[str]]
     r"""ISO 3166-1 alpha-2 country code the exemption is scoped to, such as `US`, `CA` or `GB`. `null` when it is not scoped to one country."""
     jurisdiction: NotRequired[Nullable[str]]
@@ -90,10 +91,9 @@ class Exemption(BaseModel):
     ]
     r"""Scope of the exemption certificate.
 
-    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-    specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-    rules. ``PARTIAL`` is a customer exemption for a named certificate form
-    that reduces tax rather than removing it.
+    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+    sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+    tax from a named form. California MPU types are Regular or Blanket.
     """
 
     public_exemption_status_enum: Annotated[
@@ -127,12 +127,17 @@ class Exemption(BaseModel):
     transaction_id: Annotated[
         OptionalNullable[str], pydantic.Field(alias="transactionId")
     ] = UNSET
-    r"""Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them."""
+    r"""Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the customer's first committed California digital sale that no other one-time certificate names."""
 
     certificate_type: Annotated[
         OptionalNullable[str], pydantic.Field(alias="certificateType")
     ] = UNSET
     r"""Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Null for every other exemption type."""
+
+    jurisdiction_use_percent: Annotated[
+        OptionalNullable[str], pydantic.Field(alias="jurisdictionUsePercent")
+    ] = UNSET
+    r"""In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Null for Blanket and non-MPU."""
 
     country_code: Annotated[
         OptionalNullable[str], pydantic.Field(alias="countryCode")
@@ -171,6 +176,7 @@ class Exemption(BaseModel):
                 "customerName",
                 "transactionId",
                 "certificateType",
+                "jurisdictionUsePercent",
                 "countryCode",
                 "jurisdiction",
                 "endDate",
@@ -187,6 +193,7 @@ class Exemption(BaseModel):
                 "customerName",
                 "transactionId",
                 "certificateType",
+                "jurisdictionUsePercent",
                 "countryCode",
                 "jurisdiction",
                 "endDate",
