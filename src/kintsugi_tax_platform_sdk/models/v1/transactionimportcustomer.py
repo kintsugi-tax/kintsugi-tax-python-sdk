@@ -48,6 +48,7 @@ class TransactionImportCustomerTypedDict(TypedDict):
     registration_number: NotRequired[Nullable[str]]
     address_status: NotRequired[AddressStatus]
     external_friendly_id: NotRequired[Nullable[str]]
+    customer_group_id: NotRequired[Nullable[str]]
 
 
 class TransactionImportCustomer(BaseModel):
@@ -98,6 +99,8 @@ class TransactionImportCustomer(BaseModel):
 
     external_friendly_id: OptionalNullable[str] = UNSET
 
+    customer_group_id: OptionalNullable[str] = UNSET
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -124,6 +127,7 @@ class TransactionImportCustomer(BaseModel):
                 "registration_number",
                 "AddressStatus",
                 "external_friendly_id",
+                "customer_group_id",
             ]
         )
         nullable_fields = set(
@@ -146,6 +150,7 @@ class TransactionImportCustomer(BaseModel):
                 "source",
                 "registration_number",
                 "external_friendly_id",
+                "customer_group_id",
             ]
         )
         exclude_none = current_exclude_none()
