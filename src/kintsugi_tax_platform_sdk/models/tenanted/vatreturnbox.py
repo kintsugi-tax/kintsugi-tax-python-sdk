@@ -39,6 +39,8 @@ class VatReturnBoxTypedDict(TypedDict):
     r"""Line of the return form this box sits on, so the amounts of one line can be shown together. Set only for the German return. Null for every other return."""
     column: NotRequired[Nullable[VatReturnBoxColumn]]
     r"""Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one."""
+    value_text: NotRequired[Nullable[str]]
+    r"""Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS return. The amount is then 0.00. Null for every other box."""
 
 
 class VatReturnBox(BaseModel):
@@ -75,13 +77,20 @@ class VatReturnBox(BaseModel):
     column: OptionalNullable[VatReturnBoxColumn] = UNSET
     r"""Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one."""
 
+    value_text: Annotated[OptionalNullable[str], pydantic.Field(alias="valueText")] = (
+        UNSET
+    )
+    r"""Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS return. The amount is then 0.00. Null for every other box."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["tooltip", "calculated", "lineNumber", "column"])
-        nullable_fields = set(["tooltip", "lineNumber", "column"])
+        optional_fields = set(
+            ["tooltip", "calculated", "lineNumber", "column", "valueText"]
+        )
+        nullable_fields = set(["tooltip", "lineNumber", "column", "valueText"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
