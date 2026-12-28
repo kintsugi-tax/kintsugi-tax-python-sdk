@@ -36,7 +36,7 @@ class JurisdictionFormMetadataTypedDict(TypedDict):
     help_articles: NotRequired[List[HelpArticleTypedDict]]
     r"""Help-center links to guide the user through this jurisdiction."""
     filing_frequencies: NotRequired[List[str]]
-    r"""Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies."""
+    r"""Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow fewer."""
 
 
 class JurisdictionFormMetadata(BaseModel):
@@ -74,7 +74,7 @@ class JurisdictionFormMetadata(BaseModel):
     filing_frequencies: Annotated[
         Optional[List[str]], pydantic.Field(alias="filingFrequencies")
     ] = None
-    r"""Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies."""
+    r"""Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow fewer."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

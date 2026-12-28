@@ -1,0 +1,9 @@
+# CreateRegistrationRegistrationsPostResponse
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `headers`                                                                                                    | Dict[str, List[*str*]]                                                                                       | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `result`                                                                                                     | [tenanted_registrationcreateresult.RegistrationCreateResult](../models/tenanted/registrationcreateresult.md) | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
