@@ -175,6 +175,8 @@ DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rathe
 
 Use `POST /registration-preflights` first to see whether an existing registration would cover it
 
+A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`, `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN. A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
+
 An SST registration is write-only on this surface. It records the organization's Streamlined Sales Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET /registrations/{registrationId}` or the list
 
 ### Example Usage
@@ -215,13 +217,14 @@ with SDK() as sdk:
 
 ### Response
 
-**[tenanted_registration.Registration](../../models/tenanted/registration.md)**
+**[models.CreateRegistrationRegistrationsPostResponse](../../models/createregistrationregistrationspostresponse.md)**
 
 ### Errors
 
 | Error Type                           | Status Code                          | Content Type                         |
 | ------------------------------------ | ------------------------------------ | ------------------------------------ |
 | tenanted_errorenvelope.ErrorEnvelope | 400, 401, 403, 404, 409, 422         | application/json                     |
+| tenanted_errorenvelope.ErrorEnvelope | 503                                  | application/json                     |
 | errors.APIError                      | 4XX, 5XX                             | \*/\*                                |
 
 ## get_registration_registrations_registration_id_get
