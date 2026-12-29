@@ -4,6 +4,11 @@ from __future__ import annotations
 from .publicchangeregimestatusenum import PublicChangeRegimeStatusEnum
 from .publicfilingfrequencyenum import PublicFilingFrequencyEnum
 from .publicregistrationsregimeenum import PublicRegistrationsRegimeEnum
+from .publicsecurityquestion import (
+    PublicSecurityQuestion,
+    PublicSecurityQuestionTypedDict,
+)
+from .publictaxtypeenum import PublicTaxTypeEnum
 from datetime import date, datetime
 from kintsugi_tax_platform_sdk.types import (
     BaseModel,
@@ -19,7 +24,7 @@ from kintsugi_tax_platform_sdk.utils import validate_const
 import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
-from typing import Dict, Literal, Optional, Union
+from typing import Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
@@ -76,6 +81,24 @@ class RegistrationCreateTypedDict(TypedDict):
     r"""Importer of Record number to record on the registration."""
     request_id: NotRequired[Nullable[str]]
     r"""Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped."""
+    public_tax_type_enum: NotRequired[PublicTaxTypeEnum]
+    r"""Which taxes a registration account covers."""
+    create_back_filing: NotRequired[bool]
+    r"""Set true to also file the one period before the first filing period of a US registration. Needs `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice` says why. The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`."""
+    period_end_month: NotRequired[Nullable[int]]
+    r"""Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400."""
+    tax_id: NotRequired[Nullable[str]]
+    r"""The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. An empty value is ignored. An organization with no business details is a 400."""
+    is_pre_collecting: NotRequired[bool]
+    r"""Set true to collect tax now and send the details later. The registration opens in PROCESSING, and `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`."""
+    username: NotRequired[Nullable[str]]
+    r"""Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint."""
+    password: NotRequired[Nullable[str]]
+    r"""Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint."""
+    pin: NotRequired[Nullable[str]]
+    r"""PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept only where the portal uses a PIN, and ignored elsewhere."""
+    security_questions: NotRequired[Nullable[List[PublicSecurityQuestionTypedDict]]]
+    r"""Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none."""
     jurisdiction_specific_fields: NotRequired[
         Nullable[Dict[str, Nullable[JurisdictionSpecificFieldsTypedDict]]]
     ]
@@ -184,6 +207,44 @@ class RegistrationCreate(BaseModel):
     )
     r"""Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped."""
 
+    public_tax_type_enum: Annotated[
+        Optional[PublicTaxTypeEnum], pydantic.Field(alias="taxType")
+    ] = None
+    r"""Which taxes a registration account covers."""
+
+    create_back_filing: Annotated[
+        Optional[bool], pydantic.Field(alias="createBackFiling")
+    ] = False
+    r"""Set true to also file the one period before the first filing period of a US registration. Needs `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice` says why. The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`."""
+
+    period_end_month: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="periodEndMonth")
+    ] = UNSET
+    r"""Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400."""
+
+    tax_id: Annotated[OptionalNullable[str], pydantic.Field(alias="taxId")] = UNSET
+    r"""The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. An empty value is ignored. An organization with no business details is a 400."""
+
+    is_pre_collecting: Annotated[
+        Optional[bool], pydantic.Field(alias="isPreCollecting")
+    ] = False
+    r"""Set true to collect tax now and send the details later. The registration opens in PROCESSING, and `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`."""
+
+    username: OptionalNullable[str] = UNSET
+    r"""Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint."""
+
+    password: OptionalNullable[str] = UNSET
+    r"""Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint."""
+
+    pin: OptionalNullable[str] = UNSET
+    r"""PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept only where the portal uses a PIN, and ignored elsewhere."""
+
+    security_questions: Annotated[
+        OptionalNullable[List[PublicSecurityQuestion]],
+        pydantic.Field(alias="securityQuestions"),
+    ] = UNSET
+    r"""Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none."""
+
     jurisdiction_specific_fields: Annotated[
         OptionalNullable[Dict[str, Nullable[JurisdictionSpecificFields]]],
         pydantic.Field(alias="jurisdictionSpecificFields"),
@@ -215,6 +276,15 @@ class RegistrationCreate(BaseModel):
                 "salesTaxId",
                 "iorNumber",
                 "requestId",
+                "PublicTaxTypeEnum",
+                "createBackFiling",
+                "periodEndMonth",
+                "taxId",
+                "isPreCollecting",
+                "username",
+                "password",
+                "pin",
+                "securityQuestions",
                 "jurisdictionSpecificFields",
             ]
         )
@@ -235,6 +305,12 @@ class RegistrationCreate(BaseModel):
                 "salesTaxId",
                 "iorNumber",
                 "requestId",
+                "periodEndMonth",
+                "taxId",
+                "username",
+                "password",
+                "pin",
+                "securityQuestions",
                 "jurisdictionSpecificFields",
             ]
         )
