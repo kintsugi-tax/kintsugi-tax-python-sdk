@@ -26,10 +26,9 @@ class ExemptionCreateTypedDict(TypedDict):
     public_exemption_type_enum: PublicExemptionTypeEnum
     r"""Scope of the exemption certificate.
 
-    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-    specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-    rules. ``PARTIAL`` is a customer exemption for a named certificate form
-    that reduces tax rather than removing it.
+    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+    sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+    tax from a named form. California MPU types are Regular or Blanket.
     """
     start_date: date
     r"""First day the exemption is in force, as YYYY-MM-DD."""
@@ -37,6 +36,8 @@ class ExemptionCreateTypedDict(TypedDict):
     r"""Customer to hold the exemption against. Must belong to the resolved organization; one that does not returns 400."""
     certificate_type: NotRequired[Nullable[str]]
     r"""Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Omit it for every other type."""
+    jurisdiction_use_percent: NotRequired[Nullable[str]]
+    r"""In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU."""
     end_date: NotRequired[Nullable[date]]
     r"""Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`."""
     country_code: NotRequired[Nullable[str]]
@@ -44,7 +45,7 @@ class ExemptionCreateTypedDict(TypedDict):
     jurisdiction: NotRequired[Nullable[str]]
     r"""State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400."""
     reseller: NotRequired[bool]
-    r"""Whether the exemption is claimed on the basis of resale."""
+    r"""Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`."""
     fein: NotRequired[Nullable[str]]
     r"""Federal Employer Identification Number to record."""
     sales_tax_id: NotRequired[Nullable[str]]
@@ -52,7 +53,7 @@ class ExemptionCreateTypedDict(TypedDict):
     public_exemption_write_status_enum: NotRequired[PublicExemptionWriteStatusEnum]
     r"""Statuses an exemption may be created or updated with. ARCHIVED is not one."""
     transaction_id: NotRequired[Nullable[str]]
-    r"""Transaction to apply the exemption to. Must belong to the resolved organization; one that does not returns 400. Omit it to exempt the customer's transactions generally."""
+    r"""Transaction to apply the exemption to. Must be in the resolved organization, or the request returns 400. Omit it to exempt the customer's transactions generally. For `mpu_regular_one_time_purchase`, send this customer's California sale in the exemption dates, or omit it to use the first unnamed one."""
 
 
 class ExemptionCreate(BaseModel):
@@ -63,10 +64,9 @@ class ExemptionCreate(BaseModel):
     ]
     r"""Scope of the exemption certificate.
 
-    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-    specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-    rules. ``PARTIAL`` is a customer exemption for a named certificate form
-    that reduces tax rather than removing it.
+    ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+    sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+    tax from a named form. California MPU types are Regular or Blanket.
     """
 
     start_date: Annotated[date, pydantic.Field(alias="startDate")]
@@ -80,6 +80,11 @@ class ExemptionCreate(BaseModel):
     ] = UNSET
     r"""Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Omit it for every other type."""
 
+    jurisdiction_use_percent: Annotated[
+        OptionalNullable[str], pydantic.Field(alias="jurisdictionUsePercent")
+    ] = UNSET
+    r"""In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU."""
+
     end_date: Annotated[OptionalNullable[date], pydantic.Field(alias="endDate")] = UNSET
     r"""Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`."""
 
@@ -92,7 +97,7 @@ class ExemptionCreate(BaseModel):
     r"""State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400."""
 
     reseller: Optional[bool] = False
-    r"""Whether the exemption is claimed on the basis of resale."""
+    r"""Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`."""
 
     fein: OptionalNullable[str] = UNSET
     r"""Federal Employer Identification Number to record."""
@@ -110,7 +115,7 @@ class ExemptionCreate(BaseModel):
     transaction_id: Annotated[
         OptionalNullable[str], pydantic.Field(alias="transactionId")
     ] = UNSET
-    r"""Transaction to apply the exemption to. Must belong to the resolved organization; one that does not returns 400. Omit it to exempt the customer's transactions generally."""
+    r"""Transaction to apply the exemption to. Must be in the resolved organization, or the request returns 400. Omit it to exempt the customer's transactions generally. For `mpu_regular_one_time_purchase`, send this customer's California sale in the exemption dates, or omit it to use the first unnamed one."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -120,6 +125,7 @@ class ExemptionCreate(BaseModel):
         optional_fields = set(
             [
                 "certificateType",
+                "jurisdictionUsePercent",
                 "endDate",
                 "countryCode",
                 "jurisdiction",
@@ -133,6 +139,7 @@ class ExemptionCreate(BaseModel):
         nullable_fields = set(
             [
                 "certificateType",
+                "jurisdictionUsePercent",
                 "endDate",
                 "countryCode",
                 "jurisdiction",
