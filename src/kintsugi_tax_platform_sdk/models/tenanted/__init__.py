@@ -374,6 +374,10 @@ if TYPE_CHECKING:
     from .publicregistrationstatusenum import PublicRegistrationStatusEnum
     from .publicregistrationtypeenum import PublicRegistrationTypeEnum
     from .publicsalesortransactionsenum import PublicSalesOrTransactionsEnum
+    from .publicsecurityquestion import (
+        PublicSecurityQuestion,
+        PublicSecurityQuestionTypedDict,
+    )
     from .publictaxidvalidationstatusenum import PublicTaxIDValidationStatusEnum
     from .publictaxliabilitysourceenum import PublicTaxLiabilitySourceEnum
     from .publictaxtypeenum import PublicTaxTypeEnum
@@ -406,6 +410,10 @@ if TYPE_CHECKING:
         JurisdictionSpecificFieldsTypedDict,
         RegistrationCreate,
         RegistrationCreateTypedDict,
+    )
+    from .registrationcreateresult import (
+        RegistrationCreateResult,
+        RegistrationCreateResultTypedDict,
     )
     from .registrationjurisdiction import (
         RegistrationJurisdiction,
@@ -845,6 +853,8 @@ __all__ = [
     "PublicRegistrationTypeEnum",
     "PublicRegistrationsRegimeEnum",
     "PublicSalesOrTransactionsEnum",
+    "PublicSecurityQuestion",
+    "PublicSecurityQuestionTypedDict",
     "PublicTaxIDValidationStatusEnum",
     "PublicTaxLiabilitySourceEnum",
     "PublicTaxTypeEnum",
@@ -865,6 +875,8 @@ __all__ = [
     "RegistrationAttachment",
     "RegistrationAttachmentTypedDict",
     "RegistrationCreate",
+    "RegistrationCreateResult",
+    "RegistrationCreateResultTypedDict",
     "RegistrationCreateTypedDict",
     "RegistrationJurisdiction",
     "RegistrationJurisdictionList",
@@ -1280,6 +1292,8 @@ _dynamic_imports: dict[str, str] = {
     "PublicRegistrationStatusEnum": ".publicregistrationstatusenum",
     "PublicRegistrationTypeEnum": ".publicregistrationtypeenum",
     "PublicSalesOrTransactionsEnum": ".publicsalesortransactionsenum",
+    "PublicSecurityQuestion": ".publicsecurityquestion",
+    "PublicSecurityQuestionTypedDict": ".publicsecurityquestion",
     "PublicTaxIDValidationStatusEnum": ".publictaxidvalidationstatusenum",
     "PublicTaxLiabilitySourceEnum": ".publictaxliabilitysourceenum",
     "PublicTaxTypeEnum": ".publictaxtypeenum",
@@ -1304,6 +1318,8 @@ _dynamic_imports: dict[str, str] = {
     "JurisdictionSpecificFieldsTypedDict": ".registrationcreate",
     "RegistrationCreate": ".registrationcreate",
     "RegistrationCreateTypedDict": ".registrationcreate",
+    "RegistrationCreateResult": ".registrationcreateresult",
+    "RegistrationCreateResultTypedDict": ".registrationcreateresult",
     "RegistrationJurisdiction": ".registrationjurisdiction",
     "RegistrationJurisdictionTypedDict": ".registrationjurisdiction",
     "RegistrationJurisdictionList": ".registrationjurisdictionlist",

@@ -353,6 +353,7 @@ with SDK() as sdk:
         },
     ], source=tenanted_transactionupdate.TransactionUpdateSource.API, requires_exemption={
         "public_exemption_type_enum": tenanted_publicexemptiontypeenum.PublicExemptionTypeEnum.REVERSE_CHARGE,
+        "jurisdiction_use_percent": "25.00",
         "start_date": date.fromisoformat("2026-01-01"),
         "end_date": date.fromisoformat("2026-12-31"),
         "country_code": "US",

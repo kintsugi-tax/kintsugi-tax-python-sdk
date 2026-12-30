@@ -15,11 +15,11 @@ from kintsugi_tax_platform_sdk.models.v1 import (
     backend_src_exemptions_serializers_exemptionread as v1_backend_src_exemptions_serializers_exemptionread,
     body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post as v1_body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post,
     countrycodeenum as v1_countrycodeenum,
-    exemptioncreate as v1_exemptioncreate,
     exemptionstatus as v1_exemptionstatus,
     exemptiontype as v1_exemptiontype,
     fastapi_pagination_default_page_exemptionread_2 as v1_fastapi_pagination_default_page_exemptionread_2,
     partialcertificatetyperead as v1_partialcertificatetyperead,
+    v1exemptioncreate as v1_v1exemptioncreate,
 )
 from kintsugi_tax_platform_sdk.types import Nullable, OptionalNullable, UNSET
 from kintsugi_tax_platform_sdk.utils.unmarshal_json_response import (
@@ -394,7 +394,7 @@ class Exemptions(BaseSDK):
 
         request = models.CreateExemptionV1ExemptionsPostRequest(
             x_organization_id=x_organization_id,
-            exemption_create=v1_exemptioncreate.ExemptionCreate(
+            v1_exemption_create=v1_v1exemptioncreate.V1ExemptionCreate(
                 exemption_type=exemption_type,
                 jurisdiction=jurisdiction,
                 country_code=country_code,
@@ -424,11 +424,11 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.exemption_create,
+                request.v1_exemption_create,
                 False,
                 False,
                 "json",
-                v1_exemptioncreate.ExemptionCreate,
+                v1_v1exemptioncreate.V1ExemptionCreate,
             ),
             allow_empty_value=None,
             allowed_fields=["api_key_header"],
@@ -550,7 +550,7 @@ class Exemptions(BaseSDK):
 
         request = models.CreateExemptionV1ExemptionsPostRequest(
             x_organization_id=x_organization_id,
-            exemption_create=v1_exemptioncreate.ExemptionCreate(
+            v1_exemption_create=v1_v1exemptioncreate.V1ExemptionCreate(
                 exemption_type=exemption_type,
                 jurisdiction=jurisdiction,
                 country_code=country_code,
@@ -580,11 +580,11 @@ class Exemptions(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             get_serialized_body=lambda: utils.serialize_request_body(
-                request.exemption_create,
+                request.v1_exemption_create,
                 False,
                 False,
                 "json",
-                v1_exemptioncreate.ExemptionCreate,
+                v1_v1exemptioncreate.V1ExemptionCreate,
             ),
             allow_empty_value=None,
             allowed_fields=["api_key_header"],
