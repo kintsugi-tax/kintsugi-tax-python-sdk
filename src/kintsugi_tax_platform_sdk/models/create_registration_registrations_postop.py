@@ -5,6 +5,7 @@ from datetime import date
 from kintsugi_tax_platform_sdk.models.tenanted import (
     ossregistrationcreate as tenanted_ossregistrationcreate,
     registrationcreate as tenanted_registrationcreate,
+    registrationcreateresult as tenanted_registrationcreateresult,
     registrationregisterrequest as tenanted_registrationregisterrequest,
     sstregistrationcreate as tenanted_sstregistrationcreate,
 )
@@ -26,7 +27,7 @@ from kintsugi_tax_platform_sdk.utils import (
 )
 import pydantic
 from pydantic import model_serializer
-from typing import Optional, Union
+from typing import Dict, List, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
@@ -163,3 +164,14 @@ class CreateRegistrationRegistrationsPostRequest(BaseModel):
                     m[k] = val
 
         return m
+
+
+class CreateRegistrationRegistrationsPostResponseTypedDict(TypedDict):
+    headers: Dict[str, List[str]]
+    result: tenanted_registrationcreateresult.RegistrationCreateResultTypedDict
+
+
+class CreateRegistrationRegistrationsPostResponse(BaseModel):
+    headers: Dict[str, List[str]]
+
+    result: tenanted_registrationcreateresult.RegistrationCreateResult
