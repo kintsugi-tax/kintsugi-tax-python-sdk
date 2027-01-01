@@ -21,7 +21,9 @@ from typing import Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
-class ExemptionCreateTypedDict(TypedDict):
+class V1ExemptionCreateTypedDict(TypedDict):
+    r"""``POST /v1/exemptions`` body. MPU writes stay on the tenanted API."""
+
     exemption_type: ExemptionType
     start_date: date
     r"""Start date for the exemption validity period (YYYY-MM-DD format)"""
@@ -46,7 +48,9 @@ class ExemptionCreateTypedDict(TypedDict):
     r"""Partial-exemption certificate form code. Required when exemption_type is partial; must be absent otherwise."""
 
 
-class ExemptionCreate(BaseModel):
+class V1ExemptionCreate(BaseModel):
+    r"""``POST /v1/exemptions`` body. MPU writes stay on the tenanted API."""
+
     exemption_type: ExemptionType
 
     start_date: date
@@ -132,6 +136,6 @@ class ExemptionCreate(BaseModel):
 
 
 try:
-    ExemptionCreate.model_rebuild()
+    V1ExemptionCreate.model_rebuild()
 except NameError:
     pass

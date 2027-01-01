@@ -45,6 +45,7 @@ class TenantedExemptions(BaseSDK):
         entity_id: OptionalNullable[str] = UNSET,
         entity_source: OptionalNullable[str] = UNSET,
         certificate_type: OptionalNullable[str] = UNSET,
+        jurisdiction_use_percent: OptionalNullable[str] = UNSET,
         end_date: OptionalNullable[date] = UNSET,
         country_code: OptionalNullable[str] = UNSET,
         jurisdiction: OptionalNullable[str] = UNSET,
@@ -67,10 +68,9 @@ class TenantedExemptions(BaseSDK):
         :param security:
         :param public_exemption_type_enum: Scope of the exemption certificate.
 
-            ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-            specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-            rules. ``PARTIAL`` is a customer exemption for a named certificate form
-            that reduces tax rather than removing it.
+            ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+            sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+            tax from a named form. California MPU types are Regular or Blanket.
         :param start_date: First day the exemption is in force, as YYYY-MM-DD.
         :param customer_id: Customer to hold the exemption against. Must belong to the resolved organization; one that does not returns 400.
         :param api_version:
@@ -79,14 +79,15 @@ class TenantedExemptions(BaseSDK):
         :param entity_id: Platform entity id; resolves to a connection's organization.
         :param entity_source: Optional source to disambiguate an Entity-Id.
         :param certificate_type: Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Omit it for every other type.
+        :param jurisdiction_use_percent: In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU.
         :param end_date: Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`.
         :param country_code: ISO 3166-1 alpha-2 country code to scope the exemption to, such as `US`, `CA` or `GB`. An unrecognized code returns 400.
         :param jurisdiction: State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400.
-        :param reseller: Whether the exemption is claimed on the basis of resale.
+        :param reseller: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
         :param fein: Federal Employer Identification Number to record.
         :param sales_tax_id: Sales tax registration number to record.
         :param public_exemption_write_status_enum: Statuses an exemption may be created or updated with. ARCHIVED is not one.
-        :param transaction_id: Transaction to apply the exemption to. Must belong to the resolved organization; one that does not returns 400. Omit it to exempt the customer's transactions generally.
+        :param transaction_id: Transaction to apply the exemption to. Must be in the resolved organization, or the request returns 400. Omit it to exempt the customer's transactions generally. For `mpu_regular_one_time_purchase`, send this customer's California sale in the exemption dates, or omit it to use the first unnamed one.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -111,6 +112,7 @@ class TenantedExemptions(BaseSDK):
             exemption_create=tenanted_exemptioncreate.ExemptionCreate(
                 public_exemption_type_enum=public_exemption_type_enum,
                 certificate_type=certificate_type,
+                jurisdiction_use_percent=jurisdiction_use_percent,
                 start_date=start_date,
                 end_date=end_date,
                 country_code=country_code,
@@ -208,6 +210,7 @@ class TenantedExemptions(BaseSDK):
         entity_id: OptionalNullable[str] = UNSET,
         entity_source: OptionalNullable[str] = UNSET,
         certificate_type: OptionalNullable[str] = UNSET,
+        jurisdiction_use_percent: OptionalNullable[str] = UNSET,
         end_date: OptionalNullable[date] = UNSET,
         country_code: OptionalNullable[str] = UNSET,
         jurisdiction: OptionalNullable[str] = UNSET,
@@ -230,10 +233,9 @@ class TenantedExemptions(BaseSDK):
         :param security:
         :param public_exemption_type_enum: Scope of the exemption certificate.
 
-            ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-            specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-            rules. ``PARTIAL`` is a customer exemption for a named certificate form
-            that reduces tax rather than removing it.
+            ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+            sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+            tax from a named form. California MPU types are Regular or Blanket.
         :param start_date: First day the exemption is in force, as YYYY-MM-DD.
         :param customer_id: Customer to hold the exemption against. Must belong to the resolved organization; one that does not returns 400.
         :param api_version:
@@ -242,14 +244,15 @@ class TenantedExemptions(BaseSDK):
         :param entity_id: Platform entity id; resolves to a connection's organization.
         :param entity_source: Optional source to disambiguate an Entity-Id.
         :param certificate_type: Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Omit it for every other type.
+        :param jurisdiction_use_percent: In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU.
         :param end_date: Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`.
         :param country_code: ISO 3166-1 alpha-2 country code to scope the exemption to, such as `US`, `CA` or `GB`. An unrecognized code returns 400.
         :param jurisdiction: State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400.
-        :param reseller: Whether the exemption is claimed on the basis of resale.
+        :param reseller: Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
         :param fein: Federal Employer Identification Number to record.
         :param sales_tax_id: Sales tax registration number to record.
         :param public_exemption_write_status_enum: Statuses an exemption may be created or updated with. ARCHIVED is not one.
-        :param transaction_id: Transaction to apply the exemption to. Must belong to the resolved organization; one that does not returns 400. Omit it to exempt the customer's transactions generally.
+        :param transaction_id: Transaction to apply the exemption to. Must be in the resolved organization, or the request returns 400. Omit it to exempt the customer's transactions generally. For `mpu_regular_one_time_purchase`, send this customer's California sale in the exemption dates, or omit it to use the first unnamed one.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -274,6 +277,7 @@ class TenantedExemptions(BaseSDK):
             exemption_create=tenanted_exemptioncreate.ExemptionCreate(
                 public_exemption_type_enum=public_exemption_type_enum,
                 certificate_type=certificate_type,
+                jurisdiction_use_percent=jurisdiction_use_percent,
                 start_date=start_date,
                 end_date=end_date,
                 country_code=country_code,
@@ -950,7 +954,7 @@ class TenantedExemptions(BaseSDK):
     ) -> tenanted_exemption.Exemption:
         r"""Update an exemption
 
-        Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
+        Update an exemption in the resolved organization. Only the fields you send are applied, except `status` and `endDate`, which can also follow from other changes (see each field); send `endDate`, `fein` or `salesTaxId` as `null` to clear it. A Regular long-term MPU exemption cannot clear `endDate`. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change the `exemptionType` of this and the customer's other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
 
         :param security:
         :param exemption_id: The unique identifier of the exemption.
@@ -961,7 +965,7 @@ class TenantedExemptions(BaseSDK):
         :param entity_source: Optional source to disambiguate an Entity-Id.
         :param start_date: First day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged.
         :param end_date: Last day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged; send `null` to remove it. While the exemption is `DEACTIVATED`, a later date or none becomes today (UTC), or `startDate` if later. Reactivating without `endDate` restores the end date the deactivation replaced.
-        :param reseller: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+        :param reseller: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
         :param fein: Federal Employer Identification Number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it.
         :param sales_tax_id: Sales tax registration number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it.
         :param public_exemption_write_status_enum: Statuses an exemption may be created or updated with. ARCHIVED is not one.
@@ -1096,7 +1100,7 @@ class TenantedExemptions(BaseSDK):
     ) -> tenanted_exemption.Exemption:
         r"""Update an exemption
 
-        Update an exemption in the resolved organization. Only the fields you send are applied; send `endDate`, `fein` or `salesTaxId` as `null` to clear it. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
+        Update an exemption in the resolved organization. Only the fields you send are applied, except `status` and `endDate`, which can also follow from other changes (see each field); send `endDate`, `fein` or `salesTaxId` as `null` to clear it. A Regular long-term MPU exemption cannot clear `endDate`. `customerId`, `exemptionType`, `countryCode` and `jurisdiction` cannot be changed, since they define which exemption this is: create a new exemption instead. Sending `reseller` as `true` on an ACTIVE exemption marks its customer a reseller, which can change the `exemptionType` of this and the customer's other active exemptions to `wholesale`. An exemption that is or becomes ACTIVE has the transactions it covers requeued for tax recalculation, which happens after this call returns.
 
         :param security:
         :param exemption_id: The unique identifier of the exemption.
@@ -1107,7 +1111,7 @@ class TenantedExemptions(BaseSDK):
         :param entity_source: Optional source to disambiguate an Entity-Id.
         :param start_date: First day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged.
         :param end_date: Last day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged; send `null` to remove it. While the exemption is `DEACTIVATED`, a later date or none becomes today (UTC), or `startDate` if later. Reactivating without `endDate` restores the end date the deactivation replaced.
-        :param reseller: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+        :param reseller: Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
         :param fein: Federal Employer Identification Number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it.
         :param sales_tax_id: Sales tax registration number to record. Omit to leave unchanged, send a value to replace, or send `null` to clear it.
         :param public_exemption_write_status_enum: Statuses an exemption may be created or updated with. ARCHIVED is not one.

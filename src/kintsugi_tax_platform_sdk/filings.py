@@ -1445,7 +1445,7 @@ class Filings(BaseSDK):
     ) -> v1_filingread.FilingRead:
         r"""Approve filing
 
-        Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+        Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated; retry the request.
 
         If set, this operation will use `api_key_header` from the global security.
 
@@ -1564,7 +1564,7 @@ class Filings(BaseSDK):
     ) -> v1_filingread.FilingRead:
         r"""Approve filing
 
-        Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+        Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated; retry the request.
 
         If set, this operation will use `api_key_header` from the global security.
 
