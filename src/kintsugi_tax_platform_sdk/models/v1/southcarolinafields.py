@@ -24,7 +24,7 @@ class SouthCarolinaFieldsTypedDict(TypedDict):
     sc_state_tax_id: str
     r"""South Carolina state-issued tax identification number (SC State Tax ID)."""
     sc_sid: str
-    r"""South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing returns."""
+    r"""South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing returns."""
     letter_id: str
     r"""Unique number printed on all correspondence from the SC Department of Revenue. Begins with an L (format: L followed by 10 digits, e.g. L9999999999)."""
     mfa_completed: NotRequired[bool]
@@ -43,7 +43,7 @@ class SouthCarolinaFields(BaseModel):
     r"""South Carolina state-issued tax identification number (SC State Tax ID)."""
 
     sc_sid: str
-    r"""South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing returns."""
+    r"""South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing returns."""
 
     letter_id: str
     r"""Unique number printed on all correspondence from the SC Department of Revenue. Begins with an L (format: L followed by 10 digits, e.g. L9999999999)."""
