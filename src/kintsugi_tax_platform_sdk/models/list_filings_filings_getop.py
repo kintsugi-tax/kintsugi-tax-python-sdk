@@ -81,7 +81,7 @@ class ListFilingsFilingsGetRequestTypedDict(TypedDict):
     date_filed_lte: NotRequired[Nullable[date]]
     r"""Only filings filed on/before."""
     managed_by: NotRequired[Nullable[str]]
-    r"""Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files."""
+    r"""Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is sent."""
     search: NotRequired[Nullable[str]]
     r"""Case-insensitive match on organization name, state name or state code. The term is trimmed, a blank term is ignored, and `%` and `_` match literally."""
     api_version: NotRequired[date]
@@ -207,7 +207,7 @@ class ListFilingsFilingsGetRequest(BaseModel):
         pydantic.Field(alias="managedBy"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = UNSET
-    r"""Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files."""
+    r"""Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is sent."""
 
     search: Annotated[
         OptionalNullable[str],

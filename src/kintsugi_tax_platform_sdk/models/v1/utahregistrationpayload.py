@@ -123,7 +123,7 @@ class UtahRegistrationPayloadTypedDict(TypedDict):
     locality: NotRequired[Nullable[str]]
     r"""Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."""
     pin_plain_text: NotRequired[Nullable[str]]
-    r"""6-digit Sales Tax PIN from the Utah sales tax license or mailed separately."""
+    r"""6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits)."""
 
 
 class UtahRegistrationPayload(BaseModel):
@@ -254,7 +254,7 @@ class UtahRegistrationPayload(BaseModel):
     r"""Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response."""
 
     pin_plain_text: OptionalNullable[str] = UNSET
-    r"""6-digit Sales Tax PIN from the Utah sales tax license or mailed separately."""
+    r"""6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits)."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
