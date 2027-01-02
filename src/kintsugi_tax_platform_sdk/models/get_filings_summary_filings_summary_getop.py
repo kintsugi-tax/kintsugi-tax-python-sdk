@@ -44,7 +44,7 @@ class GetFilingsSummaryFilingsSummaryGetSecurity(BaseModel):
 
 class GetFilingsSummaryFilingsSummaryGetRequestTypedDict(TypedDict):
     managed_by: NotRequired[Nullable[str]]
-    r"""Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files."""
+    r"""Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is sent."""
     api_version: NotRequired[date]
     organization_id: NotRequired[Nullable[str]]
     r"""Narrow the request to one organization (Organization-Id selector)."""
@@ -62,7 +62,7 @@ class GetFilingsSummaryFilingsSummaryGetRequest(BaseModel):
         pydantic.Field(alias="managedBy"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = UNSET
-    r"""Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files."""
+    r"""Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is sent."""
 
     api_version: Annotated[
         Optional[date],
